@@ -1,1 +1,20 @@
-AMC BOSTON, indoor, 
+AMC BOSTON, indoor
+Tsai Theaters, indoor
+Boston Commons Showings, outdoor
+Copley Cinemas, indoor
+McDonalds Movies, drive-ins
+Fenway Picture House, indoor
+Charles River Screenings, outdoor
+Back Bay Cinema, indoor
+Seaport Starlight Theater, outdoor
+Route 9 Drive-In, drive-ins
+Cambridge Film Hall, indoor
+Harbor Lights Cinema, indoor
+Esplanade Movie Nights, outdoor
+Somerville Square Theaters, indoor
+Quincy Twilight Drive-In, drive-ins
+Kenmore Cinemas, indoor
+Jamaica Plain Pond Showings, outdoor
+Newbury Street Screens, indoor
+Revere Beach Drive-In, drive-ins
+Allston Indie Cinema, indoor
