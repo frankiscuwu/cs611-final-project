@@ -1,22 +1,22 @@
-// title, genre, runtime
-Avengers: Doomsday, Action, 150
-Avengers: Endgame, Action, 181
-Avengers: Infinity War, Action, 149
-The Dark Knight, Action, 152
-Inception, Sci-Fi, 148
-Interstellar, Sci-Fi, 169
-Dune: Part Two, Sci-Fi, 166
-Oppenheimer, Drama, 180
-Barbie, Comedy, 114
-Top Gun: Maverick, Action, 130
-Deadpool & Wolverine, Action, 128
-Spider-Man: Across the Spider-Verse, Animation, 140
-Inside Out 2, Animation, 96
-The Lion King, Animation, 88
-Wicked, Musical, 160
-Get Out, Horror, 104
-Sinners, Horror, 137
-Parasite, Thriller, 132
-Titanic, Romance, 194
-Jurassic Park, Adventure, 127
-A Minecraft Movie, Comedy, 101
+// title, genre, runtime (min), release date (yyyy-mm-dd)
+Avengers: Doomsday, Action, 150, 2026-12-18
+Avengers: Endgame, Action, 181, 2019-04-26
+Avengers: Infinity War, Action, 149, 2018-04-27
+The Dark Knight, Action, 152, 2008-07-18
+Inception, Sci-Fi, 148, 2010-07-16
+Interstellar, Sci-Fi, 169, 2014-11-07
+Dune: Part Two, Sci-Fi, 166, 2024-03-01
+Oppenheimer, Drama, 180, 2023-07-21
+Barbie, Comedy, 114, 2023-07-21
+Top Gun: Maverick, Action, 130, 2022-05-27
+Deadpool & Wolverine, Action, 128, 2024-07-26
+Spider-Man: Across the Spider-Verse, Animation, 140, 2023-06-02
+Inside Out 2, Animation, 96, 2024-06-14
+The Lion King, Animation, 88, 1994-06-24
+Wicked, Musical, 160, 2024-11-22
+Get Out, Horror, 104, 2017-02-24
+Sinners, Horror, 137, 2025-04-18
+Parasite, Thriller, 132, 2019-05-30
+Titanic, Romance, 194, 1997-12-19
+Jurassic Park, Adventure, 127, 1993-06-11
+A Minecraft Movie, Comedy, 101, 2025-04-04

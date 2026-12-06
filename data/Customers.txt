@@ -1,0 +1,9 @@
+// id, name, membership
+1, Frank Yang, Basic
+2, Jiya, Preferred
+3, Ivan Li, Preferred
+4, Alex Chen, Basic
+5, Maria Lopez, Basic
+6, Sam Patel, Preferred
+7, Jordan Kim, Basic
+8, Taylor Brooks, Preferred

@@ -1,20 +1,21 @@
-AMC BOSTON, indoor
-Tsai Theaters, indoor
-Boston Commons Showings, outdoor
-Copley Cinemas, indoor
-McDonalds Movies, drive-ins
-Fenway Picture House, indoor
-Charles River Screenings, outdoor
-Back Bay Cinema, indoor
-Seaport Starlight Theater, outdoor
-Route 9 Drive-In, drive-ins
-Cambridge Film Hall, indoor
-Harbor Lights Cinema, indoor
-Esplanade Movie Nights, outdoor
-Somerville Square Theaters, indoor
-Quincy Twilight Drive-In, drive-ins
-Kenmore Cinemas, indoor
-Jamaica Plain Pond Showings, outdoor
-Newbury Street Screens, indoor
-Revere Beach Drive-In, drive-ins
-Allston Indie Cinema, indoor
+// name, type (indoor|outdoor|drive-in), city
+AMC BOSTON, indoor, Boston
+Tsai Theaters, indoor, Boston
+Boston Commons Showings, outdoor, Boston
+Copley Cinemas, indoor, Boston
+McDonalds Movies, drive-in, Dedham
+Fenway Picture House, indoor, Boston
+Charles River Screenings, outdoor, Cambridge
+Back Bay Cinema, indoor, Boston
+Seaport Starlight Theater, outdoor, Boston
+Route 9 Drive-In, drive-in, Framingham
+Cambridge Film Hall, indoor, Cambridge
+Harbor Lights Cinema, indoor, Boston
+Esplanade Movie Nights, outdoor, Boston
+Somerville Square Theaters, indoor, Somerville
+Quincy Twilight Drive-In, drive-in, Quincy
+Kenmore Cinemas, indoor, Boston
+Jamaica Plain Pond Showings, outdoor, Boston
+Newbury Street Screens, indoor, Boston
+Revere Beach Drive-In, drive-in, Revere
+Allston Indie Cinema, indoor, Boston

@@ -1,3 +1,6 @@
+// name, type (food|drink), price
+// Shared menu: indoor and drive-in theaters sell it at a concession stand,
+// outdoor theaters offer it through food delivery.
 Small Popcorn, food, 6.50
 Medium Popcorn, food, 8.00
 Large Popcorn, food, 9.50
