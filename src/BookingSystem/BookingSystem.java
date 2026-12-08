@@ -131,9 +131,7 @@ public class BookingSystem {
      * Books general admission at a showing with no reservable seating (outdoor).
      */
     public Ticket book(Customer customer, Showing showing) {
-        if (showing.hasReservableSeating()) {
-            throw new IllegalArgumentException("This showing has assigned seating; choose a seat");
-        }
+        showing.markGeneralAdmission(); // throws if assigned seating or sold out
         return issueTicket(customer, showing, null, GENERAL_ADMISSION_PRICE);
     }
 

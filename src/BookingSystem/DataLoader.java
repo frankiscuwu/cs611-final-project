@@ -32,7 +32,8 @@ import java.util.Map;
  * ignored.
  *
  * Food_and_Drinks.txt name, food|drink, price
- * Theaters.txt name, indoor|outdoor|drive-in[, city]
+ * Theaters.txt name, type, city, then by type:
+ *   indoor, rows, seatsPerRow | outdoor, capacity, deliveryFee | drive-in, spots
  * Movies.txt title, genre, runtime, [releaseDate yyyy-MM-dd]
  * Showings.txt id, theater name, yyyy-MM-dd HH:mm, movie[, second movie]
  * Customers.txt id, name, membership (Basic|Preferred) -- written by save
@@ -44,13 +45,6 @@ import java.util.Map;
  */
 class DataLoader {
     static final DateTimeFormatter SHOWTIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
-
-    // Theaters.txt has no size columns, so these defaults are used.
-    static final String DEFAULT_CITY = "Boston";
-    static final int INDOOR_ROWS = 8;
-    static final int INDOOR_SEATS_PER_ROW = 10;
-    static final int DRIVE_IN_SPOTS = 25;
-    static final double DELIVERY_FEE = 3.50;
 
     private final Path dir;
 
@@ -77,21 +71,26 @@ class DataLoader {
         List<Theater> theaters = new ArrayList<>();
         for (Line l : read("Theaters.txt")) {
             try {
-                l.requireAtLeast(2);
+                l.requireAtLeast(3);
                 int id = theaters.size() + 1;
                 String name = l.get(0);
-                String city = l.size() >= 3 ? l.get(2) : DEFAULT_CITY;
+                String city = l.get(2);
                 // One place decides which class a type string becomes
                 switch (l.get(1).toLowerCase()) {
                     case "indoor":
-                        theaters.add(new IndoorTheater(id, name, city, INDOOR_ROWS, INDOOR_SEATS_PER_ROW, menu));
+                        l.requireAtLeast(5);
+                        theaters.add(new IndoorTheater(id, name, city,
+                                Integer.parseInt(l.get(3)), Integer.parseInt(l.get(4)), menu));
                         break;
                     case "outdoor":
-                        theaters.add(new OutdoorTheater(id, name, city, DELIVERY_FEE, menu));
+                        l.requireAtLeast(5);
+                        theaters.add(new OutdoorTheater(id, name, city,
+                                Integer.parseInt(l.get(3)), Double.parseDouble(l.get(4)), menu));
                         break;
                     case "drive-in":
                     case "drive-ins":
-                        theaters.add(new DriveInTheater(id, name, city, DRIVE_IN_SPOTS, menu));
+                        l.requireAtLeast(4);
+                        theaters.add(new DriveInTheater(id, name, city, Integer.parseInt(l.get(3)), menu));
                         break;
                     default:
                         throw new IllegalArgumentException("unknown theater type '" + l.get(1) + "'");
@@ -162,7 +161,7 @@ class DataLoader {
         return customers;
     }
 
-    /** Also re-marks each ticket's seat as booked on its showing. */
+    /** Also re-marks each ticket's seat (or general-admission spot) as taken on its showing. */
     List<Ticket> loadTickets(List<Customer> customers, List<Showing> showings) {
         Map<Integer, Customer> customerById = new HashMap<>();
         for (Customer c : customers)
@@ -181,6 +180,8 @@ class DataLoader {
                 if (s.hasReservableSeating()) {
                     seat = findSeat(s, l.get(3));
                     s.markBooked(seat);
+                } else {
+                    s.markGeneralAdmission();
                 }
                 tickets.add(new Ticket(Integer.parseInt(l.get(0)), c, s, seat,
                         Double.parseDouble(l.get(4)), LocalDateTime.parse(l.get(5))));

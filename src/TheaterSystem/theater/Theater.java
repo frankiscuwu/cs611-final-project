@@ -39,6 +39,11 @@ public abstract class Theater {
 
     public abstract FoodService getFoodService();
 
+    /** Most tickets one showing here can sell. By default, one per reservable. */
+    public int getCapacity() {
+        return getReservables().size();
+    }
+
     @Override
     public String toString() {
         return getTheaterType() + " theater #" + id + ": " + name + " (" + city + ")";

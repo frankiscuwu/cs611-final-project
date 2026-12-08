@@ -16,6 +16,7 @@ public class Showing {
     protected final LocalDateTime startTime;
     protected final Theater theater;
     private final Set<Reservable> bookedSeats = new HashSet<>();
+    private int generalAdmissionSold = 0;
 
     public Showing(int id, Movie movie, LocalDateTime startTime, Theater theater) {
         this(id, Collections.singletonList(movie), startTime, theater);
@@ -73,6 +74,26 @@ public class Showing {
 
     public boolean isBooked(Reservable seat) {
         return bookedSeats.contains(seat);
+    }
+
+    /** Tickets still available for this showing, assigned or general admission. */
+    public int getRemainingCapacity() {
+        return theater.getCapacity() - bookedSeats.size() - generalAdmissionSold;
+    }
+
+    public boolean isSoldOut() {
+        return getRemainingCapacity() <= 0;
+    }
+
+    /** Counts one general-admission ticket; throws if the showing is full. */
+    void markGeneralAdmission() {
+        if (hasReservableSeating()) {
+            throw new IllegalArgumentException(theater.getName() + " has assigned seating; choose a seat");
+        }
+        if (isSoldOut()) {
+            throw new IllegalStateException("Showing " + id + " is sold out");
+        }
+        generalAdmissionSold++;
     }
 
     void markBooked(Reservable seat) {
