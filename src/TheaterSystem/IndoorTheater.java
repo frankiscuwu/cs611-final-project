@@ -9,10 +9,12 @@ import java.util.List;
  */
 public class IndoorTheater extends Theater {
     private final List<Seat> seats = new ArrayList<>();
-    private final FoodService foodService = new ConcessionStand();
+    private final FoodService foodService;
 
-    public IndoorTheater(int id, String name, String city, int rows, int seatsPerRow) {
+    public IndoorTheater(int id, String name, String city, int rows, int seatsPerRow,
+                         List<MenuItem> menu) {
         super(id, name, city);
+        this.foodService = new ConcessionStand(menu);
         int luxuryRows = Math.max(1, rows / 4);
         int enhancedRows = Math.max(1, rows / 4);
 

@@ -9,5 +9,5 @@ import java.util.List;
 public interface FoodService {
     String describeService();
 
-    List<String> getMenu();
+    List<MenuItem> getMenu();
 }

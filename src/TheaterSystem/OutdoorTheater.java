@@ -10,9 +10,10 @@ import java.util.List;
 public class OutdoorTheater extends Theater implements DoubleFeature {
     private final FoodService foodService;
 
-    public OutdoorTheater(int id, String name, String city, double deliveryFee) {
+    public OutdoorTheater(int id, String name, String city, double deliveryFee,
+                          List<MenuItem> menu) {
         super(id, name, city);
-        this.foodService = new FoodDelivery(deliveryFee);
+        this.foodService = new FoodDelivery(deliveryFee, menu);
     }
 
     @Override

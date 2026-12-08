@@ -6,10 +6,12 @@ import java.util.List;
 /** Drive-in: parking spaces, a concession stand, always a double feature. */
 public class DriveInTheater extends Theater implements DoubleFeature {
     private final List<Parking> parkingSpots = new ArrayList<>();
-    private final FoodService foodService = new ConcessionStand();
+    private final FoodService foodService;
 
-    public DriveInTheater(int id, String name, String city, int numberOfSpots) {
+    public DriveInTheater(int id, String name, String city, int numberOfSpots,
+                          List<MenuItem> menu) {
         super(id, name, city);
+        this.foodService = new ConcessionStand(menu);
         for (int i = 1; i <= numberOfSpots; i++) {
             parkingSpots.add(new Parking(i));
         }

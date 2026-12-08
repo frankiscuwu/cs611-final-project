@@ -1,12 +1,18 @@
 package TheaterSystem;
 
-/** Quick test of the theater classes. Run it to see everything working. */
+import java.util.List;
+
+/** Quick test of the theater classes using a tiny hard-coded menu. */
 public class TheaterDemo {
     public static void main(String[] args) {
+        List<MenuItem> menu = List.of(
+                new MenuItem("Small Popcorn", "food", 6.50),
+                new MenuItem("Small Soda", "drink", 5.00));
+
         Theater[] theaters = {
-            new IndoorTheater(1, "Boston Cinema", "Boston", 8, 10),
-            new DriveInTheater(2, "Starlight Drive-In", "Boston", 25),
-            new OutdoorTheater(3, "Common Lawn Movies", "Boston", 3.50)
+            new IndoorTheater(1, "Boston Cinema", "Boston", 8, 10, menu),
+            new DriveInTheater(2, "Starlight Drive-In", "Boston", 25, menu),
+            new OutdoorTheater(3, "Common Lawn Movies", "Boston", 3.50, menu)
         };
 
         // Polymorphism: same loop, different behaviour per theater type

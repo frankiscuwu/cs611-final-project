@@ -5,11 +5,11 @@ import java.util.List;
 /** Food delivered to the customer's spot (outdoor theaters only). */
 public class FoodDelivery implements FoodService {
     private final double deliveryFee;
-    private final List<String> menu;
+    private final List<MenuItem> menu;
 
-    public FoodDelivery(double deliveryFee) {
+    public FoodDelivery(double deliveryFee, List<MenuItem> menu) {
         this.deliveryFee = deliveryFee;
-        this.menu = List.of("Popcorn", "Soda", "Pizza slice", "Hot dog");
+        this.menu = List.copyOf(menu);
     }
 
     public double getDeliveryFee() {
@@ -22,7 +22,7 @@ public class FoodDelivery implements FoodService {
     }
 
     @Override
-    public List<String> getMenu() {
+    public List<MenuItem> getMenu() {
         return menu;
     }
 }
