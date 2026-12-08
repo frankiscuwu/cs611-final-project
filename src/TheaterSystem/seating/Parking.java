@@ -1,4 +1,4 @@
-package TheaterSystem;
+package TheaterSystem.seating;
 
 /**
  * A parking space at a drive-in theater. It is not a Seat, but it can be

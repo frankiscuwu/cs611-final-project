@@ -1,4 +1,4 @@
-package TheaterSystem;
+package TheaterSystem.seating;
 
 /**
  * Contract for anything a customer can reserve (a seat, a parking spot).

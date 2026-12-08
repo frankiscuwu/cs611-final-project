@@ -1,4 +1,4 @@
-package TheaterSystem;
+package TheaterSystem.theater;
 
 /**
  * Marks theaters that always show two movies for the price of one

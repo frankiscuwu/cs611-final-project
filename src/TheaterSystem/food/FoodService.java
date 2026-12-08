@@ -1,4 +1,4 @@
-package TheaterSystem;
+package TheaterSystem.food;
 
 import java.util.List;
 

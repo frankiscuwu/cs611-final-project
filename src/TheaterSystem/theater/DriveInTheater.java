@@ -1,4 +1,10 @@
-package TheaterSystem;
+package TheaterSystem.theater;
+
+import TheaterSystem.food.ConcessionStand;
+import TheaterSystem.food.FoodService;
+import TheaterSystem.food.MenuItem;
+import TheaterSystem.seating.Parking;
+import TheaterSystem.seating.Reservable;
 
 import java.util.ArrayList;
 import java.util.List;

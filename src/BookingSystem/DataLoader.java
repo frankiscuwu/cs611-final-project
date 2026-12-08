@@ -1,7 +1,15 @@
 package BookingSystem;
 
-import TheaterSystem.Reserveable;
-import TheaterSystem.Theater;
+import BookingSystem.customer.BasicMembership;
+import BookingSystem.customer.Customer;
+import BookingSystem.customer.Membership;
+import BookingSystem.customer.PreferredMembership;
+import TheaterSystem.food.MenuItem;
+import TheaterSystem.seating.Reservable;
+import TheaterSystem.theater.DriveInTheater;
+import TheaterSystem.theater.IndoorTheater;
+import TheaterSystem.theater.OutdoorTheater;
+import TheaterSystem.theater.Theater;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -19,26 +27,81 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Reads and writes the booking side's files in data/.
- * Format: one record per line, comma-separated, "//" lines and blank lines ignored.
+ * Reads and writes every data file in data/.
+ * Format: one record per line, comma-separated, "//" lines and blank lines
+ * ignored.
  *
- *   Movies.txt     title, genre, runtime, [releaseDate yyyy-MM-dd]
- *   Showings.txt   id, theater name, yyyy-MM-dd HH:mm, movie[, second movie]
- *   Customers.txt  id, name, membership (Basic|Preferred)       -- written by save
- *   Tickets.txt    id, customerId, showingId, seatId, price, bookedAt (ISO) -- written by save
+ * Food_and_Drinks.txt name, food|drink, price
+ * Theaters.txt name, indoor|outdoor|drive-in[, city]
+ * Movies.txt title, genre, runtime, [releaseDate yyyy-MM-dd]
+ * Showings.txt id, theater name, yyyy-MM-dd HH:mm, movie[, second movie]
+ * Customers.txt id, name, membership (Basic|Preferred) -- written by save
+ * Tickets.txt id, customerId, showingId, seatId (blank = general admission),
+ * price, bookedAt (ISO) -- written by save
  *
- * Bad lines are skipped with a warning so one typo doesn't stop the app from starting.
+ * Bad lines are skipped with a warning so one typo doesn't stop the app from
+ * starting.
  */
-class BookingData {
+class DataLoader {
     static final DateTimeFormatter SHOWTIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+
+    // Theaters.txt has no size columns, so these defaults are used.
+    static final String DEFAULT_CITY = "Boston";
+    static final int INDOOR_ROWS = 8;
+    static final int INDOOR_SEATS_PER_ROW = 10;
+    static final int DRIVE_IN_SPOTS = 25;
+    static final double DELIVERY_FEE = 3.50;
 
     private final Path dir;
 
-    BookingData(Path dir) {
+    DataLoader(Path dir) {
         this.dir = dir;
     }
 
     // ---------- loading ----------
+
+    List<MenuItem> loadMenu() {
+        List<MenuItem> menu = new ArrayList<>();
+        for (Line l : read("Food_and_Drinks.txt")) {
+            try {
+                l.requireAtLeast(3);
+                menu.add(new MenuItem(l.get(0), l.get(1).toLowerCase(), Double.parseDouble(l.get(2))));
+            } catch (RuntimeException e) {
+                l.warn(e);
+            }
+        }
+        return menu;
+    }
+
+    List<Theater> loadTheaters(List<MenuItem> menu) {
+        List<Theater> theaters = new ArrayList<>();
+        for (Line l : read("Theaters.txt")) {
+            try {
+                l.requireAtLeast(2);
+                int id = theaters.size() + 1;
+                String name = l.get(0);
+                String city = l.size() >= 3 ? l.get(2) : DEFAULT_CITY;
+                // One place decides which class a type string becomes
+                switch (l.get(1).toLowerCase()) {
+                    case "indoor":
+                        theaters.add(new IndoorTheater(id, name, city, INDOOR_ROWS, INDOOR_SEATS_PER_ROW, menu));
+                        break;
+                    case "outdoor":
+                        theaters.add(new OutdoorTheater(id, name, city, DELIVERY_FEE, menu));
+                        break;
+                    case "drive-in":
+                    case "drive-ins":
+                        theaters.add(new DriveInTheater(id, name, city, DRIVE_IN_SPOTS, menu));
+                        break;
+                    default:
+                        throw new IllegalArgumentException("unknown theater type '" + l.get(1) + "'");
+                }
+            } catch (RuntimeException e) {
+                l.warn(e);
+            }
+        }
+        return theaters;
+    }
 
     List<Movie> loadMovies() {
         List<Movie> movies = new ArrayList<>();
@@ -56,9 +119,11 @@ class BookingData {
 
     List<Showing> loadShowings(List<Movie> movies, List<Theater> theaters) {
         Map<String, Movie> movieByTitle = new HashMap<>();
-        for (Movie m : movies) movieByTitle.put(m.getTitle().toLowerCase(), m);
+        for (Movie m : movies)
+            movieByTitle.put(m.getTitle().toLowerCase(), m);
         Map<String, Theater> theaterByName = new HashMap<>();
-        for (Theater t : theaters) theaterByName.put(t.getName().toLowerCase(), t);
+        for (Theater t : theaters)
+            theaterByName.put(t.getName().toLowerCase(), t);
 
         List<Showing> showings = new ArrayList<>();
         for (Line l : read("Showings.txt")) {
@@ -87,7 +152,8 @@ class BookingData {
             try {
                 l.requireAtLeast(3);
                 Membership m = l.get(2).equalsIgnoreCase("Preferred")
-                        ? new PreferredMembership() : new BasicMembership();
+                        ? new PreferredMembership()
+                        : new BasicMembership();
                 customers.add(new Customer(Integer.parseInt(l.get(0)), l.get(1), m));
             } catch (RuntimeException e) {
                 l.warn(e);
@@ -99,9 +165,11 @@ class BookingData {
     /** Also re-marks each ticket's seat as booked on its showing. */
     List<Ticket> loadTickets(List<Customer> customers, List<Showing> showings) {
         Map<Integer, Customer> customerById = new HashMap<>();
-        for (Customer c : customers) customerById.put(c.getId(), c);
+        for (Customer c : customers)
+            customerById.put(c.getId(), c);
         Map<Integer, Showing> showingById = new HashMap<>();
-        for (Showing s : showings) showingById.put(s.getId(), s);
+        for (Showing s : showings)
+            showingById.put(s.getId(), s);
 
         List<Ticket> tickets = new ArrayList<>();
         for (Line l : read("Tickets.txt")) {
@@ -109,8 +177,11 @@ class BookingData {
                 l.requireAtLeast(6);
                 Customer c = lookup(customerById, Integer.parseInt(l.get(1)), "customer");
                 Showing s = lookup(showingById, Integer.parseInt(l.get(2)), "showing");
-                Reserveable seat = findSeat(s, l.get(3));
-                s.markBooked(seat);
+                Reservable seat = null; // null = general admission (outdoor)
+                if (s.hasReservableSeating()) {
+                    seat = findSeat(s, l.get(3));
+                    s.markBooked(seat);
+                }
                 tickets.add(new Ticket(Integer.parseInt(l.get(0)), c, s, seat,
                         Double.parseDouble(l.get(4)), LocalDateTime.parse(l.get(5))));
             } catch (RuntimeException e) {
@@ -119,8 +190,6 @@ class BookingData {
         }
         return tickets;
     }
-
-    // ---------- saving ----------
 
     void saveCustomers(List<Customer> customers) {
         List<String> out = new ArrayList<>();
@@ -136,23 +205,24 @@ class BookingData {
         out.add("// id, customerId, showingId, seatId, pricePaid, bookedAt");
         for (Ticket t : tickets) {
             out.add(t.getId() + ", " + t.getCustomer().getId() + ", " + t.getShowing().getId() + ", "
-                    + t.getSeat().getId() + ", " + t.getPricePaid() + ", " + t.getBookedAt());
+                    + (t.getSeat() == null ? "" : t.getSeat().getId()) + ", " + t.getPricePaid() + ", "
+                    + t.getBookedAt());
         }
         write("Tickets.txt", out);
     }
 
-    // ---------- helpers ----------
-
-    private static Reserveable findSeat(Showing s, String seatId) {
-        for (Reserveable seat : s.getTheater().getSeats()) {
-            if (seat.getId().equalsIgnoreCase(seatId)) return seat;
+    private static Reservable findSeat(Showing s, String seatId) {
+        for (Reservable seat : s.getTheater().getReservables()) {
+            if (seat.getId().equalsIgnoreCase(seatId))
+                return seat;
         }
         throw new IllegalArgumentException("no seat " + seatId + " in " + s.getTheater().getName());
     }
 
     private static <K, V> V lookup(Map<K, V> map, K key, String what) {
         V v = map.get(key);
-        if (v == null) throw new IllegalArgumentException("unknown " + what + " '" + key + "'");
+        if (v == null)
+            throw new IllegalArgumentException("unknown " + what + " '" + key + "'");
         return v;
     }
 
@@ -163,22 +233,27 @@ class BookingData {
 
     private List<Line> read(String file) {
         Path p = dir.resolve(file);
-        if (!Files.exists(p)) return Collections.emptyList();
+        if (!Files.exists(p))
+            return Collections.emptyList();
         try {
             List<String> raw = Files.readAllLines(p, StandardCharsets.UTF_8);
             List<Line> lines = new ArrayList<>();
             for (int i = 0; i < raw.size(); i++) {
                 String s = raw.get(i).trim();
-                if (s.isEmpty() || s.startsWith("//")) continue;
+                if (s.isEmpty() || s.startsWith("//"))
+                    continue;
                 lines.add(new Line(file, i + 1, s));
             }
             return lines;
         } catch (IOException e) {
             throw new UncheckedIOException("could not read " + p, e);
-        }   
+        }
     }
 
-    /** Write to a temp file then move, so a crash mid-write can't leave a half-written file. */
+    /**
+     * Write to a temp file then move, so a crash mid-write can't leave a
+     * half-written file.
+     */
     private void write(String file, List<String> lines) {
         try {
             Files.createDirectories(dir);
@@ -199,14 +274,21 @@ class BookingData {
             this.file = file;
             this.number = number;
             this.fields = text.split(",");
-            for (int i = 0; i < fields.length; i++) fields[i] = fields[i].trim();
+            for (int i = 0; i < fields.length; i++)
+                fields[i] = fields[i].trim();
         }
 
-        int size() { return fields.length; }
-        String get(int i) { return fields[i]; }
+        int size() {
+            return fields.length;
+        }
+
+        String get(int i) {
+            return fields[i];
+        }
 
         void requireAtLeast(int n) {
-            if (fields.length < n) throw new IllegalArgumentException("expected " + n + " fields, got " + fields.length);
+            if (fields.length < n)
+                throw new IllegalArgumentException("expected " + n + " fields, got " + fields.length);
         }
 
         void warn(RuntimeException e) {

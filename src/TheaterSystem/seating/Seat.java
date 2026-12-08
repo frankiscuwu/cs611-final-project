@@ -1,4 +1,4 @@
-package TheaterSystem;
+package TheaterSystem.seating;
 
 import java.util.List;
 

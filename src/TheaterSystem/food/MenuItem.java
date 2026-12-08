@@ -1,4 +1,4 @@
-package TheaterSystem;
+package TheaterSystem.food;
 
 /** One item on a food menu: name, category ("food" or "drink") and price. */
 public class MenuItem {

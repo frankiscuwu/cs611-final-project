@@ -1,13 +1,13 @@
-package TheaterSystem;
+package TheaterSystem.theater;
+
+import TheaterSystem.food.FoodService;
+import TheaterSystem.seating.Reservable;
 
 import java.util.List;
 
 /**
  * Abstract parent of every theater type. Holds what all theaters share
  * and declares what each type must provide on its own.
- *
- * TODO (team): the UML lists a "showings" field. Showing belongs to the
- * booking-system teammate, so add it here once that class exists.
  */
 public abstract class Theater {
     private final int id;
