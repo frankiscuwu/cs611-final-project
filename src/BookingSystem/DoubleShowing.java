@@ -1,16 +1,12 @@
-import java.util.Date;
+package BookingSystem;
 
-public class DoubleShowing extends Showing{
-    private Movie[] movies;
+import TheaterSystem.Theater;
 
-    public DoubleShowing(int id, Movie[] movies, Date startTime, Theater theater) {
-        this.id = id;
-        this.movies = movies;
-        this.startTime = startTime;
-        this.theater = theater;
-    }
+import java.time.LocalDateTime;
+import java.util.Arrays;
 
-    public Movie[] getMovies() {
-        return movies;
+public class DoubleShowing extends Showing {
+    public DoubleShowing(int id, Movie first, Movie second, LocalDateTime startTime, Theater theater) {
+        super(id, Arrays.asList(first, second), startTime, theater);
     }
 }

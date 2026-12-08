@@ -1,27 +1,27 @@
-import java.util.Date;
+package BookingSystem;
+
+import java.time.LocalDate;
 
 public class Movie {
-    private int id;
-    private String title;
-    private String genre;
-    private Date releaseDate;
+    private final int id;
+    private final String title;
+    private final String genre;
+    private final LocalDate releaseDate; // null if unknown
+    private final int runtimeMinutes;
 
-    public Movie(int id, String title, String genre, Date releaseDate) {
+    public Movie(int id, String title, String genre, int runtimeMinutes, LocalDate releaseDate) {
         this.id = id;
         this.title = title;
         this.genre = genre;
         this.releaseDate = releaseDate;
+        this.runtimeMinutes = runtimeMinutes;
     }
 
-    public String getTitle() {
-        return title;
-    }
+    public int getId() { return id; }
+    public String getTitle() { return title; }
+    public String getGenre() { return genre; }
+    public LocalDate getReleaseDate() { return releaseDate; }
+    public int getRuntimeMinutes() { return runtimeMinutes; }
 
-    public String getGenre() {
-        return genre;
-    }
-
-    public Date getReleaseDate() {
-        return releaseDate;
-    }
+    @Override public String toString() { return title; }
 }
