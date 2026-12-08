@@ -4,13 +4,9 @@ import java.util.List;
 
 /** Food counter inside the theater grounds (indoor and drive-in). */
 public class ConcessionStand implements FoodService {
-    private final List<String> menu;
+    private final List<MenuItem> menu;
 
-    public ConcessionStand() {
-        this(List.of("Popcorn", "Soda", "Candy", "Nachos"));
-    }
-
-    public ConcessionStand(List<String> menu) {
+    public ConcessionStand(List<MenuItem> menu) {
         this.menu = List.copyOf(menu);
     }
 
@@ -20,7 +16,7 @@ public class ConcessionStand implements FoodService {
     }
 
     @Override
-    public List<String> getMenu() {
+    public List<MenuItem> getMenu() {
         return menu;
     }
 }
