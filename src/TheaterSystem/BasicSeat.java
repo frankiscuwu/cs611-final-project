@@ -1,5 +1,6 @@
 package TheaterSystem;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class BasicSeat extends Seat {
@@ -19,6 +20,6 @@ public class BasicSeat extends Seat {
 
     @Override
     public List<String> getFacilities() {
-        return List.of("Standard seat");
+        return Arrays.asList("Standard seat");
     }
 }

@@ -1,11 +1,12 @@
 package TheaterSystem;
 
+import java.util.Arrays;
 import java.util.List;
 
 /** Quick test of the theater classes using a tiny hard-coded menu. */
 public class TheaterDemo {
     public static void main(String[] args) {
-        List<MenuItem> menu = List.of(
+        List<MenuItem> menu = Arrays.asList(
                 new MenuItem("Small Popcorn", "food", 6.50),
                 new MenuItem("Small Soda", "drink", 5.00));
 
@@ -31,29 +32,26 @@ public class TheaterDemo {
         int luxury = 0, enhanced = 0, basic = 0;
         for (Seat s : indoor.getSeats()) {
             switch (s.getCategory()) {
-                case "Luxury" -> luxury++;
-                case "Enhanced" -> enhanced++;
-                default -> basic++;
+                case "Luxury":
+                    luxury++;
+                    break;
+                case "Enhanced":
+                    enhanced++;
+                    break;
+                default:
+                    basic++;
             }
         }
         System.out.println("\nIndoor seats -> luxury: " + luxury
                 + ", enhanced: " + enhanced + ", basic: " + basic);
 
-        // Reservation logic
+        // Seats and parking spots (booking state is tracked per showing by BookingSystem)
         Seat first = indoor.getSeats().get(0);
-        System.out.println("\n" + first);
+        System.out.println("\n" + first + " -> id " + first.getId());
         System.out.println("Facilities: " + first.getFacilities());
-        System.out.println("Reserve once:  " + first.reserve());
-        System.out.println("Reserve again: " + first.reserve() + " (should be false)");
-        System.out.println(first);
-        System.out.println("Available seats: " + indoor.getAvailableReservables().size() + " of 80");
-        first.release();
-        System.out.println("After release:  " + first);
 
         DriveInTheater driveIn = (DriveInTheater) theaters[1];
         Parking spot = driveIn.getParkingSpots().get(0);
-        spot.reserve();
-        System.out.println("\n" + spot);
-        System.out.println("Drive-in available spots: " + driveIn.getAvailableReservables().size() + " of 25");
+        System.out.println(spot + " -> id " + spot.getId() + ", category " + spot.getCategory());
     }
 }

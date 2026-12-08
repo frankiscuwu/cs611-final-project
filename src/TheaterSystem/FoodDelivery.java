@@ -1,5 +1,7 @@
 package TheaterSystem;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /** Food delivered to the customer's spot (outdoor theaters only). */
@@ -9,7 +11,7 @@ public class FoodDelivery implements FoodService {
 
     public FoodDelivery(double deliveryFee, List<MenuItem> menu) {
         this.deliveryFee = deliveryFee;
-        this.menu = List.copyOf(menu);
+        this.menu = Collections.unmodifiableList(new ArrayList<>(menu));
     }
 
     public double getDeliveryFee() {

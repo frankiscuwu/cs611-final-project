@@ -4,16 +4,14 @@ import java.util.List;
 
 /**
  * Abstract parent of all indoor seats. It holds what every seat shares
- * (id and reserved status) and forces each seat type to supply its own
+ * (its id) and forces each seat type to supply its own
  * category, price and facilities.
  */
 public abstract class Seat implements Reservable {
     private final String seatId;      // e.g. "A1"
-    private boolean reserved;
 
     protected Seat(String seatId) {
         this.seatId = seatId;
-        this.reserved = false;
     }
 
     public String getSeatId() {
@@ -21,27 +19,15 @@ public abstract class Seat implements Reservable {
     }
 
     @Override
-    public boolean isReserved() {
-        return reserved;
-    }
-
-    @Override
-    public boolean reserve() {
-        if (reserved) {
-            return false;   // no double booking
-        }
-        reserved = true;
-        return true;
-    }
-
-    @Override
-    public void release() {
-        reserved = false;
+    public String getId() {
+        return seatId;
     }
 
     // Each seat type must answer these differently
+    @Override
     public abstract String getCategory();
 
+    @Override
     public abstract double getPrice();
 
     public abstract List<String> getFacilities();
@@ -49,7 +35,6 @@ public abstract class Seat implements Reservable {
     @Override
     public String toString() {
         return getCategory() + " seat " + seatId
-                + String.format(" ($%.2f)", getPrice())
-                + (reserved ? " [reserved]" : " [available]");
+                + String.format(" ($%.2f)", getPrice());
     }
 }

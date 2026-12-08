@@ -3,13 +3,16 @@ package TheaterSystem;
 /**
  * Contract for anything a customer can reserve (a seat, a parking spot).
  * Unrelated classes can share this ability, which is why it is an interface.
+ *
+ * Whether it is booked is NOT stored here: the same seat object is shared by
+ * every showing in a theater, so BookingSystem.Showing tracks bookings per showing.
  */
 public interface Reservable {
-    boolean isReserved();
+    /** Stable id within its theater, e.g. "A3" or "P12". Tickets.txt stores it. */
+    String getId();
 
-    /** @return true if the reservation worked, false if it was already taken */
-    boolean reserve();
+    double getPrice();
 
-    /** Cancels a reservation. */
-    void release();
+    /** e.g. "Luxury", "Enhanced", "Basic", "Parking". */
+    String getCategory();
 }

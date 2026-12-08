@@ -1,15 +1,16 @@
 package TheaterSystem;
 
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 
 /**
  * Loads the team's real data files and prints what was built.
- * Usage: java TheaterSystem.TheaterLoaderDemo [dataFolder]   (default: src/Data)
+ * Usage: java TheaterSystem.TheaterLoaderDemo [dataFolder]   (default: data)
  */
 public class TheaterLoaderDemo {
     public static void main(String[] args) throws Exception {
-        Path dataDir = Path.of(args.length > 0 ? args[0] : "src/Data");
+        Path dataDir = Paths.get(args.length > 0 ? args[0] : "data");
 
         List<MenuItem> menu = TheaterLoader.loadMenu(dataDir.resolve("Food_and_Drinks.txt"));
         List<Theater> theaters = TheaterLoader.loadTheaters(dataDir.resolve("Theaters.txt"), menu);

@@ -15,7 +15,8 @@ import java.util.List;
  * are ignored. Bad lines are reported and skipped, not fatal.
  */
 public class TheaterLoader {
-    // Theaters.txt has no city/size columns, so these defaults are used.
+    // Theaters.txt has no size columns, so these defaults are used.
+    // City is optional (third column); DEFAULT_CITY is used when it is missing.
     public static final String DEFAULT_CITY = "Boston";
     public static final int INDOOR_ROWS = 8;
     public static final int INDOOR_SEATS_PER_ROW = 10;
@@ -47,7 +48,7 @@ public class TheaterLoader {
         return menu;
     }
 
-    /** Theaters.txt: name, indoor|outdoor|drive-ins */
+    /** Theaters.txt: name, indoor|outdoor|drive-in[, city] */
     public static List<Theater> loadTheaters(Path file, List<MenuItem> menu) throws IOException {
         List<Theater> theaters = new ArrayList<>();
         int lineNo = 0;
@@ -59,22 +60,29 @@ public class TheaterLoader {
                 continue;
             }
             String[] parts = line.split(",");
-            if (parts.length != 2) {
-                warn(file, lineNo, "expected 2 fields: " + line);
+            if (parts.length < 2 || parts.length > 3) {
+                warn(file, lineNo, "expected 2 or 3 fields: " + line);
                 continue;
             }
             String name = parts[0].trim();
             String type = parts[1].trim().toLowerCase();
+            String city = parts.length == 3 ? parts[2].trim() : DEFAULT_CITY;
 
             // One place decides which class a type string becomes
             switch (type) {
-                case "indoor" -> theaters.add(new IndoorTheater(nextId++, name, DEFAULT_CITY,
-                        INDOOR_ROWS, INDOOR_SEATS_PER_ROW, menu));
-                case "outdoor" -> theaters.add(new OutdoorTheater(nextId++, name, DEFAULT_CITY,
-                        DELIVERY_FEE, menu));
-                case "drive-ins", "drive-in" -> theaters.add(new DriveInTheater(nextId++, name,
-                        DEFAULT_CITY, DRIVE_IN_SPOTS, menu));
-                default -> warn(file, lineNo, "unknown theater type '" + type + "'");
+                case "indoor":
+                    theaters.add(new IndoorTheater(nextId++, name, city,
+                            INDOOR_ROWS, INDOOR_SEATS_PER_ROW, menu));
+                    break;
+                case "outdoor":
+                    theaters.add(new OutdoorTheater(nextId++, name, city, DELIVERY_FEE, menu));
+                    break;
+                case "drive-ins":
+                case "drive-in":
+                    theaters.add(new DriveInTheater(nextId++, name, city, DRIVE_IN_SPOTS, menu));
+                    break;
+                default:
+                    warn(file, lineNo, "unknown theater type '" + type + "'");
             }
         }
         return theaters;

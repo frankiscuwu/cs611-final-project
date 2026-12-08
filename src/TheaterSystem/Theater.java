@@ -1,6 +1,5 @@
 package TheaterSystem;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -39,17 +38,6 @@ public abstract class Theater {
     public abstract List<Reservable> getReservables();
 
     public abstract FoodService getFoodService();
-
-    /** Same code works for every theater type, thanks to polymorphism. */
-    public List<Reservable> getAvailableReservables() {
-        List<Reservable> available = new ArrayList<>();
-        for (Reservable r : getReservables()) {
-            if (!r.isReserved()) {
-                available.add(r);
-            }
-        }
-        return available;
-    }
 
     @Override
     public String toString() {
