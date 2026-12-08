@@ -1,7 +1,7 @@
 package BookingSystem;
 
-import TheaterSystem.Reserveable;
-import TheaterSystem.Theater;
+import TheaterSystem.seating.Reservable;
+import TheaterSystem.theater.Theater;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -15,7 +15,7 @@ public class Showing {
     protected final List<Movie> movies;
     protected final LocalDateTime startTime;
     protected final Theater theater;
-    private final Set<Reserveable> bookedSeats = new HashSet<>();
+    private final Set<Reservable> bookedSeats = new HashSet<>();
 
     public Showing(int id, Movie movie, LocalDateTime startTime, Theater theater) {
         this(id, Collections.singletonList(movie), startTime, theater);
@@ -52,22 +52,35 @@ public class Showing {
         return startTime;
     }
 
-    public List<Reserveable> getAvailableSeats() {
-        List<Reserveable> free = new ArrayList<>(theater.getSeats());
+    /**
+     * False for theaters with nothing to reserve (outdoor): tickets there are
+     * general admission and carry no seat.
+     */
+    public boolean hasReservableSeating() {
+        return !theater.getReservables().isEmpty();
+    }
+
+    /**
+     * Seats/spots still free for THIS showing. Booking state lives here, not on the
+     * Reservable itself, because the theater's seat objects are shared by all its
+     * showings.
+     */
+    public List<Reservable> getAvailableSeats() {
+        List<Reservable> free = theater.getReservables();
         free.removeAll(bookedSeats);
         return free;
     }
 
-    public boolean isBooked(Reserveable seat) {
+    public boolean isBooked(Reservable seat) {
         return bookedSeats.contains(seat);
     }
 
-    void markBooked(Reserveable seat) {
-        if (!theater.getSeats().contains(seat)) {
-            throw new IllegalArgumentException("Seat " + seat.getId() + " is not in " + theater.getName());
+    void markBooked(Reservable seat) {
+        if (!theater.getReservables().contains(seat)) {
+            throw new IllegalArgumentException(seat.getId() + " is not in " + theater.getName());
         }
         if (!bookedSeats.add(seat)) {
-            throw new IllegalStateException("Seat " + seat.getId() + " is already booked");
+            throw new IllegalStateException(seat.getId() + " is already booked");
         }
     }
 }

@@ -1,6 +1,6 @@
 package BookingSystem;
 
-import TheaterSystem.Theater;
+import TheaterSystem.theater.Theater;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;

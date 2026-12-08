@@ -1,18 +1,18 @@
 package BookingSystem;
 
-import TheaterSystem.Reserveable;
-
+import BookingSystem.customer.Customer;
+import TheaterSystem.seating.Reservable;
 import java.time.LocalDateTime;
 
 public class Ticket {
     private final int id;
     private final Customer customer;
     private final Showing showing;
-    private final Reserveable seat;
+    private final Reservable seat;
     private final double pricePaid;
     private final LocalDateTime bookedAt;
 
-    public Ticket(int id, Customer customer, Showing showing, Reserveable seat,
+    public Ticket(int id, Customer customer, Showing showing, Reservable seat,
             double pricePaid, LocalDateTime bookedAt) {
         this.id = id;
         this.customer = customer;
@@ -34,7 +34,8 @@ public class Ticket {
         return showing;
     }
 
-    public Reserveable getSeat() {
+    /** null for general-admission tickets (theaters with nothing to reserve). */
+    public Reservable getSeat() {
         return seat;
     }
 
