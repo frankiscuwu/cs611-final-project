@@ -3,14 +3,12 @@ package BookingSystem;
 import BookingSystem.customer.BasicMembership;
 import BookingSystem.customer.Customer;
 import BookingSystem.customer.Membership;
-import BookingSystem.customer.PreferredMembership;
+import BookingSystem.customer.MembershipFactory;
 import TheaterSystem.food.MenuItem;
 import TheaterSystem.seating.Reservable;
 import TheaterSystem.theater.DoubleFeature;
-import TheaterSystem.theater.DriveInTheater;
-import TheaterSystem.theater.IndoorTheater;
-import TheaterSystem.theater.OutdoorTheater;
 import TheaterSystem.theater.Theater;
+import TheaterSystem.theater.TheaterFactory;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -22,6 +20,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -77,28 +76,8 @@ class DataLoader {
             try {
                 l.requireAtLeast(3);
                 int id = theaters.size() + 1;
-                String name = l.get(0);
-                String city = l.get(2);
-                // One place decides which class a type string becomes
-                switch (l.get(1).toLowerCase()) {
-                    case "indoor":
-                        l.requireAtLeast(5);
-                        theaters.add(new IndoorTheater(id, name, city,
-                                Integer.parseInt(l.get(3)), Integer.parseInt(l.get(4)), menu));
-                        break;
-                    case "outdoor":
-                        l.requireAtLeast(5);
-                        theaters.add(new OutdoorTheater(id, name, city,
-                                Integer.parseInt(l.get(3)), Double.parseDouble(l.get(4)), menu));
-                        break;
-                    case "drive-in":
-                    case "drive-ins":
-                        l.requireAtLeast(4);
-                        theaters.add(new DriveInTheater(id, name, city, Integer.parseInt(l.get(3)), menu));
-                        break;
-                    default:
-                        throw new IllegalArgumentException("unknown theater type '" + l.get(1) + "'");
-                }
+                theaters.add(TheaterFactory.create(id, l.get(1), l.get(0), l.get(2),
+                        Arrays.asList(l.fields).subList(3, l.size()), menu));
             } catch (RuntimeException e) {
                 l.warn(e);
             }
@@ -161,9 +140,14 @@ class DataLoader {
         for (Line l : read("Customers.txt")) {
             try {
                 l.requireAtLeast(3);
-                Membership m = l.get(2).equalsIgnoreCase("Preferred")
-                        ? new PreferredMembership()
-                        : new BasicMembership();
+                Membership m;
+                try {
+                    m = MembershipFactory.fromName(l.get(2));
+                } catch (IllegalArgumentException e) {
+                    // Keep the customer (and so their tickets) rather than drop them over a typo
+                    System.err.println(l.file + " line " + l.number + ": " + e.getMessage() + ", using Basic");
+                    m = new BasicMembership();
+                }
                 customers.add(new Customer(Integer.parseInt(l.get(0)), l.get(1), m));
             } catch (RuntimeException e) {
                 l.warn(e);

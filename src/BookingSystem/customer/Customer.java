@@ -27,6 +27,7 @@ public class Customer {
         return membership;
     }
 
+    /** Swaps the membership STRATEGY, e.g. on upgrade; the customer keeps its id and tickets. */
     public void setMembership(Membership membership) {
         this.membership = membership;
     }

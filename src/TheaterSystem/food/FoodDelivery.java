@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Food delivered to the customer's spot (outdoor theaters only). */
+/** STRATEGY: food delivered to the customer's spot (outdoor theaters only). */
 public class FoodDelivery implements FoodService {
     private final double deliveryFee;
     private final List<MenuItem> menu;

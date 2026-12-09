@@ -20,10 +20,21 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 /**
- * Single entry point for the GUI.
+ * Design pattern: FACADE.
+ *
+ * Single entry point for the GUI. It hides the loading/saving (DataLoader),
+ * per-showing seat tracking (Showing), theaters, seats and food services behind
+ * one small set of methods, so the GUI never has to coordinate those classes
+ * itself or know how the data is stored.
+ *
+ * It is also the subject in the OBSERVER pattern: GUI panels register a
+ * BookingListener and are told after every booking, cancellation, food order
+ * or membership change.
+ *
  * Theaters, menu, movies and showings are read from data/ at startup;
  * customers, tickets and food orders are read at startup and saved after every
  * change, so they survive a restart.
@@ -47,6 +58,7 @@ public class BookingSystem {
     private final List<Customer> customers;
     private final List<Ticket> tickets;
     private final List<FoodOrder> foodOrders;
+    private final List<BookingListener> listeners = new ArrayList<>();
 
     /** Reads data/ relative to the working directory, so run from the repo root. */
     public BookingSystem() {
@@ -74,6 +86,32 @@ public class BookingSystem {
 
     private LocalDateTime now() {
         return LocalDateTime.now(clock);
+    }
+
+    // ---- observers ----
+    /** Registers a listener to be told about every change (see BookingListener). */
+    public void addListener(BookingListener listener) {
+        if (listener != null && !listeners.contains(listener))
+            listeners.add(listener);
+    }
+
+    public void removeListener(BookingListener listener) {
+        listeners.remove(listener);
+    }
+
+    /**
+     * Notifies every listener. The change is already saved by now, so a
+     * listener that throws is logged and skipped rather than making the
+     * caller think the change failed.
+     */
+    private void fire(Consumer<BookingListener> event) {
+        for (BookingListener l : new ArrayList<>(listeners)) {
+            try {
+                event.accept(l);
+            } catch (RuntimeException e) {
+                System.err.println("BookingListener " + l + " failed: " + e);
+            }
+        }
     }
 
     public List<Theater> getTheaters() {
@@ -198,6 +236,7 @@ public class BookingSystem {
             customers.remove(c);
             throw e;
         }
+        fire(l -> l.customerCreated(c));
         return c;
     }
 
@@ -221,6 +260,7 @@ public class BookingSystem {
             customer.setMembership(old);
             throw e;
         }
+        fire(l -> l.membershipChanged(customer));
         return PREFERRED_UPGRADE_PRICE;
     }
 
@@ -300,6 +340,7 @@ public class BookingSystem {
         } else {
             s.unmarkBooked(ticket.getSeat());
         }
+        fire(l -> l.ticketCancelled(ticket));
     }
 
     public List<Ticket> getTickets(Customer customer) {
@@ -326,6 +367,7 @@ public class BookingSystem {
             tickets.remove(t);
             throw e;
         }
+        fire(l -> l.ticketBooked(t));
         return t;
     }
 
@@ -370,6 +412,7 @@ public class BookingSystem {
             foodOrders.remove(o);
             throw e;
         }
+        fire(l -> l.foodOrdered(o));
         return o;
     }
 

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Food counter inside the theater grounds (indoor and drive-in). */
+/** STRATEGY: food counter inside the theater grounds (indoor and drive-in). */
 public class ConcessionStand implements FoodService {
     private final List<MenuItem> menu;
 
