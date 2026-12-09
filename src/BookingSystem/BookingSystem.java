@@ -99,6 +99,21 @@ public class BookingSystem {
         return Collections.unmodifiableList(movies);
     }
 
+    /**
+     * One search box for the GUI: title (substring), genre and release date are
+     * combined with AND, and any that is null/blank is ignored. All three empty
+     * returns every movie.
+     */
+    public List<Movie> search(String title, String genre, LocalDate releaseDate) {
+        String t = title == null ? "" : title.trim().toLowerCase();
+        String g = genre == null ? "" : genre.trim();
+        return movies.stream()
+                .filter(m -> t.isEmpty() || m.getTitle().toLowerCase().contains(t))
+                .filter(m -> g.isEmpty() || m.getGenre().equalsIgnoreCase(g))
+                .filter(m -> releaseDate == null || releaseDate.equals(m.getReleaseDate()))
+                .collect(Collectors.toList());
+    }
+
     /** Case-insensitive substring match; a blank query returns every movie. */
     public List<Movie> searchByTitle(String query) {
         if (query == null || query.trim().isEmpty())

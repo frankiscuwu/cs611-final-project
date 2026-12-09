@@ -18,11 +18,19 @@ import java.util.List;
  */
 public class IndoorTheater extends Theater {
     private final List<Seat> seats = new ArrayList<>();
+    private final int rows;
+    private final int seatsPerRow;
     private final FoodService foodService;
 
     public IndoorTheater(int id, String name, String city, int rows, int seatsPerRow,
                          List<MenuItem> menu) {
         super(id, name, city);
+        if (rows <= 0 || rows > 26 || seatsPerRow <= 0) {
+            throw new IllegalArgumentException("need 1-26 rows and a positive seats per row, got "
+                    + rows + " x " + seatsPerRow);
+        }
+        this.rows = rows;
+        this.seatsPerRow = seatsPerRow;
         this.foodService = new ConcessionStand(menu);
         int luxuryRows = Math.max(1, rows / 4);
         int enhancedRows = Math.max(1, rows / 4);
@@ -42,8 +50,26 @@ public class IndoorTheater extends Theater {
         }
     }
 
+    /** Seats in row order: A1..A{seatsPerRow}, B1.., so index = row * seatsPerRow + (n - 1). */
     public List<Seat> getSeats() {
         return new ArrayList<>(seats);
+    }
+
+    /** Number of rows; row 0 is "A", nearest the screen. */
+    public int getRows() {
+        return rows;
+    }
+
+    public int getSeatsPerRow() {
+        return seatsPerRow;
+    }
+
+    /** The seat at a 0-based row and column, for drawing a seat grid. */
+    public Seat getSeat(int row, int col) {
+        if (row < 0 || row >= rows || col < 0 || col >= seatsPerRow) {
+            throw new IndexOutOfBoundsException("no seat at row " + row + ", column " + col);
+        }
+        return seats.get(row * seatsPerRow + col);
     }
 
     @Override

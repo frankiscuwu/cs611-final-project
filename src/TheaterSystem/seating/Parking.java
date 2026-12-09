@@ -1,5 +1,8 @@
 package TheaterSystem.seating;
 
+import java.util.Arrays;
+import java.util.List;
+
 /**
  * A parking space at a drive-in theater. It is not a Seat, but it can be
  * reserved, so it implements Reservable directly.
@@ -30,6 +33,11 @@ public class Parking implements Reservable {
     @Override
     public String getCategory() {
         return "Parking";
+    }
+
+    @Override
+    public List<String> getFacilities() {
+        return Arrays.asList("One car", "Audio over FM radio");
     }
 
     @Override

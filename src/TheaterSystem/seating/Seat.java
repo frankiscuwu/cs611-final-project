@@ -30,6 +30,7 @@ public abstract class Seat implements Reservable {
     @Override
     public abstract double getPrice();
 
+    @Override
     public abstract List<String> getFacilities();
 
     @Override

@@ -3,8 +3,10 @@ package BookingSystem;
 import TheaterSystem.food.MenuItem;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -59,5 +61,15 @@ public class FoodOrder {
 
     public LocalDateTime getOrderedAt() {
         return orderedAt;
+    }
+
+    /** e.g. "Order #3: Small Popcorn x2, Soda x1 ($25.50)" */
+    @Override
+    public String toString() {
+        List<String> parts = new ArrayList<>();
+        for (Map.Entry<MenuItem, Integer> e : items.entrySet()) {
+            parts.add(e.getKey().getName() + " x" + e.getValue());
+        }
+        return String.format("Order #%d: %s ($%.2f)", id, String.join(", ", parts), getTotal());
     }
 }

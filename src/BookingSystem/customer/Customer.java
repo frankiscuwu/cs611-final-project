@@ -30,4 +30,9 @@ public class Customer {
     public void setMembership(Membership membership) {
         this.membership = membership;
     }
+
+    @Override
+    public String toString() {
+        return name + " (" + membership.getName() + ")";
+    }
 }
