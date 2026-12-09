@@ -19,6 +19,11 @@ public class FoodDelivery implements FoodService {
     }
 
     @Override
+    public double getServiceFee() {
+        return deliveryFee;
+    }
+
+    @Override
     public String describeService() {
         return String.format("Food delivery to your spot (fee $%.2f)", deliveryFee);
     }

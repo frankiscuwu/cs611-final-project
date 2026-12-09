@@ -9,6 +9,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class Showing {
     protected final int id;
@@ -51,6 +52,11 @@ public class Showing {
 
     public LocalDateTime getStartTime() {
         return startTime;
+    }
+
+    /** True once the showing has begun; it can no longer be booked or cancelled. */
+    public boolean hasStarted(LocalDateTime now) {
+        return !now.isBefore(startTime);
     }
 
     /**
@@ -103,5 +109,22 @@ public class Showing {
         if (!bookedSeats.add(seat)) {
             throw new IllegalStateException(seat.getId() + " is already booked");
         }
+    }
+
+    /** Undoes markBooked (ticket cancelled or failed to save). */
+    void unmarkBooked(Reservable seat) {
+        bookedSeats.remove(seat);
+    }
+
+    /** Undoes markGeneralAdmission. */
+    void unmarkGeneralAdmission() {
+        if (generalAdmissionSold > 0) {
+            generalAdmissionSold--;
+        }
+    }
+
+    @Override
+    public String toString() {
+        return movies.stream().map(Movie::getTitle).collect(Collectors.joining(" + ")) + " at " + theater.getName() + ", " + startTime.format(DataLoader.SHOWTIME);
     }
 }

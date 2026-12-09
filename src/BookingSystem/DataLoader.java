@@ -6,6 +6,7 @@ import BookingSystem.customer.Membership;
 import BookingSystem.customer.PreferredMembership;
 import TheaterSystem.food.MenuItem;
 import TheaterSystem.seating.Reservable;
+import TheaterSystem.theater.DoubleFeature;
 import TheaterSystem.theater.DriveInTheater;
 import TheaterSystem.theater.IndoorTheater;
 import TheaterSystem.theater.OutdoorTheater;
@@ -23,6 +24,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -39,6 +41,8 @@ import java.util.Map;
  * Customers.txt id, name, membership (Basic|Preferred) -- written by save
  * Tickets.txt id, customerId, showingId, seatId (blank = general admission),
  * price, bookedAt (ISO) -- written by save
+ * FoodOrders.txt id, ticketId, items (name x qty; ...), serviceFee, orderedAt (ISO)
+ * -- written by save
  *
  * Bad lines are skipped with a warning so one typo doesn't stop the app from
  * starting.
@@ -132,7 +136,14 @@ class DataLoader {
                 Theater theater = lookup(theaterByName, l.get(1).toLowerCase(), "theater");
                 LocalDateTime start = LocalDateTime.parse(l.get(2), SHOWTIME);
                 Movie first = lookup(movieByTitle, l.get(3).toLowerCase(), "movie");
-                if (l.size() >= 5) {
+                // Outdoor and drive-in theaters always show a double feature; indoor never does
+                boolean needsDouble = theater instanceof DoubleFeature;
+                boolean isDouble = l.size() >= 5;
+                if (needsDouble != isDouble) {
+                    throw new IllegalArgumentException(theater.getName()
+                            + (needsDouble ? " only shows double features" : " does not show double features"));
+                }
+                if (isDouble) {
                     Movie second = lookup(movieByTitle, l.get(4).toLowerCase(), "movie");
                     showings.add(new DoubleShowing(id, first, second, start, theater));
                 } else {
@@ -192,6 +203,37 @@ class DataLoader {
         return tickets;
     }
 
+    List<FoodOrder> loadFoodOrders(List<Ticket> tickets, List<MenuItem> menu) {
+        Map<Integer, Ticket> ticketById = new HashMap<>();
+        for (Ticket t : tickets)
+            ticketById.put(t.getId(), t);
+        Map<String, MenuItem> itemByName = new HashMap<>();
+        for (MenuItem m : menu)
+            itemByName.put(m.getName().toLowerCase(), m);
+
+        List<FoodOrder> orders = new ArrayList<>();
+        for (Line l : read("FoodOrders.txt")) {
+            try {
+                l.requireAtLeast(5);
+                Ticket t = lookup(ticketById, Integer.parseInt(l.get(1)), "ticket");
+                Map<MenuItem, Integer> items = new LinkedHashMap<>();
+                for (String part : l.get(2).split(";")) {
+                    part = part.trim();
+                    int x = part.lastIndexOf(" x");
+                    if (x < 0)
+                        throw new IllegalArgumentException("bad item '" + part + "', expected 'name x qty'");
+                    MenuItem item = lookup(itemByName, part.substring(0, x).trim().toLowerCase(), "menu item");
+                    items.merge(item, Integer.parseInt(part.substring(x + 2).trim()), Integer::sum);
+                }
+                orders.add(new FoodOrder(Integer.parseInt(l.get(0)), t, items,
+                        Double.parseDouble(l.get(3)), LocalDateTime.parse(l.get(4))));
+            } catch (RuntimeException e) {
+                l.warn(e);
+            }
+        }
+        return orders;
+    }
+
     void saveCustomers(List<Customer> customers) {
         List<String> out = new ArrayList<>();
         out.add("// id, name, membership");
@@ -203,13 +245,27 @@ class DataLoader {
 
     void saveTickets(List<Ticket> tickets) {
         List<String> out = new ArrayList<>();
-        out.add("// id, customerId, showingId, seatId, pricePaid, bookedAt");
+        out.add("// id, customerId, showingId, seatId (blank = general admission), pricePaid, bookedAt");
         for (Ticket t : tickets) {
             out.add(t.getId() + ", " + t.getCustomer().getId() + ", " + t.getShowing().getId() + ", "
                     + (t.getSeat() == null ? "" : t.getSeat().getId()) + ", " + t.getPricePaid() + ", "
                     + t.getBookedAt());
         }
         write("Tickets.txt", out);
+    }
+
+    void saveFoodOrders(List<FoodOrder> orders) {
+        List<String> out = new ArrayList<>();
+        out.add("// id, ticketId, items (name x qty; ...), serviceFee, orderedAt");
+        for (FoodOrder o : orders) {
+            List<String> items = new ArrayList<>();
+            for (Map.Entry<MenuItem, Integer> e : o.getItems().entrySet()) {
+                items.add(clean(e.getKey().getName()) + " x" + e.getValue());
+            }
+            out.add(o.getId() + ", " + o.getTicket().getId() + ", " + String.join("; ", items) + ", "
+                    + o.getServiceFee() + ", " + o.getOrderedAt());
+        }
+        write("FoodOrders.txt", out);
     }
 
     private static Reservable findSeat(Showing s, String seatId) {
