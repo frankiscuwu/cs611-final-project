@@ -1,0 +1,1094 @@
+// id, theater, start (yyyy-MM-dd HH:mm), movie[, second movie for double features]
+// ids must stay stable once tickets exist: Tickets.txt refers to them.
+1, AMC BOSTON, 2026-12-06 14:00, Avengers: Endgame
+2, AMC BOSTON, 2026-12-06 17:30, Dune: Part Two
+3, AMC BOSTON, 2026-12-06 20:45, Spider-Man: Across the Spider-Verse
+4, Tsai Theaters, 2026-12-06 14:00, Barbie
+5, Tsai Theaters, 2026-12-06 17:30, The Lion King
+6, Tsai Theaters, 2026-12-06 20:45, Titanic
+7, Boston Commons Showings, 2026-12-06 19:00, Get Out, Avengers: Endgame
+8, Copley Cinemas, 2026-12-06 14:00, Avengers: Infinity War
+9, Copley Cinemas, 2026-12-06 17:30, Oppenheimer
+10, Copley Cinemas, 2026-12-06 20:45, Inside Out 2
+11, McDonalds Movies, 2026-12-06 19:30, Top Gun: Maverick, Sinners
+12, Fenway Picture House, 2026-12-06 14:00, Sinners
+13, Fenway Picture House, 2026-12-06 17:30, Avengers: Endgame
+14, Fenway Picture House, 2026-12-06 20:45, Dune: Part Two
+15, Charles River Screenings, 2026-12-06 19:00, The Dark Knight, Spider-Man: Across the Spider-Verse
+16, Back Bay Cinema, 2026-12-06 14:00, Deadpool & Wolverine
+17, Back Bay Cinema, 2026-12-06 17:30, Get Out
+18, Back Bay Cinema, 2026-12-06 20:45, A Minecraft Movie
+19, Seaport Starlight Theater, 2026-12-06 19:00, Parasite, Interstellar
+20, Route 9 Drive-In, 2026-12-06 19:30, Inception, The Lion King
+21, Cambridge Film Hall, 2026-12-06 14:00, Spider-Man: Across the Spider-Verse
+22, Cambridge Film Hall, 2026-12-06 17:30, Sinners
+23, Cambridge Film Hall, 2026-12-06 20:45, Avengers: Endgame
+24, Harbor Lights Cinema, 2026-12-06 14:00, Titanic
+25, Harbor Lights Cinema, 2026-12-06 17:30, The Dark Knight
+26, Harbor Lights Cinema, 2026-12-06 20:45, Barbie
+27, Esplanade Movie Nights, 2026-12-06 19:00, Interstellar, Get Out
+28, Somerville Square Theaters, 2026-12-06 14:00, Inside Out 2
+29, Somerville Square Theaters, 2026-12-06 17:30, Parasite
+30, Somerville Square Theaters, 2026-12-06 20:45, Avengers: Infinity War
+31, Quincy Twilight Drive-In, 2026-12-06 19:30, Jurassic Park, Top Gun: Maverick
+32, Kenmore Cinemas, 2026-12-06 14:00, Dune: Part Two
+33, Kenmore Cinemas, 2026-12-06 17:30, Spider-Man: Across the Spider-Verse
+34, Kenmore Cinemas, 2026-12-06 20:45, Sinners
+35, Jamaica Plain Pond Showings, 2026-12-06 19:00, The Lion King, Inception
+36, Newbury Street Screens, 2026-12-06 14:00, A Minecraft Movie
+37, Newbury Street Screens, 2026-12-06 17:30, Interstellar
+38, Newbury Street Screens, 2026-12-06 20:45, Deadpool & Wolverine
+39, Revere Beach Drive-In, 2026-12-06 19:30, Oppenheimer, Jurassic Park
+40, Allston Indie Cinema, 2026-12-06 14:00, Wicked
+41, Allston Indie Cinema, 2026-12-06 17:30, Jurassic Park
+42, Allston Indie Cinema, 2026-12-06 20:45, Inception
+43, AMC BOSTON, 2026-12-07 14:00, Inception
+44, AMC BOSTON, 2026-12-07 17:30, Top Gun: Maverick
+45, AMC BOSTON, 2026-12-07 20:45, Wicked
+46, Tsai Theaters, 2026-12-07 14:00, Spider-Man: Across the Spider-Verse
+47, Tsai Theaters, 2026-12-07 17:30, Sinners
+48, Tsai Theaters, 2026-12-07 20:45, Avengers: Endgame
+49, Boston Commons Showings, 2026-12-07 19:00, Titanic, Inception
+50, Copley Cinemas, 2026-12-07 14:00, Interstellar
+51, Copley Cinemas, 2026-12-07 17:30, Deadpool & Wolverine
+52, Copley Cinemas, 2026-12-07 20:45, Get Out
+53, McDonalds Movies, 2026-12-07 19:30, Inside Out 2, Jurassic Park
+54, Fenway Picture House, 2026-12-07 14:00, Jurassic Park
+55, Fenway Picture House, 2026-12-07 17:30, Inception
+56, Fenway Picture House, 2026-12-07 20:45, Top Gun: Maverick
+57, Charles River Screenings, 2026-12-07 19:00, Dune: Part Two, Wicked
+58, Back Bay Cinema, 2026-12-07 14:00, The Lion King
+59, Back Bay Cinema, 2026-12-07 17:30, Titanic
+60, Back Bay Cinema, 2026-12-07 20:45, The Dark Knight
+61, Seaport Starlight Theater, 2026-12-07 19:00, A Minecraft Movie, Barbie
+62, Route 9 Drive-In, 2026-12-07 19:30, Oppenheimer, Sinners
+63, Cambridge Film Hall, 2026-12-07 14:00, Wicked
+64, Cambridge Film Hall, 2026-12-07 17:30, Jurassic Park
+65, Cambridge Film Hall, 2026-12-07 20:45, Inception
+66, Harbor Lights Cinema, 2026-12-07 14:00, Avengers: Endgame
+67, Harbor Lights Cinema, 2026-12-07 17:30, Dune: Part Two
+68, Harbor Lights Cinema, 2026-12-07 20:45, Spider-Man: Across the Spider-Verse
+69, Esplanade Movie Nights, 2026-12-07 19:00, Barbie, Titanic
+70, Somerville Square Theaters, 2026-12-07 14:00, Get Out
+71, Somerville Square Theaters, 2026-12-07 17:30, A Minecraft Movie
+72, Somerville Square Theaters, 2026-12-07 20:45, Interstellar
+73, Quincy Twilight Drive-In, 2026-12-07 19:30, Avengers: Infinity War, The Lion King
+74, Kenmore Cinemas, 2026-12-07 14:00, Top Gun: Maverick
+75, Kenmore Cinemas, 2026-12-07 17:30, Wicked
+76, Kenmore Cinemas, 2026-12-07 20:45, Jurassic Park
+77, Jamaica Plain Pond Showings, 2026-12-07 19:00, Sinners, Oppenheimer
+78, Newbury Street Screens, 2026-12-07 14:00, The Dark Knight
+79, Newbury Street Screens, 2026-12-07 17:30, Barbie
+80, Newbury Street Screens, 2026-12-07 20:45, The Lion King
+81, Revere Beach Drive-In, 2026-12-07 19:30, Deadpool & Wolverine, Avengers: Infinity War
+82, Allston Indie Cinema, 2026-12-07 14:00, Parasite
+83, Allston Indie Cinema, 2026-12-07 17:30, Avengers: Infinity War
+84, Allston Indie Cinema, 2026-12-07 20:45, Oppenheimer
+85, AMC BOSTON, 2026-12-08 14:00, Oppenheimer
+86, AMC BOSTON, 2026-12-08 17:30, Inside Out 2
+87, AMC BOSTON, 2026-12-08 20:45, Parasite
+88, Tsai Theaters, 2026-12-08 14:00, Wicked
+89, Tsai Theaters, 2026-12-08 17:30, Jurassic Park
+90, Tsai Theaters, 2026-12-08 20:45, Inception
+91, Boston Commons Showings, 2026-12-08 19:00, Avengers: Endgame, Barbie
+92, Copley Cinemas, 2026-12-08 14:00, Barbie
+93, Copley Cinemas, 2026-12-08 17:30, The Lion King
+94, Copley Cinemas, 2026-12-08 20:45, Titanic
+95, McDonalds Movies, 2026-12-08 19:30, Get Out, Avengers: Infinity War
+96, Fenway Picture House, 2026-12-08 14:00, Avengers: Infinity War
+97, Fenway Picture House, 2026-12-08 17:30, Oppenheimer
+98, Fenway Picture House, 2026-12-08 20:45, Inside Out 2
+99, Charles River Screenings, 2026-12-08 19:00, Top Gun: Maverick, Parasite
+100, Back Bay Cinema, 2026-12-08 14:00, Sinners
+101, Back Bay Cinema, 2026-12-08 17:30, Avengers: Endgame
+102, Back Bay Cinema, 2026-12-08 20:45, Dune: Part Two
+103, Seaport Starlight Theater, 2026-12-08 19:00, The Dark Knight, Inside Out 2
+104, Route 9 Drive-In, 2026-12-08 19:30, Deadpool & Wolverine, Jurassic Park
+105, Cambridge Film Hall, 2026-12-08 14:00, Parasite
+106, Cambridge Film Hall, 2026-12-08 17:30, Avengers: Infinity War
+107, Cambridge Film Hall, 2026-12-08 20:45, Oppenheimer
+108, Harbor Lights Cinema, 2026-12-08 14:00, Inception
+109, Harbor Lights Cinema, 2026-12-08 17:30, Top Gun: Maverick
+110, Harbor Lights Cinema, 2026-12-08 20:45, Wicked
+111, Esplanade Movie Nights, 2026-12-08 19:00, Spider-Man: Across the Spider-Verse, Avengers: Endgame
+112, Somerville Square Theaters, 2026-12-08 14:00, Titanic
+113, Somerville Square Theaters, 2026-12-08 17:30, The Dark Knight
+114, Somerville Square Theaters, 2026-12-08 20:45, Barbie
+115, Quincy Twilight Drive-In, 2026-12-08 19:30, Interstellar, Sinners
+116, Kenmore Cinemas, 2026-12-08 14:00, Inside Out 2
+117, Kenmore Cinemas, 2026-12-08 17:30, Parasite
+118, Kenmore Cinemas, 2026-12-08 20:45, Avengers: Infinity War
+119, Jamaica Plain Pond Showings, 2026-12-08 19:00, Jurassic Park, Deadpool & Wolverine
+120, Newbury Street Screens, 2026-12-08 14:00, Dune: Part Two
+121, Newbury Street Screens, 2026-12-08 17:30, Spider-Man: Across the Spider-Verse
+122, Newbury Street Screens, 2026-12-08 20:45, Sinners
+123, Revere Beach Drive-In, 2026-12-08 19:30, The Lion King, Interstellar
+124, Allston Indie Cinema, 2026-12-08 14:00, A Minecraft Movie
+125, Allston Indie Cinema, 2026-12-08 17:30, Interstellar
+126, Allston Indie Cinema, 2026-12-08 20:45, Deadpool & Wolverine
+127, AMC BOSTON, 2026-12-09 14:00, Deadpool & Wolverine
+128, AMC BOSTON, 2026-12-09 17:30, Get Out
+129, AMC BOSTON, 2026-12-09 20:45, A Minecraft Movie
+130, Tsai Theaters, 2026-12-09 14:00, Parasite
+131, Tsai Theaters, 2026-12-09 17:30, Avengers: Infinity War
+132, Tsai Theaters, 2026-12-09 20:45, Oppenheimer
+133, Boston Commons Showings, 2026-12-09 19:00, Inception, Spider-Man: Across the Spider-Verse
+134, Copley Cinemas, 2026-12-09 14:00, Spider-Man: Across the Spider-Verse
+135, Copley Cinemas, 2026-12-09 17:30, Sinners
+136, Copley Cinemas, 2026-12-09 20:45, Avengers: Endgame
+137, McDonalds Movies, 2026-12-09 19:30, Titanic, Interstellar
+138, Fenway Picture House, 2026-12-09 14:00, Interstellar
+139, Fenway Picture House, 2026-12-09 17:30, Deadpool & Wolverine
+140, Fenway Picture House, 2026-12-09 20:45, Get Out
+141, Charles River Screenings, 2026-12-09 19:00, Inside Out 2, A Minecraft Movie
+142, Back Bay Cinema, 2026-12-09 14:00, Jurassic Park
+143, Back Bay Cinema, 2026-12-09 17:30, Inception
+144, Back Bay Cinema, 2026-12-09 20:45, Top Gun: Maverick
+145, Seaport Starlight Theater, 2026-12-09 19:00, Dune: Part Two, Get Out
+146, Route 9 Drive-In, 2026-12-09 19:30, The Lion King, Avengers: Infinity War
+147, Cambridge Film Hall, 2026-12-09 14:00, A Minecraft Movie
+148, Cambridge Film Hall, 2026-12-09 17:30, Interstellar
+149, Cambridge Film Hall, 2026-12-09 20:45, Deadpool & Wolverine
+150, Harbor Lights Cinema, 2026-12-09 14:00, Oppenheimer
+151, Harbor Lights Cinema, 2026-12-09 17:30, Inside Out 2
+152, Harbor Lights Cinema, 2026-12-09 20:45, Parasite
+153, Esplanade Movie Nights, 2026-12-09 19:00, Wicked, Inception
+154, Somerville Square Theaters, 2026-12-09 14:00, Avengers: Endgame
+155, Somerville Square Theaters, 2026-12-09 17:30, Dune: Part Two
+156, Somerville Square Theaters, 2026-12-09 20:45, Spider-Man: Across the Spider-Verse
+157, Quincy Twilight Drive-In, 2026-12-09 19:30, Barbie, Jurassic Park
+158, Kenmore Cinemas, 2026-12-09 14:00, Get Out
+159, Kenmore Cinemas, 2026-12-09 17:30, A Minecraft Movie
+160, Kenmore Cinemas, 2026-12-09 20:45, Interstellar
+161, Jamaica Plain Pond Showings, 2026-12-09 19:00, Avengers: Infinity War, Wicked
+162, Newbury Street Screens, 2026-12-09 14:00, Top Gun: Maverick
+163, Newbury Street Screens, 2026-12-09 17:30, Wicked
+164, Newbury Street Screens, 2026-12-09 20:45, Jurassic Park
+165, Revere Beach Drive-In, 2026-12-09 19:30, Sinners, Barbie
+166, Allston Indie Cinema, 2026-12-09 14:00, The Dark Knight
+167, Allston Indie Cinema, 2026-12-09 17:30, Barbie
+168, Allston Indie Cinema, 2026-12-09 20:45, The Lion King
+169, AMC BOSTON, 2026-12-10 14:00, The Lion King
+170, AMC BOSTON, 2026-12-10 17:30, Titanic
+171, AMC BOSTON, 2026-12-10 20:45, The Dark Knight
+172, Tsai Theaters, 2026-12-10 14:00, A Minecraft Movie
+173, Tsai Theaters, 2026-12-10 17:30, Interstellar
+174, Tsai Theaters, 2026-12-10 20:45, Deadpool & Wolverine
+175, Boston Commons Showings, 2026-12-10 19:00, Oppenheimer, Wicked
+176, Copley Cinemas, 2026-12-10 14:00, Wicked
+177, Copley Cinemas, 2026-12-10 17:30, Jurassic Park
+178, Copley Cinemas, 2026-12-10 20:45, Inception
+179, McDonalds Movies, 2026-12-10 19:30, Avengers: Endgame, Top Gun: Maverick
+180, Fenway Picture House, 2026-12-10 14:00, Barbie
+181, Fenway Picture House, 2026-12-10 17:30, The Lion King
+182, Fenway Picture House, 2026-12-10 20:45, Titanic
+183, Charles River Screenings, 2026-12-10 19:00, Get Out, The Dark Knight
+184, Back Bay Cinema, 2026-12-10 14:00, Avengers: Infinity War
+185, Back Bay Cinema, 2026-12-10 17:30, Oppenheimer
+186, Back Bay Cinema, 2026-12-10 20:45, Inside Out 2
+187, Seaport Starlight Theater, 2026-12-10 19:00, Top Gun: Maverick, Titanic
+188, Route 9 Drive-In, 2026-12-10 19:30, Sinners, Interstellar
+189, Cambridge Film Hall, 2026-12-10 14:00, The Dark Knight
+190, Cambridge Film Hall, 2026-12-10 17:30, Barbie
+191, Cambridge Film Hall, 2026-12-10 20:45, The Lion King
+192, Harbor Lights Cinema, 2026-12-10 14:00, Deadpool & Wolverine
+193, Harbor Lights Cinema, 2026-12-10 17:30, Get Out
+194, Harbor Lights Cinema, 2026-12-10 20:45, A Minecraft Movie
+195, Esplanade Movie Nights, 2026-12-10 19:00, Parasite, Oppenheimer
+196, Somerville Square Theaters, 2026-12-10 14:00, Inception
+197, Somerville Square Theaters, 2026-12-10 17:30, Top Gun: Maverick
+198, Somerville Square Theaters, 2026-12-10 20:45, Wicked
+199, Quincy Twilight Drive-In, 2026-12-10 19:30, Spider-Man: Across the Spider-Verse, Avengers: Infinity War
+200, Kenmore Cinemas, 2026-12-10 14:00, Titanic
+201, Kenmore Cinemas, 2026-12-10 17:30, The Dark Knight
+202, Kenmore Cinemas, 2026-12-10 20:45, Barbie
+203, Jamaica Plain Pond Showings, 2026-12-10 19:00, Interstellar, Parasite
+204, Newbury Street Screens, 2026-12-10 14:00, Inside Out 2
+205, Newbury Street Screens, 2026-12-10 17:30, Parasite
+206, Newbury Street Screens, 2026-12-10 20:45, Avengers: Infinity War
+207, Revere Beach Drive-In, 2026-12-10 19:30, Jurassic Park, Spider-Man: Across the Spider-Verse
+208, Allston Indie Cinema, 2026-12-10 14:00, Dune: Part Two
+209, Allston Indie Cinema, 2026-12-10 17:30, Spider-Man: Across the Spider-Verse
+210, Allston Indie Cinema, 2026-12-10 20:45, Sinners
+211, AMC BOSTON, 2026-12-11 14:00, Sinners
+212, AMC BOSTON, 2026-12-11 17:30, Avengers: Endgame
+213, AMC BOSTON, 2026-12-11 20:45, Dune: Part Two
+214, Tsai Theaters, 2026-12-11 14:00, The Dark Knight
+215, Tsai Theaters, 2026-12-11 17:30, Barbie
+216, Tsai Theaters, 2026-12-11 20:45, The Lion King
+217, Boston Commons Showings, 2026-12-11 19:00, Deadpool & Wolverine, Parasite
+218, Copley Cinemas, 2026-12-11 14:00, Parasite
+219, Copley Cinemas, 2026-12-11 17:30, Avengers: Infinity War
+220, Copley Cinemas, 2026-12-11 20:45, Oppenheimer
+221, McDonalds Movies, 2026-12-11 19:30, Inception, Inside Out 2
+222, Fenway Picture House, 2026-12-11 14:00, Spider-Man: Across the Spider-Verse
+223, Fenway Picture House, 2026-12-11 17:30, Sinners
+224, Fenway Picture House, 2026-12-11 20:45, Avengers: Endgame
+225, Charles River Screenings, 2026-12-11 19:00, Titanic, Dune: Part Two
+226, Back Bay Cinema, 2026-12-11 14:00, Interstellar
+227, Back Bay Cinema, 2026-12-11 17:30, Deadpool & Wolverine
+228, Back Bay Cinema, 2026-12-11 20:45, Get Out
+229, Seaport Starlight Theater, 2026-12-11 19:00, Inside Out 2, Avengers: Endgame
+230, Route 9 Drive-In, 2026-12-11 19:30, Jurassic Park, Barbie
+231, Cambridge Film Hall, 2026-12-11 14:00, Dune: Part Two
+232, Cambridge Film Hall, 2026-12-11 17:30, Spider-Man: Across the Spider-Verse
+233, Cambridge Film Hall, 2026-12-11 20:45, Sinners
+234, Harbor Lights Cinema, 2026-12-11 14:00, The Lion King
+235, Harbor Lights Cinema, 2026-12-11 17:30, Titanic
+236, Harbor Lights Cinema, 2026-12-11 20:45, The Dark Knight
+237, Esplanade Movie Nights, 2026-12-11 19:00, A Minecraft Movie, Deadpool & Wolverine
+238, Somerville Square Theaters, 2026-12-11 14:00, Oppenheimer
+239, Somerville Square Theaters, 2026-12-11 17:30, Inside Out 2
+240, Somerville Square Theaters, 2026-12-11 20:45, Parasite
+241, Quincy Twilight Drive-In, 2026-12-11 19:30, Wicked, Interstellar
+242, Kenmore Cinemas, 2026-12-11 14:00, Avengers: Endgame
+243, Kenmore Cinemas, 2026-12-11 17:30, Dune: Part Two
+244, Kenmore Cinemas, 2026-12-11 20:45, Spider-Man: Across the Spider-Verse
+245, Jamaica Plain Pond Showings, 2026-12-11 19:00, Barbie, A Minecraft Movie
+246, Newbury Street Screens, 2026-12-11 14:00, Get Out
+247, Newbury Street Screens, 2026-12-11 17:30, A Minecraft Movie
+248, Newbury Street Screens, 2026-12-11 20:45, Interstellar
+249, Revere Beach Drive-In, 2026-12-11 19:30, Avengers: Infinity War, Get Out
+250, Allston Indie Cinema, 2026-12-11 14:00, Top Gun: Maverick
+251, Allston Indie Cinema, 2026-12-11 17:30, Wicked
+252, Allston Indie Cinema, 2026-12-11 20:45, Jurassic Park
+253, AMC BOSTON, 2026-12-12 14:00, Jurassic Park
+254, AMC BOSTON, 2026-12-12 17:30, Inception
+255, AMC BOSTON, 2026-12-12 20:45, Top Gun: Maverick
+256, Tsai Theaters, 2026-12-12 14:00, Dune: Part Two
+257, Tsai Theaters, 2026-12-12 17:30, Spider-Man: Across the Spider-Verse
+258, Tsai Theaters, 2026-12-12 20:45, Sinners
+259, Boston Commons Showings, 2026-12-12 19:00, The Lion King, A Minecraft Movie
+260, Copley Cinemas, 2026-12-12 14:00, A Minecraft Movie
+261, Copley Cinemas, 2026-12-12 17:30, Interstellar
+262, Copley Cinemas, 2026-12-12 20:45, Deadpool & Wolverine
+263, McDonalds Movies, 2026-12-12 19:30, Oppenheimer, Get Out
+264, Fenway Picture House, 2026-12-12 14:00, Wicked
+265, Fenway Picture House, 2026-12-12 17:30, Jurassic Park
+266, Fenway Picture House, 2026-12-12 20:45, Inception
+267, Charles River Screenings, 2026-12-12 19:00, Avengers: Endgame, Deadpool & Wolverine
+268, Back Bay Cinema, 2026-12-12 14:00, Barbie
+269, Back Bay Cinema, 2026-12-12 17:30, The Lion King
+270, Back Bay Cinema, 2026-12-12 20:45, Titanic
+271, Seaport Starlight Theater, 2026-12-12 19:00, Get Out, Inception
+272, Route 9 Drive-In, 2026-12-12 19:30, Avengers: Infinity War, Inside Out 2
+273, Cambridge Film Hall, 2026-12-12 14:00, Top Gun: Maverick
+274, Cambridge Film Hall, 2026-12-12 17:30, Wicked
+275, Cambridge Film Hall, 2026-12-12 20:45, Jurassic Park
+276, Harbor Lights Cinema, 2026-12-12 14:00, Sinners
+277, Harbor Lights Cinema, 2026-12-12 17:30, Avengers: Endgame
+278, Harbor Lights Cinema, 2026-12-12 20:45, Dune: Part Two
+279, Esplanade Movie Nights, 2026-12-12 19:00, The Dark Knight, Wicked
+280, Somerville Square Theaters, 2026-12-12 14:00, Deadpool & Wolverine
+281, Somerville Square Theaters, 2026-12-12 17:30, Get Out
+282, Somerville Square Theaters, 2026-12-12 20:45, A Minecraft Movie
+283, Quincy Twilight Drive-In, 2026-12-12 19:30, Parasite, Barbie
+284, Kenmore Cinemas, 2026-12-12 14:00, Inception
+285, Kenmore Cinemas, 2026-12-12 17:30, Top Gun: Maverick
+286, Kenmore Cinemas, 2026-12-12 20:45, Wicked
+287, Jamaica Plain Pond Showings, 2026-12-12 19:00, Spider-Man: Across the Spider-Verse, The Dark Knight
+288, Newbury Street Screens, 2026-12-12 14:00, Titanic
+289, Newbury Street Screens, 2026-12-12 17:30, The Dark Knight
+290, Newbury Street Screens, 2026-12-12 20:45, Barbie
+291, Revere Beach Drive-In, 2026-12-12 19:30, Interstellar, Titanic
+292, Allston Indie Cinema, 2026-12-12 14:00, Inside Out 2
+293, Allston Indie Cinema, 2026-12-12 17:30, Parasite
+294, Allston Indie Cinema, 2026-12-12 20:45, Avengers: Infinity War
+295, AMC BOSTON, 2026-12-13 14:00, Avengers: Infinity War
+296, AMC BOSTON, 2026-12-13 17:30, Oppenheimer
+297, AMC BOSTON, 2026-12-13 20:45, Inside Out 2
+298, Tsai Theaters, 2026-12-13 14:00, Top Gun: Maverick
+299, Tsai Theaters, 2026-12-13 17:30, Wicked
+300, Tsai Theaters, 2026-12-13 20:45, Jurassic Park
+301, Boston Commons Showings, 2026-12-13 19:00, Sinners, The Dark Knight
+302, Copley Cinemas, 2026-12-13 14:00, The Dark Knight
+303, Copley Cinemas, 2026-12-13 17:30, Barbie
+304, Copley Cinemas, 2026-12-13 20:45, The Lion King
+305, McDonalds Movies, 2026-12-13 19:30, Deadpool & Wolverine, Titanic
+306, Fenway Picture House, 2026-12-13 14:00, Parasite
+307, Fenway Picture House, 2026-12-13 17:30, Avengers: Infinity War
+308, Fenway Picture House, 2026-12-13 20:45, Oppenheimer
+309, Charles River Screenings, 2026-12-13 19:00, Inception, The Lion King
+310, Back Bay Cinema, 2026-12-13 14:00, Spider-Man: Across the Spider-Verse
+311, Back Bay Cinema, 2026-12-13 17:30, Sinners
+312, Back Bay Cinema, 2026-12-13 20:45, Avengers: Endgame
+313, Seaport Starlight Theater, 2026-12-13 19:00, Titanic, Oppenheimer
+314, Route 9 Drive-In, 2026-12-13 19:30, Interstellar, Get Out
+315, Cambridge Film Hall, 2026-12-13 14:00, Inside Out 2
+316, Cambridge Film Hall, 2026-12-13 17:30, Parasite
+317, Cambridge Film Hall, 2026-12-13 20:45, Avengers: Infinity War
+318, Harbor Lights Cinema, 2026-12-13 14:00, Jurassic Park
+319, Harbor Lights Cinema, 2026-12-13 17:30, Inception
+320, Harbor Lights Cinema, 2026-12-13 20:45, Top Gun: Maverick
+321, Esplanade Movie Nights, 2026-12-13 19:00, Dune: Part Two, Parasite
+322, Somerville Square Theaters, 2026-12-13 14:00, The Lion King
+323, Somerville Square Theaters, 2026-12-13 17:30, Titanic
+324, Somerville Square Theaters, 2026-12-13 20:45, The Dark Knight
+325, Quincy Twilight Drive-In, 2026-12-13 19:30, A Minecraft Movie, Spider-Man: Across the Spider-Verse
+326, Kenmore Cinemas, 2026-12-13 14:00, Oppenheimer
+327, Kenmore Cinemas, 2026-12-13 17:30, Inside Out 2
+328, Kenmore Cinemas, 2026-12-13 20:45, Parasite
+329, Jamaica Plain Pond Showings, 2026-12-13 19:00, Wicked, Dune: Part Two
+330, Newbury Street Screens, 2026-12-13 14:00, Avengers: Endgame
+331, Newbury Street Screens, 2026-12-13 17:30, Dune: Part Two
+332, Newbury Street Screens, 2026-12-13 20:45, Spider-Man: Across the Spider-Verse
+333, Revere Beach Drive-In, 2026-12-13 19:30, Barbie, Avengers: Endgame
+334, Allston Indie Cinema, 2026-12-13 14:00, Get Out
+335, Allston Indie Cinema, 2026-12-13 17:30, A Minecraft Movie
+336, Allston Indie Cinema, 2026-12-13 20:45, Interstellar
+337, AMC BOSTON, 2026-12-14 14:00, Interstellar
+338, AMC BOSTON, 2026-12-14 17:30, Deadpool & Wolverine
+339, AMC BOSTON, 2026-12-14 20:45, Get Out
+340, Tsai Theaters, 2026-12-14 14:00, Inside Out 2
+341, Tsai Theaters, 2026-12-14 17:30, Parasite
+342, Tsai Theaters, 2026-12-14 20:45, Avengers: Infinity War
+343, Boston Commons Showings, 2026-12-14 19:00, Jurassic Park, Dune: Part Two
+344, Copley Cinemas, 2026-12-14 14:00, Dune: Part Two
+345, Copley Cinemas, 2026-12-14 17:30, Spider-Man: Across the Spider-Verse
+346, Copley Cinemas, 2026-12-14 20:45, Sinners
+347, McDonalds Movies, 2026-12-14 19:30, The Lion King, Avengers: Endgame
+348, Fenway Picture House, 2026-12-14 14:00, A Minecraft Movie
+349, Fenway Picture House, 2026-12-14 17:30, Interstellar
+350, Fenway Picture House, 2026-12-14 20:45, Deadpool & Wolverine
+351, Charles River Screenings, 2026-12-14 19:00, Oppenheimer, Sinners
+352, Back Bay Cinema, 2026-12-14 14:00, Wicked
+353, Back Bay Cinema, 2026-12-14 17:30, Jurassic Park
+354, Back Bay Cinema, 2026-12-14 20:45, Inception
+355, Seaport Starlight Theater, 2026-12-14 19:00, Avengers: Endgame, Spider-Man: Across the Spider-Verse
+356, Route 9 Drive-In, 2026-12-14 19:30, Barbie, Titanic
+357, Cambridge Film Hall, 2026-12-14 14:00, Get Out
+358, Cambridge Film Hall, 2026-12-14 17:30, A Minecraft Movie
+359, Cambridge Film Hall, 2026-12-14 20:45, Interstellar
+360, Harbor Lights Cinema, 2026-12-14 14:00, Avengers: Infinity War
+361, Harbor Lights Cinema, 2026-12-14 17:30, Oppenheimer
+362, Harbor Lights Cinema, 2026-12-14 20:45, Inside Out 2
+363, Esplanade Movie Nights, 2026-12-14 19:00, Top Gun: Maverick, A Minecraft Movie
+364, Somerville Square Theaters, 2026-12-14 14:00, Sinners
+365, Somerville Square Theaters, 2026-12-14 17:30, Avengers: Endgame
+366, Somerville Square Theaters, 2026-12-14 20:45, Dune: Part Two
+367, Quincy Twilight Drive-In, 2026-12-14 19:30, The Dark Knight, Get Out
+368, Kenmore Cinemas, 2026-12-14 14:00, Deadpool & Wolverine
+369, Kenmore Cinemas, 2026-12-14 17:30, Get Out
+370, Kenmore Cinemas, 2026-12-14 20:45, A Minecraft Movie
+371, Jamaica Plain Pond Showings, 2026-12-14 19:00, Parasite, Top Gun: Maverick
+372, Newbury Street Screens, 2026-12-14 14:00, Inception
+373, Newbury Street Screens, 2026-12-14 17:30, Top Gun: Maverick
+374, Newbury Street Screens, 2026-12-14 20:45, Wicked
+375, Revere Beach Drive-In, 2026-12-14 19:30, Spider-Man: Across the Spider-Verse, Inception
+376, Allston Indie Cinema, 2026-12-14 14:00, Titanic
+377, Allston Indie Cinema, 2026-12-14 17:30, The Dark Knight
+378, Allston Indie Cinema, 2026-12-14 20:45, Barbie
+379, AMC BOSTON, 2026-12-15 14:00, Barbie
+380, AMC BOSTON, 2026-12-15 17:30, The Lion King
+381, AMC BOSTON, 2026-12-15 20:45, Titanic
+382, Tsai Theaters, 2026-12-15 14:00, Get Out
+383, Tsai Theaters, 2026-12-15 17:30, A Minecraft Movie
+384, Tsai Theaters, 2026-12-15 20:45, Interstellar
+385, Boston Commons Showings, 2026-12-15 19:00, Avengers: Infinity War, Deadpool & Wolverine
+386, Copley Cinemas, 2026-12-15 14:00, Top Gun: Maverick
+387, Copley Cinemas, 2026-12-15 17:30, Wicked
+388, Copley Cinemas, 2026-12-15 20:45, Jurassic Park
+389, McDonalds Movies, 2026-12-15 19:30, Sinners, Inception
+390, Fenway Picture House, 2026-12-15 14:00, The Dark Knight
+391, Fenway Picture House, 2026-12-15 17:30, Barbie
+392, Fenway Picture House, 2026-12-15 20:45, The Lion King
+393, Charles River Screenings, 2026-12-15 19:00, Deadpool & Wolverine, Jurassic Park
+394, Back Bay Cinema, 2026-12-15 14:00, Parasite
+395, Back Bay Cinema, 2026-12-15 17:30, Avengers: Infinity War
+396, Back Bay Cinema, 2026-12-15 20:45, Oppenheimer
+397, Seaport Starlight Theater, 2026-12-15 19:00, Inception, Wicked
+398, Route 9 Drive-In, 2026-12-15 19:30, Spider-Man: Across the Spider-Verse, Avengers: Endgame
+399, Cambridge Film Hall, 2026-12-15 14:00, Titanic
+400, Cambridge Film Hall, 2026-12-15 17:30, The Dark Knight
+401, Cambridge Film Hall, 2026-12-15 20:45, Barbie
+402, Harbor Lights Cinema, 2026-12-15 14:00, Interstellar
+403, Harbor Lights Cinema, 2026-12-15 17:30, Deadpool & Wolverine
+404, Harbor Lights Cinema, 2026-12-15 20:45, Get Out
+405, Esplanade Movie Nights, 2026-12-15 19:00, Inside Out 2, The Dark Knight
+406, Somerville Square Theaters, 2026-12-15 14:00, Jurassic Park
+407, Somerville Square Theaters, 2026-12-15 17:30, Inception
+408, Somerville Square Theaters, 2026-12-15 20:45, Top Gun: Maverick
+409, Quincy Twilight Drive-In, 2026-12-15 19:30, Dune: Part Two, Titanic
+410, Kenmore Cinemas, 2026-12-15 14:00, The Lion King
+411, Kenmore Cinemas, 2026-12-15 17:30, Titanic
+412, Kenmore Cinemas, 2026-12-15 20:45, The Dark Knight
+413, Jamaica Plain Pond Showings, 2026-12-15 19:00, A Minecraft Movie, Inside Out 2
+414, Newbury Street Screens, 2026-12-15 14:00, Oppenheimer
+415, Newbury Street Screens, 2026-12-15 17:30, Inside Out 2
+416, Newbury Street Screens, 2026-12-15 20:45, Parasite
+417, Revere Beach Drive-In, 2026-12-15 19:30, Wicked, Oppenheimer
+418, Allston Indie Cinema, 2026-12-15 14:00, Avengers: Endgame
+419, Allston Indie Cinema, 2026-12-15 17:30, Dune: Part Two
+420, Allston Indie Cinema, 2026-12-15 20:45, Spider-Man: Across the Spider-Verse
+421, AMC BOSTON, 2026-12-16 14:00, Spider-Man: Across the Spider-Verse
+422, AMC BOSTON, 2026-12-16 17:30, Sinners
+423, AMC BOSTON, 2026-12-16 20:45, Avengers: Endgame
+424, Tsai Theaters, 2026-12-16 14:00, Titanic
+425, Tsai Theaters, 2026-12-16 17:30, The Dark Knight
+426, Tsai Theaters, 2026-12-16 20:45, Barbie
+427, Boston Commons Showings, 2026-12-16 19:00, Interstellar, The Lion King
+428, Copley Cinemas, 2026-12-16 14:00, Inside Out 2
+429, Copley Cinemas, 2026-12-16 17:30, Parasite
+430, Copley Cinemas, 2026-12-16 20:45, Avengers: Infinity War
+431, McDonalds Movies, 2026-12-16 19:30, Jurassic Park, Oppenheimer
+432, Fenway Picture House, 2026-12-16 14:00, Dune: Part Two
+433, Fenway Picture House, 2026-12-16 17:30, Spider-Man: Across the Spider-Verse
+434, Fenway Picture House, 2026-12-16 20:45, Sinners
+435, Charles River Screenings, 2026-12-16 19:00, The Lion King, Avengers: Infinity War
+436, Back Bay Cinema, 2026-12-16 14:00, A Minecraft Movie
+437, Back Bay Cinema, 2026-12-16 17:30, Interstellar
+438, Back Bay Cinema, 2026-12-16 20:45, Deadpool & Wolverine
+439, Seaport Starlight Theater, 2026-12-16 19:00, Oppenheimer, Parasite
+440, Route 9 Drive-In, 2026-12-16 19:30, Wicked, Inception
+441, Cambridge Film Hall, 2026-12-16 14:00, Avengers: Endgame
+442, Cambridge Film Hall, 2026-12-16 17:30, Dune: Part Two
+443, Cambridge Film Hall, 2026-12-16 20:45, Spider-Man: Across the Spider-Verse
+444, Harbor Lights Cinema, 2026-12-16 14:00, Barbie
+445, Harbor Lights Cinema, 2026-12-16 17:30, The Lion King
+446, Harbor Lights Cinema, 2026-12-16 20:45, Titanic
+447, Esplanade Movie Nights, 2026-12-16 19:00, Get Out, Dune: Part Two
+448, Somerville Square Theaters, 2026-12-16 14:00, Avengers: Infinity War
+449, Somerville Square Theaters, 2026-12-16 17:30, Oppenheimer
+450, Somerville Square Theaters, 2026-12-16 20:45, Inside Out 2
+451, Quincy Twilight Drive-In, 2026-12-16 19:30, Top Gun: Maverick, Avengers: Endgame
+452, Kenmore Cinemas, 2026-12-16 14:00, Sinners
+453, Kenmore Cinemas, 2026-12-16 17:30, Avengers: Endgame
+454, Kenmore Cinemas, 2026-12-16 20:45, Dune: Part Two
+455, Jamaica Plain Pond Showings, 2026-12-16 19:00, The Dark Knight, Sinners
+456, Newbury Street Screens, 2026-12-16 14:00, Deadpool & Wolverine
+457, Newbury Street Screens, 2026-12-16 17:30, Get Out
+458, Newbury Street Screens, 2026-12-16 20:45, A Minecraft Movie
+459, Revere Beach Drive-In, 2026-12-16 19:30, Parasite, Deadpool & Wolverine
+460, Allston Indie Cinema, 2026-12-16 14:00, Inception
+461, Allston Indie Cinema, 2026-12-16 17:30, Top Gun: Maverick
+462, Allston Indie Cinema, 2026-12-16 20:45, Wicked
+463, AMC BOSTON, 2026-12-17 14:00, Wicked
+464, AMC BOSTON, 2026-12-17 17:30, Jurassic Park
+465, AMC BOSTON, 2026-12-17 20:45, Inception
+466, Tsai Theaters, 2026-12-17 14:00, Avengers: Endgame
+467, Tsai Theaters, 2026-12-17 17:30, Dune: Part Two
+468, Tsai Theaters, 2026-12-17 20:45, Spider-Man: Across the Spider-Verse
+469, Boston Commons Showings, 2026-12-17 19:00, Barbie, Sinners
+470, Copley Cinemas, 2026-12-17 14:00, Get Out
+471, Copley Cinemas, 2026-12-17 17:30, A Minecraft Movie
+472, Copley Cinemas, 2026-12-17 20:45, Interstellar
+473, McDonalds Movies, 2026-12-17 19:30, Avengers: Infinity War, Spider-Man: Across the Spider-Verse
+474, Fenway Picture House, 2026-12-17 14:00, Top Gun: Maverick
+475, Fenway Picture House, 2026-12-17 17:30, Wicked
+476, Fenway Picture House, 2026-12-17 20:45, Jurassic Park
+477, Charles River Screenings, 2026-12-17 19:00, Sinners, Interstellar
+478, Back Bay Cinema, 2026-12-17 14:00, The Dark Knight
+479, Back Bay Cinema, 2026-12-17 17:30, Barbie
+480, Back Bay Cinema, 2026-12-17 20:45, The Lion King
+481, Seaport Starlight Theater, 2026-12-17 19:00, Deadpool & Wolverine, A Minecraft Movie
+482, Route 9 Drive-In, 2026-12-17 19:30, Parasite, Oppenheimer
+483, Cambridge Film Hall, 2026-12-17 14:00, Inception
+484, Cambridge Film Hall, 2026-12-17 17:30, Top Gun: Maverick
+485, Cambridge Film Hall, 2026-12-17 20:45, Wicked
+486, Harbor Lights Cinema, 2026-12-17 14:00, Spider-Man: Across the Spider-Verse
+487, Harbor Lights Cinema, 2026-12-17 17:30, Sinners
+488, Harbor Lights Cinema, 2026-12-17 20:45, Avengers: Endgame
+489, Esplanade Movie Nights, 2026-12-17 19:00, Titanic, Top Gun: Maverick
+490, Somerville Square Theaters, 2026-12-17 14:00, Interstellar
+491, Somerville Square Theaters, 2026-12-17 17:30, Deadpool & Wolverine
+492, Somerville Square Theaters, 2026-12-17 20:45, Get Out
+493, Quincy Twilight Drive-In, 2026-12-17 19:30, Inside Out 2, Inception
+494, Kenmore Cinemas, 2026-12-17 14:00, Jurassic Park
+495, Kenmore Cinemas, 2026-12-17 17:30, Inception
+496, Kenmore Cinemas, 2026-12-17 20:45, Top Gun: Maverick
+497, Jamaica Plain Pond Showings, 2026-12-17 19:00, Dune: Part Two, Jurassic Park
+498, Newbury Street Screens, 2026-12-17 14:00, The Lion King
+499, Newbury Street Screens, 2026-12-17 17:30, Titanic
+500, Newbury Street Screens, 2026-12-17 20:45, The Dark Knight
+501, Revere Beach Drive-In, 2026-12-17 19:30, A Minecraft Movie, The Lion King
+502, Allston Indie Cinema, 2026-12-17 14:00, Oppenheimer
+503, Allston Indie Cinema, 2026-12-17 17:30, Inside Out 2
+504, Allston Indie Cinema, 2026-12-17 20:45, Parasite
+505, AMC BOSTON, 2026-12-18 14:00, Parasite
+506, AMC BOSTON, 2026-12-18 17:30, Avengers: Infinity War
+507, AMC BOSTON, 2026-12-18 20:45, Avengers: Doomsday
+508, Tsai Theaters, 2026-12-18 14:00, Inception
+509, Tsai Theaters, 2026-12-18 17:30, Top Gun: Maverick
+510, Tsai Theaters, 2026-12-18 20:45, Avengers: Doomsday
+511, Boston Commons Showings, 2026-12-18 19:00, Barbie, Sinners
+512, Copley Cinemas, 2026-12-18 14:00, Titanic
+513, Copley Cinemas, 2026-12-18 17:30, The Dark Knight
+514, Copley Cinemas, 2026-12-18 20:45, Avengers: Doomsday
+515, McDonalds Movies, 2026-12-18 19:30, Avengers: Endgame, Deadpool & Wolverine
+516, Fenway Picture House, 2026-12-18 14:00, Inside Out 2
+517, Fenway Picture House, 2026-12-18 17:30, Parasite
+518, Fenway Picture House, 2026-12-18 20:45, Avengers: Doomsday
+519, Charles River Screenings, 2026-12-18 19:00, Get Out, The Dark Knight
+520, Back Bay Cinema, 2026-12-18 14:00, Dune: Part Two
+521, Back Bay Cinema, 2026-12-18 17:30, Spider-Man: Across the Spider-Verse
+522, Back Bay Cinema, 2026-12-18 20:45, Avengers: Doomsday
+523, Seaport Starlight Theater, 2026-12-18 19:00, Barbie, Titanic
+524, Route 9 Drive-In, 2026-12-18 19:30, Get Out, Inception
+525, Cambridge Film Hall, 2026-12-18 14:00, Oppenheimer
+526, Cambridge Film Hall, 2026-12-18 17:30, Inside Out 2
+527, Cambridge Film Hall, 2026-12-18 20:45, Avengers: Doomsday
+528, Harbor Lights Cinema, 2026-12-18 14:00, Wicked
+529, Harbor Lights Cinema, 2026-12-18 17:30, Jurassic Park
+530, Harbor Lights Cinema, 2026-12-18 20:45, Avengers: Doomsday
+531, Esplanade Movie Nights, 2026-12-18 19:00, Get Out, Interstellar
+532, Somerville Square Theaters, 2026-12-18 14:00, Barbie
+533, Somerville Square Theaters, 2026-12-18 17:30, The Lion King
+534, Somerville Square Theaters, 2026-12-18 20:45, Avengers: Doomsday
+535, Quincy Twilight Drive-In, 2026-12-18 19:30, Barbie, A Minecraft Movie
+536, Kenmore Cinemas, 2026-12-18 14:00, Avengers: Infinity War
+537, Kenmore Cinemas, 2026-12-18 17:30, Oppenheimer
+538, Kenmore Cinemas, 2026-12-18 20:45, Avengers: Doomsday
+539, Jamaica Plain Pond Showings, 2026-12-18 19:00, Avengers: Endgame, Wicked
+540, Newbury Street Screens, 2026-12-18 14:00, Sinners
+541, Newbury Street Screens, 2026-12-18 17:30, Avengers: Endgame
+542, Newbury Street Screens, 2026-12-18 20:45, Avengers: Doomsday
+543, Revere Beach Drive-In, 2026-12-18 19:30, Get Out, Oppenheimer
+544, Allston Indie Cinema, 2026-12-18 14:00, Deadpool & Wolverine
+545, Allston Indie Cinema, 2026-12-18 17:30, Get Out
+546, Allston Indie Cinema, 2026-12-18 20:45, Avengers: Doomsday
+547, AMC BOSTON, 2026-12-19 14:00, A Minecraft Movie
+548, AMC BOSTON, 2026-12-19 17:30, Interstellar
+549, AMC BOSTON, 2026-12-19 20:45, Avengers: Doomsday
+550, Tsai Theaters, 2026-12-19 14:00, Oppenheimer
+551, Tsai Theaters, 2026-12-19 17:30, Inside Out 2
+552, Tsai Theaters, 2026-12-19 20:45, Avengers: Doomsday
+553, Boston Commons Showings, 2026-12-19 19:00, Spider-Man: Across the Spider-Verse, Jurassic Park
+554, Copley Cinemas, 2026-12-19 14:00, Avengers: Endgame
+555, Copley Cinemas, 2026-12-19 17:30, Dune: Part Two
+556, Copley Cinemas, 2026-12-19 20:45, Avengers: Doomsday
+557, McDonalds Movies, 2026-12-19 19:30, Inception, The Lion King
+558, Fenway Picture House, 2026-12-19 14:00, Get Out
+559, Fenway Picture House, 2026-12-19 17:30, A Minecraft Movie
+560, Fenway Picture House, 2026-12-19 20:45, Avengers: Doomsday
+561, Charles River Screenings, 2026-12-19 19:00, Titanic, Dune: Part Two
+562, Back Bay Cinema, 2026-12-19 14:00, Top Gun: Maverick
+563, Back Bay Cinema, 2026-12-19 17:30, Wicked
+564, Back Bay Cinema, 2026-12-19 20:45, Avengers: Doomsday
+565, Seaport Starlight Theater, 2026-12-19 19:00, Spider-Man: Across the Spider-Verse, Avengers: Doomsday
+566, Route 9 Drive-In, 2026-12-19 19:30, Titanic, Oppenheimer
+567, Cambridge Film Hall, 2026-12-19 14:00, Deadpool & Wolverine
+568, Cambridge Film Hall, 2026-12-19 17:30, Get Out
+569, Cambridge Film Hall, 2026-12-19 20:45, Avengers: Doomsday
+570, Harbor Lights Cinema, 2026-12-19 14:00, Parasite
+571, Harbor Lights Cinema, 2026-12-19 17:30, Avengers: Infinity War
+572, Harbor Lights Cinema, 2026-12-19 20:45, Avengers: Doomsday
+573, Esplanade Movie Nights, 2026-12-19 19:00, Titanic, Barbie
+574, Somerville Square Theaters, 2026-12-19 14:00, Spider-Man: Across the Spider-Verse
+575, Somerville Square Theaters, 2026-12-19 17:30, Sinners
+576, Somerville Square Theaters, 2026-12-19 20:45, Avengers: Doomsday
+577, Quincy Twilight Drive-In, 2026-12-19 19:30, Spider-Man: Across the Spider-Verse, Avengers: Infinity War
+578, Kenmore Cinemas, 2026-12-19 14:00, Interstellar
+579, Kenmore Cinemas, 2026-12-19 17:30, Deadpool & Wolverine
+580, Kenmore Cinemas, 2026-12-19 20:45, Avengers: Doomsday
+581, Jamaica Plain Pond Showings, 2026-12-19 19:00, Inception, Parasite
+582, Newbury Street Screens, 2026-12-19 14:00, Jurassic Park
+583, Newbury Street Screens, 2026-12-19 17:30, Inception
+584, Newbury Street Screens, 2026-12-19 20:45, Avengers: Doomsday
+585, Revere Beach Drive-In, 2026-12-19 19:30, Titanic, Deadpool & Wolverine
+586, Allston Indie Cinema, 2026-12-19 14:00, The Lion King
+587, Allston Indie Cinema, 2026-12-19 17:30, Titanic
+588, Allston Indie Cinema, 2026-12-19 20:45, Avengers: Doomsday
+589, AMC BOSTON, 2026-12-20 14:00, The Dark Knight
+590, AMC BOSTON, 2026-12-20 17:30, Barbie
+591, AMC BOSTON, 2026-12-20 20:45, Avengers: Doomsday
+592, Tsai Theaters, 2026-12-20 14:00, Deadpool & Wolverine
+593, Tsai Theaters, 2026-12-20 17:30, Get Out
+594, Tsai Theaters, 2026-12-20 20:45, Avengers: Doomsday
+595, Boston Commons Showings, 2026-12-20 19:00, Wicked, Avengers: Endgame
+596, Copley Cinemas, 2026-12-20 14:00, Inception
+597, Copley Cinemas, 2026-12-20 17:30, Top Gun: Maverick
+598, Copley Cinemas, 2026-12-20 20:45, Avengers: Doomsday
+599, McDonalds Movies, 2026-12-20 19:30, Oppenheimer, Sinners
+600, Fenway Picture House, 2026-12-20 14:00, Titanic
+601, Fenway Picture House, 2026-12-20 17:30, The Dark Knight
+602, Fenway Picture House, 2026-12-20 20:45, Avengers: Doomsday
+603, Charles River Screenings, 2026-12-20 19:00, Avengers: Doomsday, Deadpool & Wolverine
+604, Back Bay Cinema, 2026-12-20 14:00, Inside Out 2
+605, Back Bay Cinema, 2026-12-20 17:30, Parasite
+606, Back Bay Cinema, 2026-12-20 20:45, Avengers: Doomsday
+607, Seaport Starlight Theater, 2026-12-20 19:00, Wicked, The Dark Knight
+608, Route 9 Drive-In, 2026-12-20 19:30, Avengers: Doomsday, Spider-Man: Across the Spider-Verse
+609, Cambridge Film Hall, 2026-12-20 14:00, The Lion King
+610, Cambridge Film Hall, 2026-12-20 17:30, Titanic
+611, Cambridge Film Hall, 2026-12-20 20:45, Avengers: Doomsday
+612, Harbor Lights Cinema, 2026-12-20 14:00, A Minecraft Movie
+613, Harbor Lights Cinema, 2026-12-20 17:30, Interstellar
+614, Harbor Lights Cinema, 2026-12-20 20:45, Avengers: Doomsday
+615, Esplanade Movie Nights, 2026-12-20 19:00, Avengers: Doomsday, Inside Out 2
+616, Somerville Square Theaters, 2026-12-20 14:00, Wicked
+617, Somerville Square Theaters, 2026-12-20 17:30, Jurassic Park
+618, Somerville Square Theaters, 2026-12-20 20:45, Avengers: Doomsday
+619, Quincy Twilight Drive-In, 2026-12-20 19:30, Wicked, Interstellar
+620, Kenmore Cinemas, 2026-12-20 14:00, Barbie
+621, Kenmore Cinemas, 2026-12-20 17:30, The Lion King
+622, Kenmore Cinemas, 2026-12-20 20:45, Avengers: Doomsday
+623, Jamaica Plain Pond Showings, 2026-12-20 19:00, Oppenheimer, A Minecraft Movie
+624, Newbury Street Screens, 2026-12-20 14:00, Avengers: Infinity War
+625, Newbury Street Screens, 2026-12-20 17:30, Oppenheimer
+626, Newbury Street Screens, 2026-12-20 20:45, Avengers: Doomsday
+627, Revere Beach Drive-In, 2026-12-20 19:30, Avengers: Doomsday, Wicked
+628, Allston Indie Cinema, 2026-12-20 14:00, Sinners
+629, Allston Indie Cinema, 2026-12-20 17:30, Avengers: Endgame
+630, Allston Indie Cinema, 2026-12-20 20:45, Avengers: Doomsday
+631, AMC BOSTON, 2026-12-21 14:00, Dune: Part Two
+632, AMC BOSTON, 2026-12-21 17:30, Spider-Man: Across the Spider-Verse
+633, AMC BOSTON, 2026-12-21 20:45, Avengers: Doomsday
+634, Tsai Theaters, 2026-12-21 14:00, The Lion King
+635, Tsai Theaters, 2026-12-21 17:30, Titanic
+636, Tsai Theaters, 2026-12-21 20:45, Avengers: Doomsday
+637, Boston Commons Showings, 2026-12-21 19:00, Parasite, Inception
+638, Copley Cinemas, 2026-12-21 14:00, Oppenheimer
+639, Copley Cinemas, 2026-12-21 17:30, Inside Out 2
+640, Copley Cinemas, 2026-12-21 20:45, Avengers: Doomsday
+641, McDonalds Movies, 2026-12-21 19:30, Deadpool & Wolverine, Jurassic Park
+642, Fenway Picture House, 2026-12-21 14:00, Avengers: Endgame
+643, Fenway Picture House, 2026-12-21 17:30, Dune: Part Two
+644, Fenway Picture House, 2026-12-21 20:45, Avengers: Doomsday
+645, Charles River Screenings, 2026-12-21 19:00, The Dark Knight, The Lion King
+646, Back Bay Cinema, 2026-12-21 14:00, Get Out
+647, Back Bay Cinema, 2026-12-21 17:30, A Minecraft Movie
+648, Back Bay Cinema, 2026-12-21 20:45, Avengers: Doomsday
+649, Seaport Starlight Theater, 2026-12-21 19:00, Parasite, Dune: Part Two
+650, Route 9 Drive-In, 2026-12-21 19:30, The Dark Knight, Wicked
+651, Cambridge Film Hall, 2026-12-21 14:00, Sinners
+652, Cambridge Film Hall, 2026-12-21 17:30, Avengers: Endgame
+653, Cambridge Film Hall, 2026-12-21 20:45, Avengers: Doomsday
+654, Harbor Lights Cinema, 2026-12-21 14:00, The Dark Knight
+655, Harbor Lights Cinema, 2026-12-21 17:30, Barbie
+656, Harbor Lights Cinema, 2026-12-21 20:45, Avengers: Doomsday
+657, Esplanade Movie Nights, 2026-12-21 19:00, The Dark Knight, Get Out
+658, Somerville Square Theaters, 2026-12-21 14:00, Parasite
+659, Somerville Square Theaters, 2026-12-21 17:30, Avengers: Infinity War
+660, Somerville Square Theaters, 2026-12-21 20:45, Avengers: Doomsday
+661, Quincy Twilight Drive-In, 2026-12-21 19:30, Parasite, Barbie
+662, Kenmore Cinemas, 2026-12-21 14:00, Spider-Man: Across the Spider-Verse
+663, Kenmore Cinemas, 2026-12-21 17:30, Sinners
+664, Kenmore Cinemas, 2026-12-21 20:45, Avengers: Doomsday
+665, Jamaica Plain Pond Showings, 2026-12-21 19:00, Deadpool & Wolverine, Avengers: Infinity War
+666, Newbury Street Screens, 2026-12-21 14:00, Interstellar
+667, Newbury Street Screens, 2026-12-21 17:30, Deadpool & Wolverine
+668, Newbury Street Screens, 2026-12-21 20:45, Avengers: Doomsday
+669, Revere Beach Drive-In, 2026-12-21 19:30, The Dark Knight, Parasite
+670, Allston Indie Cinema, 2026-12-21 14:00, Jurassic Park
+671, Allston Indie Cinema, 2026-12-21 17:30, Inception
+672, Allston Indie Cinema, 2026-12-21 20:45, Avengers: Doomsday
+673, AMC BOSTON, 2026-12-22 14:00, Top Gun: Maverick
+674, AMC BOSTON, 2026-12-22 17:30, Wicked
+675, AMC BOSTON, 2026-12-22 20:45, Avengers: Doomsday
+676, Tsai Theaters, 2026-12-22 14:00, Sinners
+677, Tsai Theaters, 2026-12-22 17:30, Avengers: Endgame
+678, Tsai Theaters, 2026-12-22 20:45, Avengers: Doomsday
+679, Boston Commons Showings, 2026-12-22 19:00, A Minecraft Movie, Oppenheimer
+680, Copley Cinemas, 2026-12-22 14:00, Deadpool & Wolverine
+681, Copley Cinemas, 2026-12-22 17:30, Get Out
+682, Copley Cinemas, 2026-12-22 20:45, Avengers: Doomsday
+683, McDonalds Movies, 2026-12-22 19:30, The Lion King, Avengers: Endgame
+684, Fenway Picture House, 2026-12-22 14:00, Inception
+685, Fenway Picture House, 2026-12-22 17:30, Top Gun: Maverick
+686, Fenway Picture House, 2026-12-22 20:45, Avengers: Doomsday
+687, Charles River Screenings, 2026-12-22 19:00, Dune: Part Two, Sinners
+688, Back Bay Cinema, 2026-12-22 14:00, Titanic
+689, Back Bay Cinema, 2026-12-22 17:30, The Dark Knight
+690, Back Bay Cinema, 2026-12-22 20:45, Avengers: Doomsday
+691, Seaport Starlight Theater, 2026-12-22 19:00, A Minecraft Movie, Top Gun: Maverick
+692, Route 9 Drive-In, 2026-12-22 19:30, Dune: Part Two, Parasite
+693, Cambridge Film Hall, 2026-12-22 14:00, Jurassic Park
+694, Cambridge Film Hall, 2026-12-22 17:30, Inception
+695, Cambridge Film Hall, 2026-12-22 20:45, Avengers: Doomsday
+696, Harbor Lights Cinema, 2026-12-22 14:00, Dune: Part Two
+697, Harbor Lights Cinema, 2026-12-22 17:30, Spider-Man: Across the Spider-Verse
+698, Harbor Lights Cinema, 2026-12-22 20:45, Avengers: Doomsday
+699, Esplanade Movie Nights, 2026-12-22 19:00, Dune: Part Two, Titanic
+700, Somerville Square Theaters, 2026-12-22 14:00, A Minecraft Movie
+701, Somerville Square Theaters, 2026-12-22 17:30, Interstellar
+702, Somerville Square Theaters, 2026-12-22 20:45, Avengers: Doomsday
+703, Quincy Twilight Drive-In, 2026-12-22 19:30, A Minecraft Movie, Spider-Man: Across the Spider-Verse
+704, Kenmore Cinemas, 2026-12-22 14:00, Wicked
+705, Kenmore Cinemas, 2026-12-22 17:30, Jurassic Park
+706, Kenmore Cinemas, 2026-12-22 20:45, Avengers: Doomsday
+707, Jamaica Plain Pond Showings, 2026-12-22 19:00, The Lion King, Interstellar
+708, Newbury Street Screens, 2026-12-22 14:00, Barbie
+709, Newbury Street Screens, 2026-12-22 17:30, The Lion King
+710, Newbury Street Screens, 2026-12-22 20:45, Avengers: Doomsday
+711, Revere Beach Drive-In, 2026-12-22 19:30, Dune: Part Two, A Minecraft Movie
+712, Allston Indie Cinema, 2026-12-22 14:00, Avengers: Infinity War
+713, Allston Indie Cinema, 2026-12-22 17:30, Oppenheimer
+714, Allston Indie Cinema, 2026-12-22 20:45, Avengers: Doomsday
+715, AMC BOSTON, 2026-12-23 14:00, Inside Out 2
+716, AMC BOSTON, 2026-12-23 17:30, Parasite
+717, AMC BOSTON, 2026-12-23 20:45, Avengers: Doomsday
+718, Tsai Theaters, 2026-12-23 14:00, Jurassic Park
+719, Tsai Theaters, 2026-12-23 17:30, Inception
+720, Tsai Theaters, 2026-12-23 20:45, Avengers: Doomsday
+721, Boston Commons Showings, 2026-12-23 19:00, Avengers: Infinity War, Spider-Man: Across the Spider-Verse
+722, Copley Cinemas, 2026-12-23 14:00, The Lion King
+723, Copley Cinemas, 2026-12-23 17:30, Titanic
+724, Copley Cinemas, 2026-12-23 20:45, Avengers: Doomsday
+725, McDonalds Movies, 2026-12-23 19:30, Sinners, Inception
+726, Fenway Picture House, 2026-12-23 14:00, Oppenheimer
+727, Fenway Picture House, 2026-12-23 17:30, Inside Out 2
+728, Fenway Picture House, 2026-12-23 20:45, Avengers: Doomsday
+729, Charles River Screenings, 2026-12-23 19:00, Top Gun: Maverick, Jurassic Park
+730, Back Bay Cinema, 2026-12-23 14:00, Avengers: Endgame
+731, Back Bay Cinema, 2026-12-23 17:30, Dune: Part Two
+732, Back Bay Cinema, 2026-12-23 20:45, Avengers: Doomsday
+733, Seaport Starlight Theater, 2026-12-23 19:00, Avengers: Infinity War, The Lion King
+734, Route 9 Drive-In, 2026-12-23 19:30, Top Gun: Maverick, A Minecraft Movie
+735, Cambridge Film Hall, 2026-12-23 14:00, Avengers: Infinity War
+736, Cambridge Film Hall, 2026-12-23 17:30, Oppenheimer
+737, Cambridge Film Hall, 2026-12-23 20:45, Avengers: Doomsday
+738, Harbor Lights Cinema, 2026-12-23 14:00, Top Gun: Maverick
+739, Harbor Lights Cinema, 2026-12-23 17:30, Wicked
+740, Harbor Lights Cinema, 2026-12-23 20:45, Avengers: Doomsday
+741, Esplanade Movie Nights, 2026-12-23 19:00, Top Gun: Maverick, Avengers: Doomsday
+742, Somerville Square Theaters, 2026-12-23 14:00, The Dark Knight
+743, Somerville Square Theaters, 2026-12-23 17:30, Barbie
+744, Somerville Square Theaters, 2026-12-23 20:45, Avengers: Doomsday
+745, Quincy Twilight Drive-In, 2026-12-23 19:30, Avengers: Infinity War, Get Out
+746, Kenmore Cinemas, 2026-12-23 14:00, Parasite
+747, Kenmore Cinemas, 2026-12-23 17:30, Avengers: Infinity War
+748, Kenmore Cinemas, 2026-12-23 20:45, Avengers: Doomsday
+749, Jamaica Plain Pond Showings, 2026-12-23 19:00, Sinners, Barbie
+750, Newbury Street Screens, 2026-12-23 14:00, Spider-Man: Across the Spider-Verse
+751, Newbury Street Screens, 2026-12-23 17:30, Sinners
+752, Newbury Street Screens, 2026-12-23 20:45, Avengers: Doomsday
+753, Revere Beach Drive-In, 2026-12-23 19:30, Top Gun: Maverick, Avengers: Infinity War
+754, Allston Indie Cinema, 2026-12-23 14:00, Interstellar
+755, Allston Indie Cinema, 2026-12-23 17:30, Deadpool & Wolverine
+756, Allston Indie Cinema, 2026-12-23 20:45, Avengers: Doomsday
+757, AMC BOSTON, 2026-12-24 14:00, Get Out
+758, AMC BOSTON, 2026-12-24 17:30, A Minecraft Movie
+759, AMC BOSTON, 2026-12-24 20:45, Avengers: Doomsday
+760, Tsai Theaters, 2026-12-24 14:00, Avengers: Infinity War
+761, Tsai Theaters, 2026-12-24 17:30, Oppenheimer
+762, Tsai Theaters, 2026-12-24 20:45, Avengers: Doomsday
+763, Boston Commons Showings, 2026-12-24 19:00, Interstellar, Wicked
+764, Copley Cinemas, 2026-12-24 14:00, Sinners
+765, Copley Cinemas, 2026-12-24 17:30, Avengers: Endgame
+766, Copley Cinemas, 2026-12-24 20:45, Avengers: Doomsday
+767, McDonalds Movies, 2026-12-24 19:30, Jurassic Park, Oppenheimer
+768, Fenway Picture House, 2026-12-24 14:00, Deadpool & Wolverine
+769, Fenway Picture House, 2026-12-24 17:30, Get Out
+770, Fenway Picture House, 2026-12-24 20:45, Avengers: Doomsday
+771, Charles River Screenings, 2026-12-24 19:00, Inside Out 2, Avengers: Endgame
+772, Back Bay Cinema, 2026-12-24 14:00, Inception
+773, Back Bay Cinema, 2026-12-24 17:30, Top Gun: Maverick
+774, Back Bay Cinema, 2026-12-24 20:45, Avengers: Doomsday
+775, Seaport Starlight Theater, 2026-12-24 19:00, Interstellar, Sinners
+776, Route 9 Drive-In, 2026-12-24 19:30, Inside Out 2, Avengers: Infinity War
+777, Cambridge Film Hall, 2026-12-24 14:00, Interstellar
+778, Cambridge Film Hall, 2026-12-24 17:30, Deadpool & Wolverine
+779, Cambridge Film Hall, 2026-12-24 20:45, Avengers: Doomsday
+780, Harbor Lights Cinema, 2026-12-24 14:00, Inside Out 2
+781, Harbor Lights Cinema, 2026-12-24 17:30, Parasite
+782, Harbor Lights Cinema, 2026-12-24 20:45, Avengers: Doomsday
+783, Esplanade Movie Nights, 2026-12-24 19:00, Inside Out 2, The Dark Knight
+784, Somerville Square Theaters, 2026-12-24 14:00, Dune: Part Two
+785, Somerville Square Theaters, 2026-12-24 17:30, Spider-Man: Across the Spider-Verse
+786, Somerville Square Theaters, 2026-12-24 20:45, Avengers: Doomsday
+787, Quincy Twilight Drive-In, 2026-12-24 19:30, Interstellar, Titanic
+788, Kenmore Cinemas, 2026-12-24 14:00, A Minecraft Movie
+789, Kenmore Cinemas, 2026-12-24 17:30, Interstellar
+790, Kenmore Cinemas, 2026-12-24 20:45, Avengers: Doomsday
+791, Jamaica Plain Pond Showings, 2026-12-24 19:00, Jurassic Park, Spider-Man: Across the Spider-Verse
+792, Newbury Street Screens, 2026-12-24 14:00, Wicked
+793, Newbury Street Screens, 2026-12-24 17:30, Jurassic Park
+794, Newbury Street Screens, 2026-12-24 20:45, Avengers: Doomsday
+795, Revere Beach Drive-In, 2026-12-24 19:30, Inside Out 2, Interstellar
+796, Allston Indie Cinema, 2026-12-24 14:00, Barbie
+797, Allston Indie Cinema, 2026-12-24 17:30, The Lion King
+798, Allston Indie Cinema, 2026-12-24 20:45, Avengers: Doomsday
+799, AMC BOSTON, 2026-12-25 14:00, Titanic
+800, AMC BOSTON, 2026-12-25 17:30, The Dark Knight
+801, AMC BOSTON, 2026-12-25 20:45, Avengers: Doomsday
+802, Tsai Theaters, 2026-12-25 14:00, Interstellar
+803, Tsai Theaters, 2026-12-25 17:30, Deadpool & Wolverine
+804, Tsai Theaters, 2026-12-25 20:45, Avengers: Doomsday
+805, Boston Commons Showings, 2026-12-25 19:00, Barbie, Parasite
+806, Copley Cinemas, 2026-12-25 14:00, Jurassic Park
+807, Copley Cinemas, 2026-12-25 17:30, Inception
+808, Copley Cinemas, 2026-12-25 20:45, Avengers: Doomsday
+809, McDonalds Movies, 2026-12-25 19:30, Avengers: Endgame, Spider-Man: Across the Spider-Verse
+810, Fenway Picture House, 2026-12-25 14:00, The Lion King
+811, Fenway Picture House, 2026-12-25 17:30, Titanic
+812, Fenway Picture House, 2026-12-25 20:45, Avengers: Doomsday
+813, Charles River Screenings, 2026-12-25 19:00, Get Out, Inception
+814, Back Bay Cinema, 2026-12-25 14:00, Oppenheimer
+815, Back Bay Cinema, 2026-12-25 17:30, Inside Out 2
+816, Back Bay Cinema, 2026-12-25 20:45, Avengers: Doomsday
+817, Seaport Starlight Theater, 2026-12-25 19:00, Barbie, Jurassic Park
+818, Route 9 Drive-In, 2026-12-25 19:30, Get Out, Interstellar
+819, Cambridge Film Hall, 2026-12-25 14:00, Barbie
+820, Cambridge Film Hall, 2026-12-25 17:30, The Lion King
+821, Cambridge Film Hall, 2026-12-25 20:45, Avengers: Doomsday
+822, Harbor Lights Cinema, 2026-12-25 14:00, Get Out
+823, Harbor Lights Cinema, 2026-12-25 17:30, A Minecraft Movie
+824, Harbor Lights Cinema, 2026-12-25 20:45, Avengers: Doomsday
+825, Esplanade Movie Nights, 2026-12-25 19:00, Get Out, Dune: Part Two
+826, Somerville Square Theaters, 2026-12-25 14:00, Top Gun: Maverick
+827, Somerville Square Theaters, 2026-12-25 17:30, Wicked
+828, Somerville Square Theaters, 2026-12-25 20:45, Avengers: Doomsday
+829, Quincy Twilight Drive-In, 2026-12-25 19:30, Barbie, Avengers: Doomsday
+830, Kenmore Cinemas, 2026-12-25 14:00, The Dark Knight
+831, Kenmore Cinemas, 2026-12-25 17:30, Barbie
+832, Kenmore Cinemas, 2026-12-25 20:45, Avengers: Doomsday
+833, Jamaica Plain Pond Showings, 2026-12-25 19:00, Avengers: Endgame, Get Out
+834, Newbury Street Screens, 2026-12-25 14:00, Parasite
+835, Newbury Street Screens, 2026-12-25 17:30, Avengers: Infinity War
+836, Newbury Street Screens, 2026-12-25 20:45, Avengers: Doomsday
+837, Revere Beach Drive-In, 2026-12-25 19:30, Get Out, Barbie
+838, Allston Indie Cinema, 2026-12-25 14:00, Spider-Man: Across the Spider-Verse
+839, Allston Indie Cinema, 2026-12-25 17:30, Sinners
+840, Allston Indie Cinema, 2026-12-25 20:45, Avengers: Doomsday
+841, AMC BOSTON, 2026-12-26 14:00, Avengers: Endgame
+842, AMC BOSTON, 2026-12-26 17:30, Dune: Part Two
+843, AMC BOSTON, 2026-12-26 20:45, Avengers: Doomsday
+844, Tsai Theaters, 2026-12-26 14:00, Barbie
+845, Tsai Theaters, 2026-12-26 17:30, The Lion King
+846, Tsai Theaters, 2026-12-26 20:45, Avengers: Doomsday
+847, Boston Commons Showings, 2026-12-26 19:00, Spider-Man: Across the Spider-Verse, A Minecraft Movie
+848, Copley Cinemas, 2026-12-26 14:00, Avengers: Infinity War
+849, Copley Cinemas, 2026-12-26 17:30, Oppenheimer
+850, Copley Cinemas, 2026-12-26 20:45, Avengers: Doomsday
+851, McDonalds Movies, 2026-12-26 19:30, Inception, Wicked
+852, Fenway Picture House, 2026-12-26 14:00, Sinners
+853, Fenway Picture House, 2026-12-26 17:30, Avengers: Endgame
+854, Fenway Picture House, 2026-12-26 20:45, Avengers: Doomsday
+855, Charles River Screenings, 2026-12-26 19:00, Titanic, Oppenheimer
+856, Back Bay Cinema, 2026-12-26 14:00, Deadpool & Wolverine
+857, Back Bay Cinema, 2026-12-26 17:30, Get Out
+858, Back Bay Cinema, 2026-12-26 20:45, Avengers: Doomsday
+859, Seaport Starlight Theater, 2026-12-26 19:00, Spider-Man: Across the Spider-Verse, Avengers: Endgame
+860, Route 9 Drive-In, 2026-12-26 19:30, Titanic, Barbie
+861, Cambridge Film Hall, 2026-12-26 14:00, Spider-Man: Across the Spider-Verse
+862, Cambridge Film Hall, 2026-12-26 17:30, Sinners
+863, Cambridge Film Hall, 2026-12-26 20:45, Avengers: Doomsday
+864, Harbor Lights Cinema, 2026-12-26 14:00, Titanic
+865, Harbor Lights Cinema, 2026-12-26 17:30, The Dark Knight
+866, Harbor Lights Cinema, 2026-12-26 20:45, Avengers: Doomsday
+867, Esplanade Movie Nights, 2026-12-26 19:00, Titanic, Top Gun: Maverick
+868, Somerville Square Theaters, 2026-12-26 14:00, Inside Out 2
+869, Somerville Square Theaters, 2026-12-26 17:30, Parasite
+870, Somerville Square Theaters, 2026-12-26 20:45, Avengers: Doomsday
+871, Quincy Twilight Drive-In, 2026-12-26 19:30, Spider-Man: Across the Spider-Verse, The Dark Knight
+872, Kenmore Cinemas, 2026-12-26 14:00, Dune: Part Two
+873, Kenmore Cinemas, 2026-12-26 17:30, Spider-Man: Across the Spider-Verse
+874, Kenmore Cinemas, 2026-12-26 20:45, Avengers: Doomsday
+875, Jamaica Plain Pond Showings, 2026-12-26 19:00, Inception, Titanic
+876, Newbury Street Screens, 2026-12-26 14:00, A Minecraft Movie
+877, Newbury Street Screens, 2026-12-26 17:30, Interstellar
+878, Newbury Street Screens, 2026-12-26 20:45, Avengers: Doomsday
+879, Revere Beach Drive-In, 2026-12-26 19:30, Titanic, Spider-Man: Across the Spider-Verse
+880, Allston Indie Cinema, 2026-12-26 14:00, Wicked
+881, Allston Indie Cinema, 2026-12-26 17:30, Jurassic Park
+882, Allston Indie Cinema, 2026-12-26 20:45, Avengers: Doomsday
+883, AMC BOSTON, 2026-12-27 14:00, Inception
+884, AMC BOSTON, 2026-12-27 17:30, Top Gun: Maverick
+885, AMC BOSTON, 2026-12-27 20:45, Avengers: Doomsday
+886, Tsai Theaters, 2026-12-27 14:00, Spider-Man: Across the Spider-Verse
+887, Tsai Theaters, 2026-12-27 17:30, Sinners
+888, Tsai Theaters, 2026-12-27 20:45, Avengers: Doomsday
+889, Boston Commons Showings, 2026-12-27 19:00, Wicked, Avengers: Infinity War
+890, Copley Cinemas, 2026-12-27 14:00, Interstellar
+891, Copley Cinemas, 2026-12-27 17:30, Deadpool & Wolverine
+892, Copley Cinemas, 2026-12-27 20:45, Avengers: Doomsday
+893, McDonalds Movies, 2026-12-27 19:30, Oppenheimer, Parasite
+894, Fenway Picture House, 2026-12-27 14:00, Jurassic Park
+895, Fenway Picture House, 2026-12-27 17:30, Inception
+896, Fenway Picture House, 2026-12-27 20:45, Avengers: Doomsday
+897, Charles River Screenings, 2026-12-27 19:00, Avengers: Doomsday, Spider-Man: Across the Spider-Verse
+898, Back Bay Cinema, 2026-12-27 14:00, The Lion King
+899, Back Bay Cinema, 2026-12-27 17:30, Titanic
+900, Back Bay Cinema, 2026-12-27 20:45, Avengers: Doomsday
+901, Seaport Starlight Theater, 2026-12-27 19:00, Wicked, Inception
+902, Route 9 Drive-In, 2026-12-27 19:30, Avengers: Doomsday, Inside Out 2
+903, Cambridge Film Hall, 2026-12-27 14:00, Wicked
+904, Cambridge Film Hall, 2026-12-27 17:30, Jurassic Park
+905, Cambridge Film Hall, 2026-12-27 20:45, Avengers: Doomsday
+906, Harbor Lights Cinema, 2026-12-27 14:00, Avengers: Endgame
+907, Harbor Lights Cinema, 2026-12-27 17:30, Dune: Part Two
+908, Harbor Lights Cinema, 2026-12-27 20:45, Avengers: Doomsday
+909, Esplanade Movie Nights, 2026-12-27 19:00, Avengers: Doomsday, The Lion King
+910, Somerville Square Theaters, 2026-12-27 14:00, Get Out
+911, Somerville Square Theaters, 2026-12-27 17:30, A Minecraft Movie
+912, Somerville Square Theaters, 2026-12-27 20:45, Avengers: Doomsday
+913, Quincy Twilight Drive-In, 2026-12-27 19:30, Wicked, Dune: Part Two
+914, Kenmore Cinemas, 2026-12-27 14:00, Top Gun: Maverick
+915, Kenmore Cinemas, 2026-12-27 17:30, Wicked
+916, Kenmore Cinemas, 2026-12-27 20:45, Avengers: Doomsday
+917, Jamaica Plain Pond Showings, 2026-12-27 19:00, Oppenheimer, Avengers: Doomsday
+918, Newbury Street Screens, 2026-12-27 14:00, The Dark Knight
+919, Newbury Street Screens, 2026-12-27 17:30, Barbie
+920, Newbury Street Screens, 2026-12-27 20:45, Avengers: Doomsday
+921, Revere Beach Drive-In, 2026-12-27 19:30, Avengers: Doomsday, Get Out
+922, Allston Indie Cinema, 2026-12-27 14:00, Parasite
+923, Allston Indie Cinema, 2026-12-27 17:30, Avengers: Infinity War
+924, Allston Indie Cinema, 2026-12-27 20:45, Avengers: Doomsday
+925, AMC BOSTON, 2026-12-28 14:00, Oppenheimer
+926, AMC BOSTON, 2026-12-28 17:30, Inside Out 2
+927, AMC BOSTON, 2026-12-28 20:45, Avengers: Doomsday
+928, Tsai Theaters, 2026-12-28 14:00, Wicked
+929, Tsai Theaters, 2026-12-28 17:30, Jurassic Park
+930, Tsai Theaters, 2026-12-28 20:45, Avengers: Doomsday
+931, Boston Commons Showings, 2026-12-28 19:00, Parasite, Interstellar
+932, Copley Cinemas, 2026-12-28 14:00, Barbie
+933, Copley Cinemas, 2026-12-28 17:30, The Lion King
+934, Copley Cinemas, 2026-12-28 20:45, Avengers: Doomsday
+935, McDonalds Movies, 2026-12-28 19:30, Deadpool & Wolverine, A Minecraft Movie
+936, Fenway Picture House, 2026-12-28 14:00, Avengers: Infinity War
+937, Fenway Picture House, 2026-12-28 17:30, Oppenheimer
+938, Fenway Picture House, 2026-12-28 20:45, Avengers: Doomsday
+939, Charles River Screenings, 2026-12-28 19:00, The Dark Knight, Wicked
+940, Back Bay Cinema, 2026-12-28 14:00, Sinners
+941, Back Bay Cinema, 2026-12-28 17:30, Avengers: Endgame
+942, Back Bay Cinema, 2026-12-28 20:45, Avengers: Doomsday
+943, Seaport Starlight Theater, 2026-12-28 19:00, Parasite, Oppenheimer
+944, Route 9 Drive-In, 2026-12-28 19:30, The Dark Knight, Get Out
+945, Cambridge Film Hall, 2026-12-28 14:00, Parasite
+946, Cambridge Film Hall, 2026-12-28 17:30, Avengers: Infinity War
+947, Cambridge Film Hall, 2026-12-28 20:45, Avengers: Doomsday
+948, Harbor Lights Cinema, 2026-12-28 14:00, Inception
+949, Harbor Lights Cinema, 2026-12-28 17:30, Top Gun: Maverick
+950, Harbor Lights Cinema, 2026-12-28 20:45, Avengers: Doomsday
+951, Esplanade Movie Nights, 2026-12-28 19:00, The Dark Knight, Sinners
+952, Somerville Square Theaters, 2026-12-28 14:00, Titanic
+953, Somerville Square Theaters, 2026-12-28 17:30, The Dark Knight
+954, Somerville Square Theaters, 2026-12-28 20:45, Avengers: Doomsday
+955, Quincy Twilight Drive-In, 2026-12-28 19:30, Parasite, Top Gun: Maverick
+956, Kenmore Cinemas, 2026-12-28 14:00, Inside Out 2
+957, Kenmore Cinemas, 2026-12-28 17:30, Parasite
+958, Kenmore Cinemas, 2026-12-28 20:45, Avengers: Doomsday
+959, Jamaica Plain Pond Showings, 2026-12-28 19:00, Deadpool & Wolverine, The Dark Knight
+960, Newbury Street Screens, 2026-12-28 14:00, Dune: Part Two
+961, Newbury Street Screens, 2026-12-28 17:30, Spider-Man: Across the Spider-Verse
+962, Newbury Street Screens, 2026-12-28 20:45, Avengers: Doomsday
+963, Revere Beach Drive-In, 2026-12-28 19:30, The Dark Knight, Titanic
+964, Allston Indie Cinema, 2026-12-28 14:00, A Minecraft Movie
+965, Allston Indie Cinema, 2026-12-28 17:30, Interstellar
+966, Allston Indie Cinema, 2026-12-28 20:45, Avengers: Doomsday
+967, AMC BOSTON, 2026-12-29 14:00, Deadpool & Wolverine
+968, AMC BOSTON, 2026-12-29 17:30, Get Out
+969, AMC BOSTON, 2026-12-29 20:45, Avengers: Doomsday
+970, Tsai Theaters, 2026-12-29 14:00, Parasite
+971, Tsai Theaters, 2026-12-29 17:30, Avengers: Infinity War
+972, Tsai Theaters, 2026-12-29 20:45, Avengers: Doomsday
+973, Boston Commons Showings, 2026-12-29 19:00, A Minecraft Movie, Barbie
+974, Copley Cinemas, 2026-12-29 14:00, Spider-Man: Across the Spider-Verse
+975, Copley Cinemas, 2026-12-29 17:30, Sinners
+976, Copley Cinemas, 2026-12-29 20:45, Avengers: Doomsday
+977, McDonalds Movies, 2026-12-29 19:30, The Lion King, Avengers: Infinity War
+978, Fenway Picture House, 2026-12-29 14:00, Interstellar
+979, Fenway Picture House, 2026-12-29 17:30, Deadpool & Wolverine
+980, Fenway Picture House, 2026-12-29 20:45, Avengers: Doomsday
+981, Charles River Screenings, 2026-12-29 19:00, Dune: Part Two, Parasite
+982, Back Bay Cinema, 2026-12-29 14:00, Jurassic Park
+983, Back Bay Cinema, 2026-12-29 17:30, Inception
+984, Back Bay Cinema, 2026-12-29 20:45, Avengers: Doomsday
+985, Seaport Starlight Theater, 2026-12-29 19:00, A Minecraft Movie, Deadpool & Wolverine
+986, Route 9 Drive-In, 2026-12-29 19:30, Dune: Part Two, Titanic
+987, Cambridge Film Hall, 2026-12-29 14:00, A Minecraft Movie
+988, Cambridge Film Hall, 2026-12-29 17:30, Interstellar
+989, Cambridge Film Hall, 2026-12-29 20:45, Avengers: Doomsday
+990, Harbor Lights Cinema, 2026-12-29 14:00, Oppenheimer
+991, Harbor Lights Cinema, 2026-12-29 17:30, Inside Out 2
+992, Harbor Lights Cinema, 2026-12-29 20:45, Avengers: Doomsday
+993, Esplanade Movie Nights, 2026-12-29 19:00, Dune: Part Two, Jurassic Park
+994, Somerville Square Theaters, 2026-12-29 14:00, Avengers: Endgame
+995, Somerville Square Theaters, 2026-12-29 17:30, Dune: Part Two
+996, Somerville Square Theaters, 2026-12-29 20:45, Avengers: Doomsday
+997, Quincy Twilight Drive-In, 2026-12-29 19:30, A Minecraft Movie, Inside Out 2
+998, Kenmore Cinemas, 2026-12-29 14:00, Get Out
+999, Kenmore Cinemas, 2026-12-29 17:30, A Minecraft Movie
+1000, Kenmore Cinemas, 2026-12-29 20:45, Avengers: Doomsday
+1001, Jamaica Plain Pond Showings, 2026-12-29 19:00, The Lion King, Dune: Part Two
+1002, Newbury Street Screens, 2026-12-29 14:00, Top Gun: Maverick
+1003, Newbury Street Screens, 2026-12-29 17:30, Wicked
+1004, Newbury Street Screens, 2026-12-29 20:45, Avengers: Doomsday
+1005, Revere Beach Drive-In, 2026-12-29 19:30, Dune: Part Two, Avengers: Doomsday
+1006, Allston Indie Cinema, 2026-12-29 14:00, The Dark Knight
+1007, Allston Indie Cinema, 2026-12-29 17:30, Barbie
+1008, Allston Indie Cinema, 2026-12-29 20:45, Avengers: Doomsday
+1009, AMC BOSTON, 2026-12-30 14:00, The Lion King
+1010, AMC BOSTON, 2026-12-30 17:30, Titanic
+1011, AMC BOSTON, 2026-12-30 20:45, Avengers: Doomsday
+1012, Tsai Theaters, 2026-12-30 14:00, A Minecraft Movie
+1013, Tsai Theaters, 2026-12-30 17:30, Interstellar
+1014, Tsai Theaters, 2026-12-30 20:45, Avengers: Doomsday
+1015, Boston Commons Showings, 2026-12-30 19:00, Avengers: Infinity War, Inside Out 2
+1016, Copley Cinemas, 2026-12-30 14:00, Wicked
+1017, Copley Cinemas, 2026-12-30 17:30, Jurassic Park
+1018, Copley Cinemas, 2026-12-30 20:45, Avengers: Doomsday
+1019, McDonalds Movies, 2026-12-30 19:30, Sinners, Interstellar
+1020, Fenway Picture House, 2026-12-30 14:00, Barbie
+1021, Fenway Picture House, 2026-12-30 17:30, The Lion King
+1022, Fenway Picture House, 2026-12-30 20:45, Avengers: Doomsday
+1023, Charles River Screenings, 2026-12-30 19:00, Top Gun: Maverick, A Minecraft Movie
+1024, Back Bay Cinema, 2026-12-30 14:00, Avengers: Infinity War
+1025, Back Bay Cinema, 2026-12-30 17:30, Oppenheimer
+1026, Back Bay Cinema, 2026-12-30 20:45, Avengers: Doomsday
+1027, Seaport Starlight Theater, 2026-12-30 19:00, Avengers: Infinity War, Wicked
+1028, Route 9 Drive-In, 2026-12-30 19:30, Top Gun: Maverick, Avengers: Doomsday
+1029, Cambridge Film Hall, 2026-12-30 14:00, The Dark Knight
+1030, Cambridge Film Hall, 2026-12-30 17:30, Barbie
+1031, Cambridge Film Hall, 2026-12-30 20:45, Avengers: Doomsday
+1032, Harbor Lights Cinema, 2026-12-30 14:00, Deadpool & Wolverine
+1033, Harbor Lights Cinema, 2026-12-30 17:30, Get Out
+1034, Harbor Lights Cinema, 2026-12-30 20:45, Avengers: Doomsday
+1035, Esplanade Movie Nights, 2026-12-30 19:00, Top Gun: Maverick, Avengers: Endgame
+1036, Somerville Square Theaters, 2026-12-30 14:00, Inception
+1037, Somerville Square Theaters, 2026-12-30 17:30, Top Gun: Maverick
+1038, Somerville Square Theaters, 2026-12-30 20:45, Avengers: Doomsday
+1039, Quincy Twilight Drive-In, 2026-12-30 19:30, Avengers: Infinity War, Sinners
+1040, Kenmore Cinemas, 2026-12-30 14:00, Titanic
+1041, Kenmore Cinemas, 2026-12-30 17:30, The Dark Knight
+1042, Kenmore Cinemas, 2026-12-30 20:45, Avengers: Doomsday
+1043, Jamaica Plain Pond Showings, 2026-12-30 19:00, Sinners, Top Gun: Maverick
+1044, Newbury Street Screens, 2026-12-30 14:00, Inside Out 2
+1045, Newbury Street Screens, 2026-12-30 17:30, Parasite
+1046, Newbury Street Screens, 2026-12-30 20:45, Avengers: Doomsday
+1047, Revere Beach Drive-In, 2026-12-30 19:30, Top Gun: Maverick, The Dark Knight
+1048, Allston Indie Cinema, 2026-12-30 14:00, Dune: Part Two
+1049, Allston Indie Cinema, 2026-12-30 17:30, Spider-Man: Across the Spider-Verse
+1050, Allston Indie Cinema, 2026-12-30 20:45, Avengers: Doomsday
+1051, AMC BOSTON, 2026-12-31 14:00, Sinners
+1052, AMC BOSTON, 2026-12-31 17:30, Avengers: Endgame
+1053, AMC BOSTON, 2026-12-31 20:45, Avengers: Doomsday
+1054, Tsai Theaters, 2026-12-31 14:00, The Dark Knight
+1055, Tsai Theaters, 2026-12-31 17:30, Barbie
+1056, Tsai Theaters, 2026-12-31 20:45, Avengers: Doomsday
+1057, Boston Commons Showings, 2026-12-31 19:00, Interstellar, Get Out
+1058, Copley Cinemas, 2026-12-31 14:00, Parasite
+1059, Copley Cinemas, 2026-12-31 17:30, Avengers: Infinity War
+1060, Copley Cinemas, 2026-12-31 20:45, Avengers: Doomsday
+1061, McDonalds Movies, 2026-12-31 19:30, Jurassic Park, Barbie
+1062, Fenway Picture House, 2026-12-31 14:00, Spider-Man: Across the Spider-Verse
+1063, Fenway Picture House, 2026-12-31 17:30, Sinners
+1064, Fenway Picture House, 2026-12-31 20:45, Avengers: Doomsday
+1065, Charles River Screenings, 2026-12-31 19:00, Inside Out 2, Avengers: Infinity War
+1066, Back Bay Cinema, 2026-12-31 14:00, Interstellar
+1067, Back Bay Cinema, 2026-12-31 17:30, Deadpool & Wolverine
+1068, Back Bay Cinema, 2026-12-31 20:45, Avengers: Doomsday
+1069, Seaport Starlight Theater, 2026-12-31 19:00, Interstellar, Parasite
+1070, Route 9 Drive-In, 2026-12-31 19:30, Inside Out 2, The Dark Knight
+1071, Cambridge Film Hall, 2026-12-31 14:00, Dune: Part Two
+1072, Cambridge Film Hall, 2026-12-31 17:30, Spider-Man: Across the Spider-Verse
+1073, Cambridge Film Hall, 2026-12-31 20:45, Avengers: Doomsday
+1074, Harbor Lights Cinema, 2026-12-31 14:00, The Lion King
+1075, Harbor Lights Cinema, 2026-12-31 17:30, Titanic
+1076, Harbor Lights Cinema, 2026-12-31 20:45, Avengers: Doomsday
+1077, Esplanade Movie Nights, 2026-12-31 19:00, Inside Out 2, Inception
+1078, Somerville Square Theaters, 2026-12-31 14:00, Oppenheimer
+1079, Somerville Square Theaters, 2026-12-31 17:30, Inside Out 2
+1080, Somerville Square Theaters, 2026-12-31 20:45, Avengers: Doomsday
+1081, Quincy Twilight Drive-In, 2026-12-31 19:30, Interstellar, Jurassic Park
+1082, Kenmore Cinemas, 2026-12-31 14:00, Avengers: Endgame
+1083, Kenmore Cinemas, 2026-12-31 17:30, Dune: Part Two
+1084, Kenmore Cinemas, 2026-12-31 20:45, Avengers: Doomsday
+1085, Jamaica Plain Pond Showings, 2026-12-31 19:00, Jurassic Park, Inside Out 2
+1086, Newbury Street Screens, 2026-12-31 14:00, Get Out
+1087, Newbury Street Screens, 2026-12-31 17:30, A Minecraft Movie
+1088, Newbury Street Screens, 2026-12-31 20:45, Avengers: Doomsday
+1089, Revere Beach Drive-In, 2026-12-31 19:30, Inside Out 2, Dune: Part Two
+1090, Allston Indie Cinema, 2026-12-31 14:00, Top Gun: Maverick
+1091, Allston Indie Cinema, 2026-12-31 17:30, Wicked
+1092, Allston Indie Cinema, 2026-12-31 20:45, Avengers: Doomsday

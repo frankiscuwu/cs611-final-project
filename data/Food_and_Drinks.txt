@@ -1,0 +1,23 @@
+// name, type (food|drink), price
+// Shared menu: indoor and drive-in theaters sell it at a concession stand,
+// outdoor theaters offer it through food delivery.
+Small Popcorn, food, 6.50
+Medium Popcorn, food, 8.00
+Large Popcorn, food, 9.50
+Caramel Popcorn, food, 9.00
+Nachos with Cheese, food, 7.50
+Hot Dog, food, 6.00
+Soft Pretzel, food, 5.50
+Chicken Tenders, food, 9.00
+Mozzarella Sticks, food, 7.00
+Personal Pizza, food, 10.00
+M&M's, food, 4.50
+Sour Patch Kids, food, 4.50
+Twizzlers, food, 4.00
+Reese's Pieces, food, 4.50
+Small Soda, drink, 5.00
+Large Soda, drink, 7.00
+Bottled Water, drink, 4.00
+ICEE Slushie, drink, 6.00
+Lemonade, drink, 5.50
+Hot Chocolate, drink, 4.50

@@ -1,0 +1,24 @@
+// name, type, city, then by type:
+//   indoor:   rows, seatsPerRow
+//   outdoor:  capacity, deliveryFee
+//   drive-in: spots
+AMC BOSTON, indoor, Boston, 8, 10
+Tsai Theaters, indoor, Boston, 8, 10
+Boston Commons Showings, outdoor, Boston, 200, 3.50
+Copley Cinemas, indoor, Boston, 8, 10
+McDonalds Movies, drive-in, Dedham, 25
+Fenway Picture House, indoor, Boston, 8, 10
+Charles River Screenings, outdoor, Cambridge, 150, 3.50
+Back Bay Cinema, indoor, Boston, 8, 10
+Seaport Starlight Theater, outdoor, Boston, 120, 3.50
+Route 9 Drive-In, drive-in, Framingham, 25
+Cambridge Film Hall, indoor, Cambridge, 8, 10
+Harbor Lights Cinema, indoor, Boston, 8, 10
+Esplanade Movie Nights, outdoor, Boston, 250, 3.50
+Somerville Square Theaters, indoor, Somerville, 8, 10
+Quincy Twilight Drive-In, drive-in, Quincy, 25
+Kenmore Cinemas, indoor, Boston, 8, 10
+Jamaica Plain Pond Showings, outdoor, Boston, 80, 3.50
+Newbury Street Screens, indoor, Boston, 8, 10
+Revere Beach Drive-In, drive-in, Revere, 25
+Allston Indie Cinema, indoor, Boston, 8, 10
