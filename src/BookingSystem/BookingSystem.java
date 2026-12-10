@@ -192,6 +192,14 @@ public class BookingSystem {
                 .collect(Collectors.toList());
     }
 
+    public List<Showing> getShowings(Movie movie) {
+        LocalDateTime now = now();
+        return showings.stream()
+                .filter(s -> s.features(movie))
+                .filter(s -> !s.hasStarted(now))
+                .collect(Collectors.toList());
+    }
+
     /**
      * Free seats/parking spots for a showing. Empty for general-admission
      * showings: check showing.hasReservableSeating() and
