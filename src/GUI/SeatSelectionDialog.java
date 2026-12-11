@@ -13,12 +13,9 @@ import java.awt.*;
 import java.util.*;
 import java.util.List;
 
-/**
- * A popup showing everything reservable for one showing:
- * seats for an indoor theater, parking spots for a drive-in.
- * Gold = luxury, blue = enhanced, light gray = basic / parking.
- * Scarlet = selected and dark gray = taken; those two are set in Theme.
- */
+// gold = luxury
+// blue = enhanced
+// gray = basic
 public class SeatSelectionDialog extends JDialog {
 
     private static final Color LUXURY = new Color(240, 200, 90); // gold
@@ -29,10 +26,11 @@ public class SeatSelectionDialog extends JDialog {
     private final BookingSystem system;
     private final Showing showing;
     private final Map<JToggleButton, Reservable> buttons = new LinkedHashMap<>(); // maps seat selection to something that can be reserved.
-    private final JLabel totalLabel = new JLabel("Total: $0.00", SwingConstants.CENTER); // cost
+    private final JTextField nameField = new JTextField(15); 
+    private final JLabel totalLabel = new JLabel("Total: $0.00", SwingConstants.CENTER);
 
     public SeatSelectionDialog(JFrame owner, BookingSystem system, Showing showing) {
-        super(owner, "Book — " + showing.getMovie().getTitle(), true);   // modal
+        super(owner, "Book — " + showing.getMovie().getTitle(), true);
         this.system = system;
         this.showing = showing;
 
@@ -49,6 +47,8 @@ public class SeatSelectionDialog extends JDialog {
         book.addActionListener(e -> bookSelected());
 
         JPanel bookRow = new JPanel(new FlowLayout(FlowLayout.CENTER)); // keeps the button its natural width
+        bookRow.add(new JLabel("Your name:"));
+        bookRow.add(nameField);
         bookRow.add(book);
 
         JPanel bottom = new JPanel(new BorderLayout());
@@ -63,13 +63,18 @@ public class SeatSelectionDialog extends JDialog {
         setLocationRelativeTo(owner);
     }
 
-    // --- Helpers for treating Seat and Parking the same way ---
-
     /** The ID saved in Bookings.txt, e.g. "A3" for a seat or "P12" for a parking spot. */
     static String idOf(Reservable r) {
         if (r instanceof Seat seat) return seat.getSeatId();
         if (r instanceof Parking spot) return "P" + spot.getSpotNumber();
         return r.toString();
+    }
+
+   // for showing the discount in the total if any
+    static String discountNote(Customer customer) {
+        if (customer == null || customer.getMembership().getDiscount() == 0) return "";
+        return String.format(" (%s %.0f%% discount applied)", customer.getMembership().getName(),
+                customer.getMembership().getDiscount() * 100);
     }
 
     private static double priceOf(Reservable r) {
@@ -89,7 +94,6 @@ public class SeatSelectionDialog extends JDialog {
         return BASIC;
     }
 
-    /** Which row of buttons this item goes in: the seat's row letter, or every 5 parking spots. */
     private static String rowOf(Reservable r) {
         if (r instanceof Seat seat) return seat.getSeatId().substring(0, 1);
         if (r instanceof Parking spot) return String.format("%03d", (spot.getSpotNumber() - 1) / PARKING_PER_ROW);
@@ -137,6 +141,7 @@ public class SeatSelectionDialog extends JDialog {
         return chosen;
     }
 
+    // full price of the selection; any member discount is shown on confirmation
     private void updateTotal() {
         double total = 0;
         for (Reservable r : selected()) total += priceOf(r);
@@ -149,8 +154,11 @@ public class SeatSelectionDialog extends JDialog {
             JOptionPane.showMessageDialog(this, "Select at least one.");
             return;
         }
-        String name = JOptionPane.showInputDialog(this, "Your name:");
-        if (name == null || name.isBlank()) return;
+        String name = nameField.getText();
+        if (name.isBlank()) {
+            JOptionPane.showMessageDialog(this, "Enter your name.");
+            return;
+        }
 
         List<Ticket> tickets = new ArrayList<>();
         try {
@@ -158,7 +166,7 @@ public class SeatSelectionDialog extends JDialog {
             if (customer == null) customer = system.createCustomer(name);
 
             List<String> ids = new ArrayList<>();
-            double paid = 0; // may be less than the label's total: members get a discount
+            double paid = 0;
             for (Reservable r : chosen) {
                 Ticket ticket = system.book(customer, showing, r);
                 tickets.add(ticket);
@@ -166,7 +174,7 @@ public class SeatSelectionDialog extends JDialog {
                 paid += ticket.getPricePaid();
             }
             JOptionPane.showMessageDialog(this, "Booked " + String.join(", ", ids) + " for " + customer.getName()
-                    + String.format("!\nTotal: $%.2f", paid));
+                    + String.format("!\nTotal: $%.2f", paid) + discountNote(customer));
             dispose();
         } catch (RuntimeException ex) {
             // All or nothing: undo any seats booked before the one that failed

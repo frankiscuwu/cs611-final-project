@@ -8,23 +8,20 @@ import BookingSystem.Showing;
 import BookingSystem.Ticket;
 import BookingSystem.customer.Customer;
 import BookingSystem.customer.PreferredMembership;
+import TheaterSystem.food.MenuItem;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.awt.event.MouseEvent;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
-/**
- * "My Bookings" tab: the user enters their name and sees their current tickets,
- * can order food for or cancel any of them, and can upgrade their membership.
- * Observes BookingSystem, so the table updates itself after a booking, cancellation or food order.
- */
+// Bookings Tab
 public class MyBookingsPanel extends JPanel implements BookingListener {
 
     private final BookingSystem system;
-    private String shownName = ""; // whose bookings are on screen; blank until the first search
+    private String shownName = "";
 
     private final JTextField nameField = new JTextField(20);
     private final JButton upgradeButton = new JButton("Upgrade to Preferred...");
@@ -32,18 +29,12 @@ public class MyBookingsPanel extends JPanel implements BookingListener {
 
     private final JLabel statusLabel = new JLabel("Enter the name you booked with.", SwingConstants.CENTER);
     private final DefaultTableModel model =
-            new DefaultTableModel(new String[]{"Movie", "Theater", "City", "Date", "Time", "Seat", "Paid", "Food Ordered"}, 0) {
+            new DefaultTableModel(new String[]{"Movie", "Theater", "City", "Date", "Time", "Seat", "Paid"}, 0) {
                 @Override public boolean isCellEditable(int r, int c) { return false; }
             };
-    private final JTable table = new JTable(model) {
-        // hovering shows the full cell text, since food orders can be too long for the column
-        @Override public String getToolTipText(MouseEvent e) {
-            int row = rowAtPoint(e.getPoint()), col = columnAtPoint(e.getPoint());
-            if (row < 0 || col < 0) return null;
-            String text = String.valueOf(getValueAt(row, col));
-            return text.isEmpty() ? null : text;
-        }
-    };
+
+    private final JTable table = new JTable(model);
+    private final JPanel foodList = new JPanel(); // the selected ticket's food, one line per item
     private List<Ticket> currentTickets = List.of(); // lines up with the table rows
 
     public MyBookingsPanel(BookingSystem system) {
@@ -66,11 +57,15 @@ public class MyBookingsPanel extends JPanel implements BookingListener {
 
         JPanel top = new JPanel(new BorderLayout());
         top.add(searchBar, BorderLayout.NORTH);
-        top.add(statusLabel, BorderLayout.SOUTH);
+        top.add(statusLabel, BorderLayout.SOUTH); // hint
 
-        add(top, BorderLayout.NORTH);
+        this.add(top, BorderLayout.NORTH);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        add(new JScrollPane(table), BorderLayout.CENTER);
+        table.getSelectionModel().addListSelectionListener(e -> {
+            showFood(); // update the side panel when a different booking is selected
+        });
+        this.add(new JScrollPane(table), BorderLayout.CENTER);
+        this.add(buildFoodPanel(), BorderLayout.EAST);
 
         JButton foodButton = new JButton("Order Food...");
         foodButton.addActionListener(e -> openFoodOrder());
@@ -80,9 +75,52 @@ public class MyBookingsPanel extends JPanel implements BookingListener {
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER));
         buttons.add(foodButton);
         buttons.add(cancelButton);
-        add(buttons, BorderLayout.SOUTH);
+        this.add(buttons, BorderLayout.SOUTH);
 
-        system.addListener(this);
+        system.addListener(this); // keep the table up to date if a booking is made or cancelled elsewhere
+    }
+
+    private JPanel buildFoodPanel() {
+        JLabel title = new JLabel("Food Ordered");
+        title.setFont(title.getFont().deriveFont(Font.BOLD, 15f));
+
+        foodList.setLayout(new BoxLayout(foodList, BoxLayout.Y_AXIS));
+        foodList.setOpaque(false); // let the card's white background show through
+        JScrollPane scroll = new JScrollPane(foodList);
+        scroll.setBorder(BorderFactory.createEmptyBorder());
+        scroll.setOpaque(false);
+        scroll.getViewport().setOpaque(false);
+
+        JPanel panel = new JPanel(new BorderLayout(0, 10));
+        Theme.card(panel);
+        panel.add(title, BorderLayout.NORTH);
+        panel.add(scroll, BorderLayout.CENTER);
+        panel.setPreferredSize(new Dimension(230, 0));
+        return panel;
+    }
+
+    /** Lists the food ordered with the selected ticket in the side panel. */
+    private void showFood() {
+        foodList.removeAll();
+        int row = table.getSelectedRow();
+        if (row < 0 || row >= currentTickets.size()) {
+            foodList.add(new JLabel("Select a booking."));
+        } else {
+            List<FoodOrder> orders = system.getFoodOrders(currentTickets.get(row));
+            if (orders.isEmpty()) foodList.add(new JLabel("No food ordered."));
+            for (FoodOrder order : orders) {
+                JLabel heading = new JLabel("Order #" + order.getId());
+                heading.setFont(heading.getFont().deriveFont(Font.BOLD));
+                foodList.add(heading);
+                for (Map.Entry<MenuItem, Integer> item : order.getItems().entrySet()) {
+                    foodList.add(new JLabel(item.getKey().getName() + " x" + item.getValue()));
+                }
+                foodList.add(new JLabel(String.format("Total: $%.2f", order.getTotal())));
+                foodList.add(Box.createVerticalStrut(12));
+            }
+        }
+        foodList.revalidate();
+        foodList.repaint();
     }
 
     private void search() {
@@ -90,27 +128,26 @@ public class MyBookingsPanel extends JPanel implements BookingListener {
         refresh();
     }
 
-    /** Confirms the price, then lets BookingSystem swap the membership (Customer.setMembership) and save it. */
+    // set the customers member to preferred if they are basic
     private void upgrade() {
         Customer customer = shownCustomer;
         PreferredMembership preferred = new PreferredMembership();
         int choice = JOptionPane.showConfirmDialog(this,
-                String.format("Upgrade %s to %s for $%.2f?\n\n%.0f%% off tickets%s.", customer.getName(),
+                String.format("Upgrade %s to %s for $%.2f?\n\n%.0f%% off tickets and food%s.", customer.getName(),
                         preferred.getName(), BookingSystem.PREFERRED_UPGRADE_PRICE, preferred.getDiscount() * 100,
-                        preferred.canBookLuxury() ? " and access to Luxury seats" : ""),
+                        preferred.canBookLuxury() ? ", plus access to Luxury seats" : ""),
                 "Upgrade membership", JOptionPane.YES_NO_OPTION);
         if (choice != JOptionPane.YES_OPTION) return;
         try {
             double charged = system.upgradeToPreferred(customer);
             JOptionPane.showMessageDialog(this, String.format("%s is now a %s member!\nCharged: $%.2f",
                     customer.getName(), customer.getMembership().getName(), charged));
-        } catch (RuntimeException ex) {
+        } catch (RuntimeException ex) { 
             JOptionPane.showMessageDialog(this, "Could not upgrade: " + ex.getMessage(),
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
-    /** The ticket selected in the table; if there is none, asks the user to pick one and returns null. */
     private Ticket selectedTicket() {
         int row = table.getSelectedRow();
         if (row < 0) {
@@ -126,7 +163,7 @@ public class MyBookingsPanel extends JPanel implements BookingListener {
         new FoodOrderDialog(SwingUtilities.getWindowAncestor(this), system, ticket).setVisible(true);
     }
 
-    /** Confirms, then removes the ticket (and any food ordered with it) from the saved files. */
+    // cancel the selected booking, with a confirmation dialog
     private void cancelBooking() {
         Ticket ticket = selectedTicket();
         if (ticket == null) return;
@@ -139,13 +176,15 @@ public class MyBookingsPanel extends JPanel implements BookingListener {
         if (choice != JOptionPane.YES_OPTION) return;
         try {
             system.cancelTicket(ticket); // the table refreshes itself through ticketCancelled()
-        } catch (RuntimeException ex) {
+        } catch (RuntimeException ex) { // ex: "Ticket already cancelled"
             JOptionPane.showMessageDialog(this, "Could not cancel: " + ex.getMessage(),
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
     private void refresh() {
+        int oldRow = table.getSelectedRow();
+        Ticket selected = oldRow < 0 ? null : currentTickets.get(oldRow);
         model.setRowCount(0);
         currentTickets = List.of();
         shownCustomer = system.findCustomer(shownName);
@@ -169,12 +208,14 @@ public class MyBookingsPanel extends JPanel implements BookingListener {
                     s.getMovies().stream().map(Movie::getTitle).collect(Collectors.joining(" + ")),
                     s.getTheater().getName(), s.getTheater().getCity(),
                     MainFrame.formatDate(s), MainFrame.formatTime(s),
-                    t.getSeatDescription(), String.format("$%.2f", t.getPricePaid()),
-                    system.getFoodOrders(t).stream().map(FoodOrder::toString).collect(Collectors.joining("; "))});
+                    t.getSeatDescription(), String.format("$%.2f", t.getPricePaid())});
         }
+        // keep the same booking selected, e.g. after ordering food for it
+        int newRow = selected == null ? -1 : currentTickets.indexOf(selected);
+        if (newRow >= 0) table.setRowSelectionInterval(newRow, newRow);
     }
 
-    // ---- BookingListener: keep the table up to date ----
+    // BookingListener methods: refresh the table if a booking is made or cancelled elsewhere
     @Override public void ticketBooked(Ticket ticket) { refresh(); }
     @Override public void ticketCancelled(Ticket ticket) { refresh(); }
     @Override public void foodOrdered(FoodOrder order) { refresh(); }

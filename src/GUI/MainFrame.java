@@ -58,7 +58,7 @@ public class MainFrame extends JFrame {
         tabs.addTab("Concessions", buildFoodTab()); 
         add(tabs); // add the tabbed pane to the main frame
 
-        setDefaultCloseOperation(EXIT_ON_CLOSE); // close the window to exit the program
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE); // the program exits once every window is closed
         setSize(1000, 550); // size of window
         setLocationRelativeTo(null); // center on screen
     }
@@ -107,6 +107,7 @@ public class MainFrame extends JFrame {
             new SimpleDocListener(() -> showMovie(movieList.getSelectedValue()))
         );
 
+        // right side has three parts: top = movie details + city search, middle = showings table, bottom = book button
         JPanel header = new JPanel(new BorderLayout());
         header.add(detailsLabel, BorderLayout.CENTER);
         header.add(citySearch, BorderLayout.EAST);
@@ -187,26 +188,44 @@ public class MainFrame extends JFrame {
     }
 
     /** e.g. "Fri, Dec 18, 2026" */
-    static String formatDate(Showing s) {
+    public static String formatDate(Showing s) {
         return s.getStartTime().format(DATE_FORMAT);
     }
 
     /** e.g. "8:45 PM - 11:15 PM" */
-    static String formatTime(Showing s) {
+    public static String formatTime(Showing s) {
         return s.getStartTime().format(TIME_FORMAT) + " - " + s.getEndTime().format(TIME_FORMAT);
     }
 
-    /**
-     * Sorts the showings table by whichever column label is clicked (click again to reverse).
-     * Columns are alphabetical unless given a comparator here. Ties stay in date order,
-     * because the model's rows are already earliest first.
-     */
+    // clicking on a column header sorts by that column
     private TableRowSorter<DefaultTableModel> buildShowingSorter() {
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(showingModel);
         // the cells are text, so turn them back into dates/times to sort by real order
-        Comparator<String> byDate = Comparator.comparing(text -> LocalDate.parse(text, DATE_FORMAT));
-        Comparator<String> byStartTime = Comparator.comparing(text -> LocalTime.parse(text.split(" - ")[0], TIME_FORMAT));
-        Comparator<String> doubleFeaturesFirst = Comparator.comparing(String::isEmpty); // false sorts before true
+        // e.g. "Fri, Dec 18, 2026" -> LocalDate for comparison
+        Comparator<String> byDate = new Comparator<String>() {
+            @Override
+            public int compare(String a, String b) {
+                LocalDate dateA = LocalDate.parse(a, DATE_FORMAT);
+                LocalDate dateB = LocalDate.parse(b, DATE_FORMAT);
+                return dateA.compareTo(dateB);
+            }
+        };
+        // e.g. "8:45 PM - 11:15 PM" -> LocalTime of the start
+        Comparator<String> byStartTime = new Comparator<String>() {
+            @Override
+            public int compare(String a, String b) {
+                LocalTime startA = LocalTime.parse(a.split(" - ")[0], TIME_FORMAT);
+                LocalTime startB = LocalTime.parse(b.split(" - ")[0], TIME_FORMAT);
+                return startA.compareTo(startB);
+            }
+        };
+        // blank cells go last (false sorts before true)
+        Comparator<String> doubleFeaturesFirst = new Comparator<String>() {
+            @Override
+            public int compare(String a, String b) {
+                return Boolean.compare(a.isEmpty(), b.isEmpty());
+            }
+        };
         sorter.setComparator(showingModel.findColumn("Date"), byDate);
         sorter.setComparator(showingModel.findColumn("Time"), byStartTime);
         sorter.setComparator(showingModel.findColumn("Double Feature"), doubleFeaturesFirst);
@@ -229,7 +248,7 @@ public class MainFrame extends JFrame {
         }
     }
 
-    /** Outdoor theaters have no seats or parking to choose, so just book a ticket. */
+    // since outdoot showings have no seats, just ask for a name and then ticket goes under GA
     private void bookGeneralAdmission(Showing showing) {
         String name = JOptionPane.showInputDialog(this,
                 showing + "\n\nOutdoor showing: general admission, no seat selection.\nYour name:");
@@ -238,9 +257,11 @@ public class MainFrame extends JFrame {
             Customer customer = system.findCustomer(name);
             if (customer == null) customer = system.createCustomer(name);
             Ticket ticket = system.book(customer, showing);
+            // pop ups
             JOptionPane.showMessageDialog(this, "Ticket booked for " + customer.getName()
-                    + String.format("!\nTotal: $%.2f", ticket.getPricePaid()));
-        } catch (RuntimeException ex) {
+                    + String.format("!\nTotal: $%.2f", ticket.getPricePaid())
+                    + SeatSelectionDialog.discountNote(customer));
+        } catch (RuntimeException ex) { // ex: "No seats available" or "No showings available"
             JOptionPane.showMessageDialog(this, "Could not book: " + ex.getMessage(),
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -249,23 +270,65 @@ public class MainFrame extends JFrame {
     // ---------------- Concessions tab ----------------
 
     private JPanel buildFoodTab() {
-        DefaultTableModel model = new DefaultTableModel(new String[]{"Item", "Category", "Price"}, 0) {
-            @Override public boolean isCellEditable(int r, int c) { return false; }
-        };
-        for (MenuItem item : system.getMenu()) {
-            model.addRow(new Object[]{item.getName(), item.getCategory(), String.format("$%.2f", item.getPrice())});
-        }
+        JLabel hint = new JLabel("To order, pick a ticket in My Bookings and press \"Order Food...\"", SwingConstants.CENTER);
+        hint.setBorder(BorderFactory.createEmptyBorder(12, 0, 4, 0)); 
+
+        JPanel menu = new JPanel();
+        menu.setLayout(new BoxLayout(menu, BoxLayout.Y_AXIS)); // stack the sections top to bottom
+        menu.add(buildMenuSection("Food", "food"));
+        menu.add(buildMenuSection("Drinks", "drink"));
+
+        // NORTH keeps the cards their natural height instead of stretching to fill the window
+        JPanel top = new JPanel(new BorderLayout()); // no args means flex
+        top.add(menu, BorderLayout.NORTH);
+
+        JScrollPane scroll = new JScrollPane(top);
+        scroll.setBorder(null);
+        scroll.getVerticalScrollBar().setUnitIncrement(16);
+
         JPanel panel = new JPanel(new BorderLayout());
-        panel.add(new JLabel("To order, pick a ticket in My Bookings and press \"Order Food...\"",
-                SwingConstants.CENTER), BorderLayout.NORTH);
-        panel.add(new JScrollPane(new JTable(model)), BorderLayout.CENTER);
+        panel.add(hint, BorderLayout.NORTH);
+        panel.add(scroll, BorderLayout.CENTER);
         return panel;
     }
 
-    /** Small helper so we can react to every keystroke in the search box. */
-    private static class SimpleDocListener implements javax.swing.event.DocumentListener {
-        private final Runnable onChange;
+    // builds one section of the tab, food & drinks. header + grid of cards.
+    private JPanel buildMenuSection(String title, String category) {
+        JLabel heading = new JLabel(title);
+        heading.putClientProperty("FlatLaf.styleClass", "h2"); // bigger, bold font
 
+        JPanel cards = new JPanel(new GridLayout(0, 4, 12, 12)); // 4 per row, 12px gaps
+        for (MenuItem item : system.getMenu()) {
+            if (item.getCategory().equals(category)) {
+                cards.add(buildMenuCard(item));
+            }
+        }
+
+        JPanel section = new JPanel(new BorderLayout(0, 8)); // 8px gap between heading and cards
+        section.setBorder(BorderFactory.createEmptyBorder(8, 20, 12, 20));
+        section.add(heading, BorderLayout.NORTH);
+        section.add(cards, BorderLayout.CENTER);
+        return section;
+    }
+
+    // indiv item cards
+    private JPanel buildMenuCard(MenuItem item) {
+        JLabel name = new JLabel(item.getName());
+        name.putClientProperty("FlatLaf.styleClass", "h4"); // smaller, bold font
+
+        JLabel price = new JLabel(String.format("$%.2f", item.getPrice()));
+        price.setForeground(Theme.SCARLET); // text color
+
+        JPanel card = new JPanel(new BorderLayout(0, 6)); // 6px gap between name and price
+        Theme.card(card);
+        card.add(name, BorderLayout.NORTH);
+        card.add(price, BorderLayout.SOUTH);
+        return card;
+    }
+
+    // helper to listen for keystrokes in a JTextField and run a Runnable when the text changes.
+    public static class SimpleDocListener implements javax.swing.event.DocumentListener {
+        private final Runnable onChange;
         
         SimpleDocListener(Runnable onChange) {
             this.onChange = onChange;

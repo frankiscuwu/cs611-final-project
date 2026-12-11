@@ -54,4 +54,10 @@ final class Theme {
                 "background: #CC0000; foreground: #FFFFFF; "
                         + "focusedBackground: #CC0000; hoverBackground: #B00000; pressedBackground: #900000");
     }
+
+    // rounded white panel with a thin gray outline
+    static void card(JPanel panel) {
+        panel.putClientProperty("FlatLaf.style",
+                "background: #FFFFFF; border: 14,16,14,16,#D8D8D8,1,16"); // padding, color, thickness, corner arc
+    }
 }
