@@ -16,15 +16,14 @@ import java.util.List;
 /**
  * A popup showing everything reservable for one showing:
  * seats for an indoor theater, parking spots for a drive-in.
- * Gold = luxury, blue = enhanced, gray = basic / parking, green = selected, red = taken.
+ * Gold = luxury, blue = enhanced, light gray = basic / parking.
+ * Scarlet = selected and dark gray = taken; those two are set in Theme.
  */
 public class SeatSelectionDialog extends JDialog {
 
     private static final Color LUXURY = new Color(240, 200, 90); // gold
     private static final Color ENHANCED = new Color(150, 190, 240); // blue
     private static final Color BASIC = new Color(220, 220, 220); // gray
-    private static final Color SELECTED = new Color(100, 180, 100); // green
-    private static final Color TAKEN = new Color(200, 80, 80); // red
     private static final int PARKING_PER_ROW = 5;
 
     private final BookingSystem system;
@@ -46,11 +45,15 @@ public class SeatSelectionDialog extends JDialog {
         top.add(screen);
 
         JButton book = new JButton("Book Selected");
+        Theme.primary(book);
         book.addActionListener(e -> bookSelected());
 
-        JPanel bottom = new JPanel(new GridLayout(2, 1));
-        bottom.add(totalLabel);
-        bottom.add(book);
+        JPanel bookRow = new JPanel(new FlowLayout(FlowLayout.CENTER)); // keeps the button its natural width
+        bookRow.add(book);
+
+        JPanel bottom = new JPanel(new BorderLayout());
+        bottom.add(totalLabel, BorderLayout.NORTH);
+        bottom.add(bookRow, BorderLayout.CENTER);
 
         setLayout(new BorderLayout(10, 10));
         add(top, BorderLayout.NORTH);
@@ -116,20 +119,13 @@ public class SeatSelectionDialog extends JDialog {
         String id = idOf(r);
         Reservable seat = r;
         JToggleButton b = new JToggleButton(id);
-        b.setOpaque(true);
-        b.setBorderPainted(false);       // needed on macOS for background colors to show
         b.setToolTipText(r.toString());  // Seat/Parking toString shows category and price
 
-        Color base = colorOf(r);
         if (showing.isBooked(seat)) {
-            b.setBackground(TAKEN);
-            b.setEnabled(false);
+            b.setEnabled(false); // Theme colors disabled seats as taken
         } else {
-            b.setBackground(base);
-            b.addActionListener(e -> {
-                b.setBackground(b.isSelected() ? SELECTED : base);
-                updateTotal();
-            });
+            b.setBackground(colorOf(r));
+            b.addActionListener(e -> updateTotal()); // Theme colors selected seats
         }
         buttons.put(b, r);
         return b;

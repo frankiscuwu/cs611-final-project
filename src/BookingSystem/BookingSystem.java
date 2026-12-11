@@ -355,6 +355,15 @@ public class BookingSystem {
         return tickets.stream().filter(t -> t.getCustomer() == customer).collect(Collectors.toList());
     }
 
+    /** This customer's tickets for showings that haven't ended yet, soonest first. */
+    public List<Ticket> getCurrentTickets(Customer customer) {
+        LocalDateTime now = now();
+        return getTickets(customer).stream()
+                .filter(t -> t.getShowing().getEndTime().isAfter(now))
+                .sorted(Comparator.comparing(t -> t.getShowing().getStartTime()))
+                .collect(Collectors.toList());
+    }
+
     private void requireNotStarted(Showing showing) {
         if (showing.hasStarted(now())) {
             throw new IllegalStateException("This showing has already started");

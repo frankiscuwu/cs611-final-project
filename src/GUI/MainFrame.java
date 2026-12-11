@@ -9,18 +9,28 @@ import TheaterSystem.theater.Theater;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 import java.awt.*;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
+import java.util.stream.Collectors;
 import BookingSystem.BookingSystem;
 
 /**
  * Main window. Layout:
  *   [ search + genre filter ]
- *   [ movie list ] | [ movie details + showings table + "Book..." button ]
- * plus a second tab listing concessions.
+ *   [ movie list ] | [ movie details + city search + showings table + "Book..." button ]
+ * plus a tab showing the user's bookings and a tab listing concessions.
  */
 public class MainFrame extends JFrame {
+
+    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("EEE, MMM d, yyyy", Locale.US);
+    private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("h:mm a", Locale.US);
 
     private final BookingSystem system;
 
@@ -29,8 +39,9 @@ public class MainFrame extends JFrame {
     private final JList<Movie> movieList = new JList<>(); // the list itself; filled by refreshMovieList()
 
     private final JLabel detailsLabel = new JLabel("Select a movie");
+    private final JTextField cityField = new JTextField(15); // narrows the showings table by city
     private final DefaultTableModel showingModel =
-            new DefaultTableModel(new String[]{"Theater", "Type", "Date", "Time", "Food"}, 0) { // default to zero rows when movie not selected
+            new DefaultTableModel(new String[]{"Theater", "City", "Type", "Date", "Time", "Double Feature", "Food"}, 0) { // default to zero rows when movie not selected
                 @Override public boolean isCellEditable(int r, int c) { return false; }
             };
     private final JTable showingTable = new JTable(showingModel); // the table itself; filled by showMovie()
@@ -41,9 +52,10 @@ public class MainFrame extends JFrame {
         super("Online Booking System"); // window title
         this.system = system;
 
-        JTabbedPane tabs = new JTabbedPane(); // two tabs: movies and concessions
+        JTabbedPane tabs = new JTabbedPane(); // at the top
         tabs.addTab("Movies", buildMoviesTab()); // movies tab, renders movies JPanel
-        tabs.addTab("Concessions", buildFoodTab()); // concessions tab, renders concessions JPanel
+        tabs.addTab("My Bookings", new MyBookingsPanel(system)); // look up a customer's current tickets & order food
+        tabs.addTab("Concessions", buildFoodTab()); 
         add(tabs); // add the tabbed pane to the main frame
 
         setDefaultCloseOperation(EXIT_ON_CLOSE); // close the window to exit the program
@@ -79,18 +91,34 @@ public class MainFrame extends JFrame {
 
         // Right: details + showings
         showingTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION); // only one showing can be selected
+        showingTable.setRowSorter(buildShowingSorter()); // click a column label to sort by it
         
-        JButton bookButton = new JButton("Book...");
+        JButton bookButton = new JButton("Book Showing...");
+        Theme.primary(bookButton); // make this button scarlet button.
         bookButton.addActionListener(e -> openBooking()); // will go at the bottom of the details panel
 
         JPanel rightSide = new JPanel(new BorderLayout(5,5)); // a panel with 5px gaps between components
-        rightSide.add(detailsLabel, BorderLayout.NORTH); // put the movie details at the top
+
+        // search a showing by city.
+        JPanel citySearch = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        citySearch.add(new JLabel("City:"));
+        citySearch.add(cityField);  // adds City: [search box]
+        cityField.getDocument().addDocumentListener(
+            new SimpleDocListener(() -> showMovie(movieList.getSelectedValue()))
+        );
+
+        JPanel header = new JPanel(new BorderLayout());
+        header.add(detailsLabel, BorderLayout.CENTER);
+        header.add(citySearch, BorderLayout.EAST);
+        rightSide.add(header, BorderLayout.NORTH); // put the movie details + city search at the top
         rightSide.add(new JScrollPane(showingTable), BorderLayout.CENTER); // put the showings table in the middle, scrollable
-        rightSide.add(bookButton, BorderLayout.SOUTH);
+        JPanel bookRow = new JPanel(new FlowLayout(FlowLayout.CENTER)); // keeps the button its natural width
+        bookRow.add(bookButton);
+        rightSide.add(bookRow, BorderLayout.SOUTH);
 
         /*
             ---------
-            |  title     |
+            | title  city|
             ----------
             |  showings  |
             |            |
@@ -140,14 +168,50 @@ public class MainFrame extends JFrame {
         //set label
         detailsLabel.setText(m.getTitle() + "  —  " + m.getGenre() + ", " + m.getRuntimeMinutes() + " min");
 
-        // fill the showings table with all showings for this movie in a specific city, if not specified, then show all 
-        currentShowings = system.getShowings(m);
-        for (Showing s : currentShowings) {
+        // fill the showings table with this movie's showings in cities matching the search; blank shows all
+        String cityQuery = cityField.getText().trim().toLowerCase();
+        currentShowings = new ArrayList<>(); // must line up with the table model's rows, since openBooking() looks up by row
+        for (Showing s : system.getShowings(m)) {
             Theater t = s.getTheater();
+            if (!t.getCity().toLowerCase().contains(cityQuery)) continue;
+            currentShowings.add(s);
+            // double features run both movies in order, so list them to explain the longer time
+            String doubleFeature = s.getMovies().size() < 2 ? ""
+                    : s.getMovies().stream().map(Movie::getTitle).collect(Collectors.joining(" + "));
             // Polymorphism: each Theater subclass answers these in its own way
-            showingModel.addRow(new Object[]{t.getName(), t.getTheaterType(), s.getStartTime(), s.getEndTime(),
+            showingModel.addRow(new Object[]{t.getName(), t.getCity(), t.getTheaterType(),
+                    formatDate(s), formatTime(s),
+                    doubleFeature,
                     t.getFoodService().describeService()});
         }
+    }
+
+    /** e.g. "Fri, Dec 18, 2026" */
+    static String formatDate(Showing s) {
+        return s.getStartTime().format(DATE_FORMAT);
+    }
+
+    /** e.g. "8:45 PM - 11:15 PM" */
+    static String formatTime(Showing s) {
+        return s.getStartTime().format(TIME_FORMAT) + " - " + s.getEndTime().format(TIME_FORMAT);
+    }
+
+    /**
+     * Sorts the showings table by whichever column label is clicked (click again to reverse).
+     * Columns are alphabetical unless given a comparator here. Ties stay in date order,
+     * because the model's rows are already earliest first.
+     */
+    private TableRowSorter<DefaultTableModel> buildShowingSorter() {
+        TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(showingModel);
+        // the cells are text, so turn them back into dates/times to sort by real order
+        Comparator<String> byDate = Comparator.comparing(text -> LocalDate.parse(text, DATE_FORMAT));
+        Comparator<String> byStartTime = Comparator.comparing(text -> LocalTime.parse(text.split(" - ")[0], TIME_FORMAT));
+        Comparator<String> doubleFeaturesFirst = Comparator.comparing(String::isEmpty); // false sorts before true
+        sorter.setComparator(showingModel.findColumn("Date"), byDate);
+        sorter.setComparator(showingModel.findColumn("Time"), byStartTime);
+        sorter.setComparator(showingModel.findColumn("Double Feature"), doubleFeaturesFirst);
+        sorter.setMaxSortKeys(1); // only the last clicked column counts, so ties fall back to date order
+        return sorter;
     }
 
     private void openBooking() {
@@ -156,7 +220,7 @@ public class MainFrame extends JFrame {
             JOptionPane.showMessageDialog(this, "Pick a showing first."); // show pop-up dialog box
             return;
         }
-        Showing showing = currentShowings.get(row);
+        Showing showing = currentShowings.get(showingTable.convertRowIndexToModel(row)); // sorting changes the row order on screen
 
         if (showing.getTheater().getReservables().isEmpty()) {
             bookGeneralAdmission(showing);   // outdoor: nothing to pick, book a ticket directly.
@@ -192,6 +256,8 @@ public class MainFrame extends JFrame {
             model.addRow(new Object[]{item.getName(), item.getCategory(), String.format("$%.2f", item.getPrice())});
         }
         JPanel panel = new JPanel(new BorderLayout());
+        panel.add(new JLabel("To order, pick a ticket in My Bookings and press \"Order Food...\"",
+                SwingConstants.CENTER), BorderLayout.NORTH);
         panel.add(new JScrollPane(new JTable(model)), BorderLayout.CENTER);
         return panel;
     }
