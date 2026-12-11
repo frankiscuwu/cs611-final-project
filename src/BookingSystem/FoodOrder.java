@@ -19,14 +19,16 @@ public class FoodOrder {
     private final Ticket ticket;
     private final Map<MenuItem, Integer> items;
     private final double serviceFee;
+    private final double discount; // membership discount when ordered, e.g. 0.10
     private final LocalDateTime orderedAt;
 
     public FoodOrder(int id, Ticket ticket, Map<MenuItem, Integer> items, double serviceFee,
-            LocalDateTime orderedAt) {
+            double discount, LocalDateTime orderedAt) {
         this.id = id;
         this.ticket = ticket;
         this.items = Collections.unmodifiableMap(new LinkedHashMap<>(items));
         this.serviceFee = serviceFee;
+        this.discount = discount;
         this.orderedAt = orderedAt;
     }
 
@@ -47,6 +49,12 @@ public class FoodOrder {
         return serviceFee;
     }
 
+    /** Fraction taken off the food (not the service fee), fixed when the order was placed. */
+    public double getDiscount() {
+        return discount;
+    }
+
+    /** Price of the food before any discount or service fee. */
     public double getSubtotal() {
         double sum = 0;
         for (Map.Entry<MenuItem, Integer> e : items.entrySet()) {
@@ -56,7 +64,7 @@ public class FoodOrder {
     }
 
     public double getTotal() {
-        return Math.round((getSubtotal() + serviceFee) * 100) / 100.0;
+        return Math.round((getSubtotal() * (1 - discount) + serviceFee) * 100) / 100.0;
     }
 
     public LocalDateTime getOrderedAt() {

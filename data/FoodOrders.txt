@@ -1,0 +1,7 @@
+// id, ticketId, items (name x qty; ...), serviceFee, orderedAt, discount
+1, 723, Twizzlers x2, 0.0, 2026-12-10T15:43:06.397704, 0.0
+2, 724, Large Popcorn x1, 3.5, 2026-12-10T18:19:41.551947, 0.0
+3, 735, Small Popcorn x2; ICEE Slushie x1, 0.0, 2026-12-10T20:26:49.015222, 0.0
+4, 736, Small Popcorn x1, 3.5, 2026-12-11T12:46:53.221, 0.1
+5, 736, Small Popcorn x1, 3.5, 2026-12-11T12:48:22.454907, 0.1
+6, 743, Medium Popcorn x2, 0.0, 2026-12-11T14:09:28.914861, 0.1

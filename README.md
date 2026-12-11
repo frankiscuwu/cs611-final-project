@@ -12,6 +12,11 @@ The data created should be persistent. In other words, if the system goes down a
 60% Implementation and Demonstration
 40% Object Design Documentation
 
+```
+javac -cp "lib/*" -d out $(find src -name "*.java")
+java -cp "out:lib/*" GUI.Main
+```
+
 
 Deliverables:
 

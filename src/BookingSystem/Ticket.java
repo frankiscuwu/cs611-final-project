@@ -49,20 +49,22 @@ public class Ticket {
         return bookedAt;
     }
 
+    /** Where the customer sits or parks, e.g. "Luxury seat A3". */
+    public String getSeatDescription() {
+        // Not seat.toString(): that shows the seat's full price, not what was paid
+        if (seat == null) {
+            return "General admission";
+        } else if (seat instanceof Seat) {
+            return seat.getCategory() + " seat " + seat.getId();
+        } else if (seat instanceof Parking) {
+            return "Parking spot " + seat.getId();
+        }
+        return seat.getCategory() + " " + seat.getId();
+    }
+
     /** e.g. "#12 Dune: Part Two at AMC BOSTON, 2026-12-06 17:30, Luxury seat A3 ($22.50)" */
     @Override
     public String toString() {
-        // Not seat.toString(): that shows the seat's full price, not what was paid
-        String where;
-        if (seat == null) {
-            where = "General admission";
-        } else if (seat instanceof Seat) {
-            where = seat.getCategory() + " seat " + seat.getId();
-        } else if (seat instanceof Parking) {
-            where = "Parking spot " + seat.getId();
-        } else {
-            where = seat.getCategory() + " " + seat.getId();
-        }
-        return String.format("#%d %s, %s ($%.2f)", id, showing, where, pricePaid);
+        return String.format("#%d %s, %s ($%.2f)", id, showing, getSeatDescription(), pricePaid);
     }
 }

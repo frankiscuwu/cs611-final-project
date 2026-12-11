@@ -192,6 +192,14 @@ public class BookingSystem {
                 .collect(Collectors.toList());
     }
 
+    public List<Showing> getShowings(Movie movie) {
+        LocalDateTime now = now();
+        return showings.stream()
+                .filter(s -> s.features(movie))
+                .filter(s -> !s.hasStarted(now))
+                .collect(Collectors.toList());
+    }
+
     /**
      * Free seats/parking spots for a showing. Empty for general-admission
      * showings: check showing.hasReservableSeating() and
@@ -275,6 +283,11 @@ public class BookingSystem {
         return applyDiscount(customer, GENERAL_ADMISSION_PRICE);
     }
 
+    /** Price this customer would pay for food costing this much, before any service fee. */
+    public double quoteFood(Customer customer, double basePrice) {
+        return applyDiscount(customer, basePrice);
+    }
+
     /** Books a specific seat or parking spot. */
     public Ticket book(Customer customer, Showing showing, Reservable seat) {
         if (seat == null) {
@@ -347,6 +360,15 @@ public class BookingSystem {
         return tickets.stream().filter(t -> t.getCustomer() == customer).collect(Collectors.toList());
     }
 
+    /** This customer's tickets for showings that haven't ended yet, soonest first. */
+    public List<Ticket> getCurrentTickets(Customer customer) {
+        LocalDateTime now = now();
+        return getTickets(customer).stream()
+                .filter(t -> t.getShowing().getEndTime().isAfter(now))
+                .sorted(Comparator.comparing(t -> t.getShowing().getStartTime()))
+                .collect(Collectors.toList());
+    }
+
     private void requireNotStarted(Showing showing) {
         if (showing.hasStarted(now())) {
             throw new IllegalStateException("This showing has already started");
@@ -380,7 +402,8 @@ public class BookingSystem {
     /**
      * Orders food for a ticket's showing. items maps menu item -> quantity
      * (quantities of 0 are ignored). The theater's service fee (delivery fee at
-     * outdoor theaters) is added once per order.
+     * outdoor theaters) is added once per order. The customer's membership
+     * discount comes off the food but not the service fee.
      */
     public FoodOrder orderFood(Ticket ticket, Map<MenuItem, Integer> items) {
         if (!tickets.contains(ticket)) {
@@ -404,7 +427,8 @@ public class BookingSystem {
             throw new IllegalArgumentException("Choose at least one item");
         }
         int id = foodOrders.stream().mapToInt(FoodOrder::getId).max().orElse(0) + 1;
-        FoodOrder o = new FoodOrder(id, ticket, order, service.getServiceFee(), now());
+        FoodOrder o = new FoodOrder(id, ticket, order, service.getServiceFee(),
+                ticket.getCustomer().getMembership().getDiscount(), now());
         foodOrders.add(o);
         try {
             data.saveFoodOrders(foodOrders);
