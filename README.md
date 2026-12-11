@@ -12,15 +12,10 @@ The data created should be persistent. In other words, if the system goes down a
 60% Implementation and Demonstration
 40% Object Design Documentation
 
-
-How to run (Java 8+, from the project root; FlatLaf in lib/ styles the GUI):
-
 ```
 javac -cp "lib/*" -d out $(find src -name "*.java")
 java -cp "out:lib/*" GUI.Main
 ```
-
-On Windows, use `;` instead of `:` in the classpath.
 
 
 Deliverables:
