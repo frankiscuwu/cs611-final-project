@@ -65,8 +65,8 @@ public class SeatSelectionDialog extends JDialog {
 
     /** The ID saved in Bookings.txt, e.g. "A3" for a seat or "P12" for a parking spot. */
     static String idOf(Reservable r) {
-        if (r instanceof Seat seat) return seat.getSeatId();
-        if (r instanceof Parking spot) return "P" + spot.getSpotNumber();
+        if (r instanceof Seat) return ((Seat) r).getSeatId();
+        if (r instanceof Parking) return "P" + ((Parking) r).getSpotNumber();
         return r.toString();
     }
 
@@ -78,25 +78,25 @@ public class SeatSelectionDialog extends JDialog {
     }
 
     private static double priceOf(Reservable r) {
-        if (r instanceof Seat seat) return seat.getPrice();
-        if (r instanceof Parking spot) return spot.getPrice();
+        if (r instanceof Seat) return ((Seat) r).getPrice();
+        if (r instanceof Parking) return ((Parking) r).getPrice();
         return 0;
     }
 
     private static Color colorOf(Reservable r) {
-        if (r instanceof Seat seat) {
-            return switch (seat.getCategory()) {
-                case "Luxury" -> LUXURY;
-                case "Enhanced" -> ENHANCED;
-                default -> BASIC;
-            };
+        if (r instanceof Seat) {
+            switch (((Seat) r).getCategory()) {
+                case "Luxury": return LUXURY;
+                case "Enhanced": return ENHANCED;
+                default: return BASIC;
+            }
         }
         return BASIC;
     }
 
     private static String rowOf(Reservable r) {
-        if (r instanceof Seat seat) return seat.getSeatId().substring(0, 1);
-        if (r instanceof Parking spot) return String.format("%03d", (spot.getSpotNumber() - 1) / PARKING_PER_ROW);
+        if (r instanceof Seat) return ((Seat) r).getSeatId().substring(0, 1);
+        if (r instanceof Parking) return String.format("%03d", (((Parking) r).getSpotNumber() - 1) / PARKING_PER_ROW);
         return "";
     }
 
@@ -155,7 +155,7 @@ public class SeatSelectionDialog extends JDialog {
             return;
         }
         String name = nameField.getText();
-        if (name.isBlank()) {
+        if (name.trim().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Enter your name.");
             return;
         }

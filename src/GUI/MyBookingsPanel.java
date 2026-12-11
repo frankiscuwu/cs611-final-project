@@ -13,6 +13,7 @@ import TheaterSystem.food.MenuItem;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -35,7 +36,7 @@ public class MyBookingsPanel extends JPanel implements BookingListener {
 
     private final JTable table = new JTable(model);
     private final JPanel foodList = new JPanel(); // the selected ticket's food, one line per item
-    private List<Ticket> currentTickets = List.of(); // lines up with the table rows
+    private List<Ticket> currentTickets = Collections.emptyList(); // lines up with the table rows
 
     public MyBookingsPanel(BookingSystem system) {
         super(new BorderLayout(5, 5));
@@ -186,7 +187,7 @@ public class MyBookingsPanel extends JPanel implements BookingListener {
         int oldRow = table.getSelectedRow();
         Ticket selected = oldRow < 0 ? null : currentTickets.get(oldRow);
         model.setRowCount(0);
-        currentTickets = List.of();
+        currentTickets = Collections.emptyList();
         shownCustomer = system.findCustomer(shownName);
         upgradeButton.setEnabled(shownCustomer != null && !system.isPreferred(shownCustomer));
         if (shownName.isEmpty()) {

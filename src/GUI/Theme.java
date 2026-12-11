@@ -5,7 +5,7 @@ import com.formdev.flatlaf.FlatLightLaf;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.Map;
+import java.util.Collections;
 
 final class Theme {
 
@@ -18,7 +18,7 @@ final class Theme {
 
     static void install() {
         // FlatLaf derives its tab underline, focus ring, etc. from the accent color
-        FlatLaf.setGlobalExtraDefaults(Map.of("@accentColor", "#CC0000"));
+        FlatLaf.setGlobalExtraDefaults(Collections.singletonMap("@accentColor", "#CC0000"));
         FlatLightLaf.setup();
 
         UIManager.put("Button.arc", 999); //fully rounded Buttons

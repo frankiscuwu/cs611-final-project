@@ -15,6 +15,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -45,7 +46,7 @@ public class MainFrame extends JFrame {
                 @Override public boolean isCellEditable(int r, int c) { return false; }
             };
     private final JTable showingTable = new JTable(showingModel); // the table itself; filled by showMovie()
-    private List<Showing> currentShowings = List.of(); // get the showings for the currently selected movie.
+    private List<Showing> currentShowings = Collections.emptyList(); // get the showings for the currently selected movie.
 
     // constructor
     public MainFrame(BookingSystem system) {
@@ -163,7 +164,7 @@ public class MainFrame extends JFrame {
         // none
         if (m == null) {
             detailsLabel.setText("Select a movie");
-            currentShowings = List.of();
+            currentShowings = Collections.emptyList();
             return;
         }
         //set label
@@ -252,7 +253,7 @@ public class MainFrame extends JFrame {
     private void bookGeneralAdmission(Showing showing) {
         String name = JOptionPane.showInputDialog(this,
                 showing + "\n\nOutdoor showing: general admission, no seat selection.\nYour name:");
-        if (name == null || name.isBlank()) return;
+        if (name == null || name.trim().isEmpty()) return;
         try {
             Customer customer = system.findCustomer(name);
             if (customer == null) customer = system.createCustomer(name);
