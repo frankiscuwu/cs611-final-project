@@ -40,7 +40,7 @@ import java.util.Map;
  * Customers.txt id, name, membership (Basic|Preferred) -- written by save
  * Tickets.txt id, customerId, showingId, seatId (blank = general admission),
  * price, bookedAt (ISO) -- written by save
- * FoodOrders.txt id, ticketId, items (name x qty; ...), serviceFee, orderedAt (ISO)
+ * FoodOrders.txt id, ticketId, items (name x qty; ...), serviceFee, orderedAt (ISO), discount (optional, e.g. 0.1)
  * -- written by save
  *
  * Bad lines are skipped with a warning so one typo doesn't stop the app from
@@ -209,8 +209,10 @@ class DataLoader {
                     MenuItem item = lookup(itemByName, part.substring(0, x).trim().toLowerCase(), "menu item");
                     items.merge(item, Integer.parseInt(part.substring(x + 2).trim()), Integer::sum);
                 }
+                // orders saved before food discounts existed have no 6th field
+                double discount = l.size() > 5 ? Double.parseDouble(l.get(5)) : 0;
                 orders.add(new FoodOrder(Integer.parseInt(l.get(0)), t, items,
-                        Double.parseDouble(l.get(3)), LocalDateTime.parse(l.get(4))));
+                        Double.parseDouble(l.get(3)), discount, LocalDateTime.parse(l.get(4))));
             } catch (RuntimeException e) {
                 l.warn(e);
             }
@@ -240,14 +242,14 @@ class DataLoader {
 
     void saveFoodOrders(List<FoodOrder> orders) {
         List<String> out = new ArrayList<>();
-        out.add("// id, ticketId, items (name x qty; ...), serviceFee, orderedAt");
+        out.add("// id, ticketId, items (name x qty; ...), serviceFee, orderedAt, discount");
         for (FoodOrder o : orders) {
             List<String> items = new ArrayList<>();
             for (Map.Entry<MenuItem, Integer> e : o.getItems().entrySet()) {
                 items.add(clean(e.getKey().getName()) + " x" + e.getValue());
             }
             out.add(o.getId() + ", " + o.getTicket().getId() + ", " + String.join("; ", items) + ", "
-                    + o.getServiceFee() + ", " + o.getOrderedAt());
+                    + o.getServiceFee() + ", " + o.getOrderedAt() + ", " + o.getDiscount());
         }
         write("FoodOrders.txt", out);
     }

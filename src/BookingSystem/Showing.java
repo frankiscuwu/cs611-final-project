@@ -54,6 +54,10 @@ public class Showing {
         return startTime;
     }
 
+    public LocalDateTime getEndTime() {
+        return startTime.plusMinutes(movies.stream().mapToInt(Movie::getRuntimeMinutes).sum());
+    }
+
     /** True once the showing has begun; it can no longer be booked or cancelled. */
     public boolean hasStarted(LocalDateTime now) {
         return !now.isBefore(startTime);
