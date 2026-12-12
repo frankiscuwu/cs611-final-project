@@ -1,5 +1,6 @@
 package GUI;
 
+import BookingSystem.BookingListener;
 import BookingSystem.Movie;
 import BookingSystem.Showing;
 import BookingSystem.Ticket;
@@ -27,6 +28,7 @@ import BookingSystem.BookingSystem;
  *   [ search + genre filter ]
  *   [ movie list ] | [ movie details + city search + showings table + "Book..." button ]
  * plus a tab showing the user's bookings and a tab listing concessions.
+ * Nothing can be used until someone signs in through SignInDialog.
  */
 public class MainFrame extends JFrame {
 
@@ -48,20 +50,89 @@ public class MainFrame extends JFrame {
     private final JTable showingTable = new JTable(showingModel); // the table itself; filled by showMovie()
     private List<Showing> currentShowings = Collections.emptyList(); // get the showings for the currently selected movie.
 
+    private Customer customer; // who is signed in to this window
+    private final JLabel accountLabel = new JLabel();
+    private final MyBookingsPanel bookingsPanel;
+    // keeps the account bar's membership up to date, e.g. after an upgrade
+    private final BookingListener membershipWatcher = new BookingListener() {
+        @Override
+        public void membershipChanged(Customer c) {
+            if (c == customer) updateAccountLabel();
+        }
+    };
+
     // constructor
     public MainFrame(BookingSystem system) {
         super("Online Booking System"); // window title
         this.system = system;
 
+        bookingsPanel = new MyBookingsPanel(system);
         JTabbedPane tabs = new JTabbedPane(); // at the top
         tabs.addTab("Movies", buildMoviesTab()); // movies tab, renders movies JPanel
-        tabs.addTab("My Bookings", new MyBookingsPanel(system)); // look up a customer's current tickets & order food
+        tabs.addTab("My Bookings", bookingsPanel); // the signed-in customer's current tickets & food
         tabs.addTab("Concessions", buildFoodTab()); 
-        add(tabs); // add the tabbed pane to the main frame
+        add(buildAccountBar(), BorderLayout.NORTH);
+        add(tabs, BorderLayout.CENTER); // add the tabbed pane to the main frame
+        system.addListener(membershipWatcher);
 
         setDefaultCloseOperation(DISPOSE_ON_CLOSE); // the program exits once every window is closed
         setSize(1000, 550); // size of window
         setLocationRelativeTo(null); // center on screen
+    }
+
+    // Sign in 
+    
+    public void showAndSignIn() {
+        setVisible(true);
+        SwingUtilities.invokeLater(this::promptSignIn);
+    }
+
+    // signed in as (name) (membership) | (Signout)
+    private JPanel buildAccountBar() {
+        JButton signOut = new JButton("Sign Out");
+        signOut.addActionListener(e -> signOut());
+
+        JPanel bar = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        bar.add(accountLabel);
+        bar.add(signOut);
+        return bar;
+    }
+
+    private void promptSignIn() {
+        SignInDialog dialog = new SignInDialog(this, system);
+        dialog.setVisible(true); // modal: waits here until the dialog closes
+        Customer c = dialog.getResult();
+        if (c == null) {
+            dispose(); // closed without signing in
+        } else {
+            signIn(c);
+        }
+    }
+
+    private void signIn(Customer c) {
+        customer = c;
+        bookingsPanel.setCustomer(c);
+        updateAccountLabel();
+    }
+
+    private void signOut() {
+        customer = null;
+        bookingsPanel.setCustomer(null);
+        updateAccountLabel();
+        promptSignIn();
+    }
+
+    private void updateAccountLabel() {
+        accountLabel.setText(customer == null ? "Not signed in"
+                : "Signed in as " + customer.getName() + " (" + customer.getMembership().getName() + ")");
+    }
+
+    
+    @Override
+    public void dispose() {
+        system.removeListener(membershipWatcher);
+        bookingsPanel.stopListening();
+        super.dispose();
     }
 
     // ---------------- Movies tab ----------------
@@ -188,12 +259,12 @@ public class MainFrame extends JFrame {
         }
     }
 
-    /** e.g. "Fri, Dec 18, 2026" */
+    // ex Fri, Dec 18, 2026
     public static String formatDate(Showing s) {
         return s.getStartTime().format(DATE_FORMAT);
     }
 
-    /** e.g. "8:45 PM - 11:15 PM" */
+    // ex: 8:45 PM - 11:15 PM
     public static String formatTime(Showing s) {
         return s.getStartTime().format(TIME_FORMAT) + " - " + s.getEndTime().format(TIME_FORMAT);
     }
@@ -202,7 +273,8 @@ public class MainFrame extends JFrame {
     private TableRowSorter<DefaultTableModel> buildShowingSorter() {
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(showingModel);
         // the cells are text, so turn them back into dates/times to sort by real order
-        // e.g. "Fri, Dec 18, 2026" -> LocalDate for comparison
+        
+        // Fri, Dec 18, 2026 -> LocalDate for comparison
         Comparator<String> byDate = new Comparator<String>() {
             @Override
             public int compare(String a, String b) {
@@ -211,7 +283,7 @@ public class MainFrame extends JFrame {
                 return dateA.compareTo(dateB);
             }
         };
-        // e.g. "8:45 PM - 11:15 PM" -> LocalTime of the start
+
         Comparator<String> byStartTime = new Comparator<String>() {
             @Override
             public int compare(String a, String b) {
@@ -245,18 +317,17 @@ public class MainFrame extends JFrame {
         if (showing.getTheater().getReservables().isEmpty()) {
             bookGeneralAdmission(showing);   // outdoor: nothing to pick, book a ticket directly.
         } else {
-            new SeatSelectionDialog(this, system, showing).setVisible(true); // open a separate window
+            new SeatSelectionDialog(this, system, showing, customer).setVisible(true); // open a separate window
         }
     }
 
-    // since outdoot showings have no seats, just ask for a name and then ticket goes under GA
+    // since outdoor showings have no seats, just confirm and the ticket goes under GA
     private void bookGeneralAdmission(Showing showing) {
-        String name = JOptionPane.showInputDialog(this,
-                showing + "\n\nOutdoor showing: general admission, no seat selection.\nYour name:");
-        if (name == null || name.trim().isEmpty()) return;
+        int choice = JOptionPane.showConfirmDialog(this,
+                showing + "\n\nOutdoor showing: general admission, no seat selection.\nBook a ticket for "
+                        + customer.getName() + "?", "Book general admission", JOptionPane.YES_NO_OPTION);
+        if (choice != JOptionPane.YES_OPTION) return;
         try {
-            Customer customer = system.findCustomer(name);
-            if (customer == null) customer = system.createCustomer(name);
             Ticket ticket = system.book(customer, showing);
             // pop ups
             JOptionPane.showMessageDialog(this, "Ticket booked for " + customer.getName()

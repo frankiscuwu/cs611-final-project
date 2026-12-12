@@ -21,7 +21,7 @@ public class Main {
                         mainFrame.setTitle(mainFrame.getTitle() + " - User " + (i + 1));
                         mainFrame.setLocation(mainFrame.getX() + i * 40, mainFrame.getY() + i * 40);
                     }
-                    mainFrame.setVisible(true);
+                    mainFrame.showAndSignIn(); // sign-in popup in front of each window
                 }
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(null, "Failed to load data: " + e.getMessage(),

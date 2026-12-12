@@ -11,29 +11,32 @@ import javax.swing.*;
 import java.awt.*;
 import java.text.ParseException;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 
+// Orders food for a whole booking (every ticket the customer has for one showing).
+// The order is saved against the booking's first ticket.
 public class FoodOrderDialog extends JDialog {
 
     private static final int MAX_PER_ITEM = 10;
 
     private final BookingSystem system;
-    private final Ticket ticket;
+    private final Ticket ticket; // the booking's first ticket, which the order is saved under
     private final FoodService service;
     private final Map<MenuItem, JSpinner> quantities = new LinkedHashMap<>(); // maps each menu item to the spinner where the user chooses how many to order
     private final JLabel totalLabel = new JLabel("", SwingConstants.CENTER); // total price, located at the bottom, above the "Place Order" button
 
-    public FoodOrderDialog(Window owner, BookingSystem system, Ticket ticket) {
+    public FoodOrderDialog(Window owner, BookingSystem system, List<Ticket> booking) {
         // Constructor: owner = the window that owns this popup, "Order Food" is the name of the popup (title), and ModalityType.APPLICATION_MODAL means the user must close this popup before interacting with the main window again.
         super(owner, "Order Food", ModalityType.APPLICATION_MODAL);
         this.system = system;
-        this.ticket = ticket;
+        this.ticket = booking.get(0);
         this.service = system.getFoodService(ticket.getShowing());
 
         // Build the top part of the popup: the theater name, seat description, and service description.
         JPanel top = new JPanel(new GridLayout(2, 1)); // two rows, one column
-        top.add(new JLabel(ticket.getShowing().getTheater().getName() + "  |  " + ticket.getSeatDescription(),
+        top.add(new JLabel(ticket.getShowing().getTheater().getName() + "  |  " + MyBookingsPanel.describeSeats(booking),
                 SwingConstants.CENTER));
         top.add(new JLabel(service.describeService(), SwingConstants.CENTER));
 

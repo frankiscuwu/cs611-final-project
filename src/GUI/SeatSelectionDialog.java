@@ -4,6 +4,7 @@ import BookingSystem.BookingSystem;
 import BookingSystem.Showing;
 import BookingSystem.Ticket;
 import BookingSystem.customer.Customer;
+import TheaterSystem.seating.LuxurySeat;
 import TheaterSystem.seating.Parking;
 import TheaterSystem.seating.Reservable;
 import TheaterSystem.seating.Seat;
@@ -15,27 +16,33 @@ import java.util.List;
 
 // gold = luxury
 // blue = enhanced
-// gray = basic
+// green = basic (and parking)
+// scarlet = selected, dark gray = taken, light gray = needs Preferred membership
+// a legend under the seats explains the colors
 public class SeatSelectionDialog extends JDialog {
 
     private static final Color LUXURY = new Color(240, 200, 90); // gold
     private static final Color ENHANCED = new Color(150, 190, 240); // blue
-    private static final Color BASIC = new Color(220, 220, 220); // gray
+    private static final Color BASIC = new Color(0, 200, 0); // green
+    private static final Color UNAVAILABLE = new Color(0xD0D0D0); // light gray, unlike dark gray taken seats
+    private static final String UNAVAILABLE_STYLE = "disabledBackground: #D0D0D0; disabledText: #808080";
     private static final int PARKING_PER_ROW = 5;
 
     private final BookingSystem system;
     private final Showing showing;
+    private final Customer customer; // the signed-in customer booking these seats
     private final Map<JToggleButton, Reservable> buttons = new LinkedHashMap<>(); // maps seat selection to something that can be reserved.
-    private final JTextField nameField = new JTextField(15); 
     private final JLabel totalLabel = new JLabel("Total: $0.00", SwingConstants.CENTER);
 
-    public SeatSelectionDialog(JFrame owner, BookingSystem system, Showing showing) {
+    public SeatSelectionDialog(JFrame owner, BookingSystem system, Showing showing, Customer customer) {
         super(owner, "Book — " + showing.getMovie().getTitle(), true);
         this.system = system;
         this.showing = showing;
+        this.customer = customer;
 
+        // e.g. "AMC BOSTON  |  Fri, Dec 18, 2026  |  8:45 PM - 11:15 PM"
         JLabel header = new JLabel(showing.getTheater().getName() + "  |  "
-                + showing.getStartTime() + " " + showing.getEndTime(), SwingConstants.CENTER);
+                + MainFrame.formatDate(showing) + "  |  " + MainFrame.formatTime(showing), SwingConstants.CENTER);
         JLabel screen = new JLabel("[ SCREEN ]", SwingConstants.CENTER);
 
         JPanel top = new JPanel(new GridLayout(2, 1));
@@ -47,13 +54,12 @@ public class SeatSelectionDialog extends JDialog {
         book.addActionListener(e -> bookSelected());
 
         JPanel bookRow = new JPanel(new FlowLayout(FlowLayout.CENTER)); // keeps the button its natural width
-        bookRow.add(new JLabel("Your name:"));
-        bookRow.add(nameField);
         bookRow.add(book);
 
         JPanel bottom = new JPanel(new BorderLayout());
-        bottom.add(totalLabel, BorderLayout.NORTH);
-        bottom.add(bookRow, BorderLayout.CENTER);
+        bottom.add(buildLegend(), BorderLayout.NORTH);
+        bottom.add(totalLabel, BorderLayout.CENTER);
+        bottom.add(bookRow, BorderLayout.SOUTH);
 
         setLayout(new BorderLayout(10, 10));
         add(top, BorderLayout.NORTH);
@@ -119,6 +125,43 @@ public class SeatSelectionDialog extends JDialog {
         return grid;
     }
 
+    private JPanel buildLegend() {
+        Map<String, Reservable> types = new LinkedHashMap<>();
+        boolean anyRestricted = false;
+        for (String category : new String[]{"Basic", "Enhanced", "Luxury", "Parking"}) { // cheapest first
+            for (Reservable r : showing.getTheater().getReservables()) {
+                if (!r.getCategory().equals(category)) continue;
+                types.putIfAbsent(category, r);
+                if (!isValidSeatForMembership(r, customer)) anyRestricted = true;
+            }
+        }
+
+        JPanel legend = new JPanel(new FlowLayout(FlowLayout.CENTER, 14, 4));
+        types.forEach((category, example) ->
+                legend.add(legendItem(colorOf(example), String.format("%s $%.2f", category, example.getPrice()))));
+        legend.add(legendItem(Theme.SCARLET, "Selected"));
+        legend.add(legendItem(Theme.TAKEN, "Taken"));
+        if (anyRestricted) legend.add(legendItem(UNAVAILABLE, "Preferred members only"));
+        return legend;
+    }
+
+    // a small colored square followed by its label
+    private static JLabel legendItem(Color color, String text) {
+        JLabel label = new JLabel(text);
+        label.setIcon(new Icon() {
+            public void paintIcon(Component c, Graphics g, int x, int y) {
+                g.setColor(color);
+                g.fillRect(x, y, 14, 14);
+                g.setColor(Color.GRAY);
+                g.drawRect(x, y, 13, 13);
+            }
+            public int getIconWidth() { return 14; }
+            public int getIconHeight() { return 14; }
+        });
+        label.setIconTextGap(6);
+        return label;
+    }
+
     private JToggleButton makeButton(Reservable r) {
         String id = idOf(r);
         Reservable seat = r;
@@ -127,6 +170,10 @@ public class SeatSelectionDialog extends JDialog {
 
         if (showing.isBooked(seat)) {
             b.setEnabled(false); // Theme colors disabled seats as taken
+        } else if (!isValidSeatForMembership(r, customer)) {
+            b.setEnabled(false);
+            b.putClientProperty("FlatLaf.style", UNAVAILABLE_STYLE); // light gray, so it doesn't look taken
+            b.setToolTipText(r + " (requires Preferred membership)");
         } else {
             b.setBackground(colorOf(r));
             b.addActionListener(e -> updateTotal()); // Theme colors selected seats
@@ -154,17 +201,9 @@ public class SeatSelectionDialog extends JDialog {
             JOptionPane.showMessageDialog(this, "Select at least one.");
             return;
         }
-        String name = nameField.getText();
-        if (name.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Enter your name.");
-            return;
-        }
 
         List<Ticket> tickets = new ArrayList<>();
         try {
-            Customer customer = system.findCustomer(name);
-            if (customer == null) customer = system.createCustomer(name);
-
             List<String> ids = new ArrayList<>();
             double paid = 0;
             for (Reservable r : chosen) {
@@ -182,5 +221,10 @@ public class SeatSelectionDialog extends JDialog {
             JOptionPane.showMessageDialog(this, "Could not book: " + ex.getMessage(),
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
+    }
+    
+    // returns true if the customer's membership allows this seat.
+    private static boolean isValidSeatForMembership(Reservable r, Customer customer) {
+        return !(r instanceof LuxurySeat) || customer.getMembership().canBookLuxury();
     }
 }

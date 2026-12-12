@@ -10,7 +10,7 @@ import java.util.Collections;
 final class Theme {
 
     static final Color SCARLET = new Color(0xCC0000);
-    private static final Color TAKEN = new Color(0x555555);
+    static final Color TAKEN = new Color(0x555555); // booked seats; also shown in the seat legend
 
     private Theme() {
 

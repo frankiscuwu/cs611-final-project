@@ -13,7 +13,9 @@ import TheaterSystem.food.MenuItem;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -22,48 +24,41 @@ import java.util.stream.Collectors;
 public class MyBookingsPanel extends JPanel implements BookingListener {
 
     private final BookingSystem system;
-    private String shownName = "";
-
-    private final JTextField nameField = new JTextField(20);
     private final JButton upgradeButton = new JButton("Upgrade to Preferred...");
-    private Customer shownCustomer; // the customer found by the last search, or null
+    private Customer shownCustomer; // the signed-in customer, or null when signed out
 
-    private final JLabel statusLabel = new JLabel("Enter the name you booked with.", SwingConstants.CENTER);
     private final DefaultTableModel model =
-            new DefaultTableModel(new String[]{"Movie", "Theater", "City", "Date", "Time", "Seat", "Paid"}, 0) {
+            new DefaultTableModel(new String[]{"Movie", "Theater", "City", "Date", "Time", "Tickets", "Paid"}, 0) {
                 @Override public boolean isCellEditable(int r, int c) { return false; }
             };
 
     private final JTable table = new JTable(model);
     private final JPanel foodList = new JPanel(); // the selected ticket's food, one line per item
-    private List<Ticket> currentTickets = Collections.emptyList(); // lines up with the table rows
+    private List<List<Ticket>> currentBookings = Collections.emptyList(); // one group of tickets per table row
 
     public MyBookingsPanel(BookingSystem system) {
         super(new BorderLayout(5, 5));
         this.system = system;
 
-        JButton viewButton = new JButton("View bookings");
-        Theme.primary(viewButton);
-        viewButton.addActionListener(e -> search());
-        nameField.addActionListener(e -> search()); // pressing Enter works too
-
         upgradeButton.addActionListener(e -> upgrade());
-        upgradeButton.setEnabled(false); // until a Basic customer is looked up
+        upgradeButton.setEnabled(false); // only for a signed-in Basic customer
 
-        JPanel searchBar = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        searchBar.add(new JLabel("Your name:"));
-        searchBar.add(nameField);
-        searchBar.add(viewButton);
-        searchBar.add(upgradeButton);
-
-        JPanel top = new JPanel(new BorderLayout());
-        top.add(searchBar, BorderLayout.NORTH);
-        top.add(statusLabel, BorderLayout.SOUTH); // hint
+        JPanel top = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        top.add(upgradeButton);
 
         this.add(top, BorderLayout.NORTH);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.getSelectionModel().addListSelectionListener(e -> {
             showFood(); // update the side panel when a different booking is selected
+        });
+        table.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                int row = table.rowAtPoint(e.getPoint());
+                if (e.getClickCount() == 2 && row >= 0 && row < currentBookings.size()) {
+                    showSeats(currentBookings.get(row));
+                }
+            }
         });
         this.add(new JScrollPane(table), BorderLayout.CENTER);
         this.add(buildFoodPanel(), BorderLayout.EAST);
@@ -76,7 +71,14 @@ public class MyBookingsPanel extends JPanel implements BookingListener {
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER));
         buttons.add(foodButton);
         buttons.add(cancelButton);
-        this.add(buttons, BorderLayout.SOUTH);
+
+        JLabel hint = new JLabel("Tip: double-click a booking to see its seats.", SwingConstants.CENTER);
+        hint.setForeground(Color.GRAY); // quieter than the rest of the text
+
+        JPanel bottom = new JPanel(new BorderLayout());
+        bottom.add(hint, BorderLayout.NORTH);
+        bottom.add(buttons, BorderLayout.CENTER);
+        this.add(bottom, BorderLayout.SOUTH);
 
         system.addListener(this); // keep the table up to date if a booking is made or cancelled elsewhere
     }
@@ -104,10 +106,11 @@ public class MyBookingsPanel extends JPanel implements BookingListener {
     private void showFood() {
         foodList.removeAll();
         int row = table.getSelectedRow();
-        if (row < 0 || row >= currentTickets.size()) {
+        if (row < 0 || row >= currentBookings.size()) {
             foodList.add(new JLabel("Select a booking."));
         } else {
-            List<FoodOrder> orders = system.getFoodOrders(currentTickets.get(row));
+            List<FoodOrder> orders = new ArrayList<>();
+            for (Ticket t : currentBookings.get(row)) orders.addAll(system.getFoodOrders(t));
             if (orders.isEmpty()) foodList.add(new JLabel("No food ordered."));
             for (FoodOrder order : orders) {
                 JLabel heading = new JLabel("Order #" + order.getId());
@@ -124,9 +127,16 @@ public class MyBookingsPanel extends JPanel implements BookingListener {
         foodList.repaint();
     }
 
-    private void search() {
-        shownName = nameField.getText().trim();
+    /** Shows this customer's bookings; null clears the tab when signing out. */
+    public void setCustomer(Customer customer) {
+        shownCustomer = customer;
+        table.clearSelection(); // don't carry a selection over to another customer
         refresh();
+    }
+
+    /** Called when the window closes, so the system stops updating this panel. */
+    public void stopListening() {
+        system.removeListener(this);
     }
 
     // set the customers member to preferred if they are basic
@@ -149,35 +159,64 @@ public class MyBookingsPanel extends JPanel implements BookingListener {
         }
     }
 
-    private Ticket selectedTicket() {
+    private List<Ticket> selectedBooking() {
         int row = table.getSelectedRow();
         if (row < 0) {
             JOptionPane.showMessageDialog(this, "Pick one of your bookings first.");
             return null;
         }
-        return currentTickets.get(row);
+        return currentBookings.get(row);
+    }
+
+    /** Groups tickets by showing, keeping the order they come in. */
+    static List<List<Ticket>> groupByShowing(List<Ticket> tickets) {
+        Map<Showing, List<Ticket>> groups = new LinkedHashMap<>();
+        for (Ticket t : tickets) {
+            List<Ticket> list = groups.get(t.getShowing());
+            if (list == null) {
+                list = new ArrayList<>();
+                groups.put(t.getShowing(), list);
+            }
+            list.add(t);
+        }
+        return new ArrayList<>(groups.values());
+    }
+
+    static String describeSeats(List<Ticket> booking) {
+        if (booking.get(0).getSeat() == null) { // a showing is either all general admission or all assigned seats
+            return "General admission" + (booking.size() > 1 ? " x" + booking.size() : "");
+        }
+        return booking.stream().map(Ticket::getSeatDescription).collect(Collectors.joining(", "));
+    }
+
+    // popup listing the seats in a booking, one per line
+    private void showSeats(List<Ticket> booking) {
+        StringBuilder text = new StringBuilder();
+        for (Ticket t : booking) text.append(t.getSeatDescription()).append("\n");
+        JOptionPane.showMessageDialog(this, text.toString().trim(), "Seats", JOptionPane.PLAIN_MESSAGE);
     }
 
     private void openFoodOrder() {
-        Ticket ticket = selectedTicket();
-        if (ticket == null) return;
-        new FoodOrderDialog(SwingUtilities.getWindowAncestor(this), system, ticket).setVisible(true);
+        List<Ticket> booking = selectedBooking();
+        if (booking == null) return;
+        new FoodOrderDialog(SwingUtilities.getWindowAncestor(this), system, booking).setVisible(true);
     }
 
-    // cancel the selected booking, with a confirmation dialog
+    // cancel every ticket in the selected booking, with a confirmation dialog
     private void cancelBooking() {
-        Ticket ticket = selectedTicket();
-        if (ticket == null) return;
-        String message = "Cancel this booking?\n\n" + ticket;
-        if (!system.getFoodOrders(ticket).isEmpty()) {
-            message += "\n\nThe food ordered with it will be cancelled too.";
-        }
-        int choice = JOptionPane.showConfirmDialog(this, message, "Cancel booking",
+        List<Ticket> booking = selectedBooking();
+        if (booking == null) return;
+        StringBuilder message = new StringBuilder("Cancel this booking?\n\n");
+        for (Ticket t : booking) message.append(t).append("\n");
+        boolean hasFood = false;
+        for (Ticket t : booking) hasFood |= !system.getFoodOrders(t).isEmpty();
+        if (hasFood) message.append("\nThe food ordered with it will be cancelled too.");
+        int choice = JOptionPane.showConfirmDialog(this, message.toString(), "Cancel booking",
                 JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
         if (choice != JOptionPane.YES_OPTION) return;
         try {
-            system.cancelTicket(ticket); // the table refreshes itself through ticketCancelled()
-        } catch (RuntimeException ex) { // ex: "Ticket already cancelled"
+            for (Ticket t : booking) system.cancelTicket(t); // the table refreshes itself through ticketCancelled()
+        } catch (RuntimeException ex) { // ex: "the showing has already started"
             JOptionPane.showMessageDialog(this, "Could not cancel: " + ex.getMessage(),
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -185,34 +224,29 @@ public class MyBookingsPanel extends JPanel implements BookingListener {
 
     private void refresh() {
         int oldRow = table.getSelectedRow();
-        Ticket selected = oldRow < 0 ? null : currentTickets.get(oldRow);
+        Showing selected = oldRow < 0 || oldRow >= currentBookings.size() ? null
+                : currentBookings.get(oldRow).get(0).getShowing();
         model.setRowCount(0);
-        currentTickets = Collections.emptyList();
-        shownCustomer = system.findCustomer(shownName);
-        upgradeButton.setEnabled(shownCustomer != null && !system.isPreferred(shownCustomer));
-        if (shownName.isEmpty()) {
-            statusLabel.setText("Enter the name you booked with.");
-            return;
-        }
+        currentBookings = Collections.emptyList();
         Customer customer = shownCustomer;
-        if (customer == null) {
-            statusLabel.setText("No customer named \"" + shownName + "\".");
-            return;
-        }
-        currentTickets = system.getCurrentTickets(customer);
-        statusLabel.setText(currentTickets.isEmpty()
-                ? customer + " has no upcoming showings."
-                : customer + ": " + currentTickets.size() + (currentTickets.size() == 1 ? " ticket" : " tickets"));
-        for (Ticket t : currentTickets) {
-            Showing s = t.getShowing();
+        upgradeButton.setEnabled(customer != null && !system.isPreferred(customer));
+        
+        List<Ticket> tickets = system.getCurrentTickets(customer);
+        currentBookings = groupByShowing(tickets);
+        
+        int newRow = -1;
+        for (List<Ticket> booking : currentBookings) {
+            Showing s = booking.get(0).getShowing();
+            double paid = 0;
+            for (Ticket t : booking) paid += t.getPricePaid();
             model.addRow(new Object[]{
                     s.getMovies().stream().map(Movie::getTitle).collect(Collectors.joining(" + ")),
                     s.getTheater().getName(), s.getTheater().getCity(),
                     MainFrame.formatDate(s), MainFrame.formatTime(s),
-                    t.getSeatDescription(), String.format("$%.2f", t.getPricePaid())});
+                    booking.size(), String.format("$%.2f", paid)});
+            if (s == selected) newRow = model.getRowCount() - 1;
         }
         // keep the same booking selected, e.g. after ordering food for it
-        int newRow = selected == null ? -1 : currentTickets.indexOf(selected);
         if (newRow >= 0) table.setRowSelectionInterval(newRow, newRow);
     }
 
