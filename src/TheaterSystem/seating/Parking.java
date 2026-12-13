@@ -41,6 +41,11 @@ public class Parking implements Reservable {
     }
 
     @Override
+    public String describe() {
+        return "Parking spot " + getId();
+    }
+
+    @Override
     public String toString() {
         return "Parking spot " + spotNumber
                 + String.format(" ($%.2f)", PRICE_PER_CAR);
