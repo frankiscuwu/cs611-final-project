@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-// Bookings Tab
+/** Tab listing the signed-in customer's bookings. */
 public class MyBookingsPanel extends JPanel implements BookingListener {
 
     private final BookingSystem system;

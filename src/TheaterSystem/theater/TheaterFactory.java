@@ -4,15 +4,7 @@ import TheaterSystem.food.MenuItem;
 
 import java.util.List;
 
-/**
- * Design pattern: FACTORY.
- *
- * The one place that turns a theater type name ("indoor", "outdoor",
- * "drive-in") into the matching Theater subclass. Callers such as the data
- * loader only know the type as text and get back a Theater, so they never
- * depend on the concrete classes. Adding a new kind of theater means adding a
- * case here and nowhere else.
- */
+/** FACTORY: builds the right Theater subclass from its type name. */
 public final class TheaterFactory {
     private TheaterFactory() {
     }

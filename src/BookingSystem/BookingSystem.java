@@ -22,26 +22,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-/**
- * Design pattern: FACADE.
- *
- * Single entry point for the GUI. It hides the loading/saving (DataLoader),
- * per-showing seat tracking (Showing), theaters, seats and food services behind
- * one small set of methods, so the GUI never has to coordinate those classes
- * itself or know how the data is stored.
- *
- * It is also the subject in the OBSERVER pattern: GUI panels register a
- * BookingListener and are told after every booking, cancellation, food order
- * or membership change.
- *
- * Theaters, menu, movies and showings are read from data/ at startup;
- * customers, tickets and food orders are read at startup and saved after every
- * change, so they survive a restart.
- *
- * Methods that change state throw IllegalArgumentException (bad input) or
- * IllegalStateException (not allowed right now) with a message that can be
- * shown to the user as-is.
- */
+/** FACADE: the GUI's single entry point for movies, bookings, food and customers; also the OBSERVER subject. */
 public class BookingSystem {
     /** Price for showings with no reservable seating (outdoor theaters). */
     public static final double GENERAL_ADMISSION_PRICE = 10.00;

@@ -2,17 +2,7 @@ package BookingSystem;
 
 import BookingSystem.customer.Customer;
 
-/**
- * Design pattern: OBSERVER.
- *
- * BookingSystem is the subject; GUI panels are the observers. A panel
- * registers once with BookingSystem.addListener(...) and is told after every
- * change, so it can refresh itself. The code that made the change (e.g. a
- * "Book" button) doesn't need to know which other panels show that data.
- *
- * Events fire only after the change has been saved. Every method has an empty
- * default, so a listener only overrides the events it cares about.
- */
+/** OBSERVER: lets GUI panels refresh after bookings, cancellations, food orders or membership changes. */
 public interface BookingListener {
     default void ticketBooked(Ticket ticket) {
     }

@@ -1,9 +1,6 @@
 package TheaterSystem.theater;
 
-/**
- * Marks theaters that always show two movies for the price of one
- * (outdoor and drive-in). Indoor theaters do not implement this.
- */
+/** Marks theaters that always show two movies for the price of one. */
 public interface DoubleFeature {
     int FEATURES_PER_TICKET = 2;
 

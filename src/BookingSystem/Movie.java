@@ -2,6 +2,7 @@ package BookingSystem;
 
 import java.time.LocalDate;
 
+/** A movie: title, genre, runtime and release date. */
 public class Movie {
     private final int id;
     private final String title;

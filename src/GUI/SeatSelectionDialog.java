@@ -11,11 +11,7 @@ import java.awt.*;
 import java.util.*;
 import java.util.List;
 
-// gold = luxury
-// blue = enhanced
-// green = basic (and parking)
-// scarlet = selected, dark gray = taken, light gray = needs Preferred membership
-// a legend under the seats explains the colors and lists what each seat type comes with
+/** Dialog for picking seats or parking spots for a showing. */
 public class SeatSelectionDialog extends JDialog {
 
     private static final Color LUXURY = new Color(240, 200, 90); // gold

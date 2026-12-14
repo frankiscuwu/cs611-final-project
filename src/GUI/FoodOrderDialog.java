@@ -14,9 +14,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-
-// Orders food for a whole booking (every ticket the customer has for one showing).
-// The order is saved against the booking's first ticket.
+/** Dialog for ordering food for a whole booking. */
 public class FoodOrderDialog extends JDialog {
 
     private static final int MAX_PER_ITEM = 10;

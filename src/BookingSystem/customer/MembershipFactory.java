@@ -1,12 +1,6 @@
 package BookingSystem.customer;
 
-/**
- * Design pattern: FACTORY.
- *
- * Turns a saved membership name ("Basic", "Preferred") back into the matching
- * Membership object. The name written to Customers.txt comes from
- * Membership.getName(), so the two stay in sync through this class.
- */
+/** FACTORY: turns a saved membership name back into a Membership. */
 public final class MembershipFactory {
     private MembershipFactory() {
     }

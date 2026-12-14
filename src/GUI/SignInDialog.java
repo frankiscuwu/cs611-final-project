@@ -6,7 +6,7 @@ import BookingSystem.customer.Customer;
 import javax.swing.*;
 import java.awt.*;
 
-
+/** Dialog for signing in or registering a customer. */
 public class SignInDialog extends JDialog {
 
     private final BookingSystem system;

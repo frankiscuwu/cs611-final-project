@@ -3,6 +3,7 @@ package TheaterSystem.seating;
 import java.util.Arrays;
 import java.util.List;
 
+/** Top-tier recliner, for Preferred members only. */
 public class LuxurySeat extends Seat {
     public LuxurySeat(String seatId) {
         super(seatId);

@@ -8,10 +8,7 @@ import TheaterSystem.seating.Reservable;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Outdoor theater: no seating options (general admission up to a set
- * capacity), food delivery only, always a double feature.
- */
+/** Outdoor theater with general admission, food delivery and double features. */
 public class OutdoorTheater extends Theater implements DoubleFeature {
     private final int capacity;
     private final FoodService foodService;

@@ -2,11 +2,7 @@ package TheaterSystem.seating;
 
 import java.util.List;
 
-/**
- * Abstract parent of all indoor seats. It holds what every seat shares
- * (its id) and forces each seat type to supply its own
- * category, price and facilities.
- */
+/** Base class for indoor seats. */
 public abstract class Seat implements Reservable {
     private final String seatId;      // e.g. "A1"
 

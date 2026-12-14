@@ -4,6 +4,7 @@ import BookingSystem.customer.Customer;
 import TheaterSystem.seating.Reservable;
 import java.time.LocalDateTime;
 
+/** A customer's booking for one seat (or general admission) at a showing. */
 public class Ticket {
     private final int id;
     private final Customer customer;

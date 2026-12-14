@@ -7,6 +7,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.Collections;
 
+/** App-wide look and feel and shared colors. */
 final class Theme {
 
     static final Color SCARLET = new Color(0xCC0000);

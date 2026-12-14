@@ -9,11 +9,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Food bought for a ticket's showing. Where it comes from (concession stand
- * or delivery) is decided by the showing's theater; the order just records
- * what was bought and the service fee that theater charged.
- */
+/** Food a customer bought for a ticket's showing, plus the service fee charged. */
 public class FoodOrder {
     private final int id;
     private final Ticket ticket;

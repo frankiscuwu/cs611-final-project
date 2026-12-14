@@ -1,5 +1,6 @@
 package BookingSystem.customer;
 
+/** A registered customer with a name and a membership tier. */
 public class Customer {
     private final int id;
     private final String name;

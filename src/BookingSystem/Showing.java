@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+/** A movie at a theater at a set time; tracks which seats are booked. */
 public class Showing {
     protected final int id;
     protected final List<Movie> movies;

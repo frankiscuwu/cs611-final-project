@@ -12,10 +12,7 @@ import TheaterSystem.seating.Seat;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Indoor theater with luxury, enhanced and basic seats and a concession
- * stand. Front rows are luxury, then enhanced, the rest basic.
- */
+/** Indoor theater with luxury, enhanced and basic seats. */
 public class IndoorTheater extends Theater {
     private final List<Seat> seats = new ArrayList<>();
     private final int rows;

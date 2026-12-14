@@ -27,25 +27,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Reads and writes every data file in data/.
- * Format: one record per line, comma-separated, "//" lines and blank lines
- * ignored.
- *
- * Food_and_Drinks.txt name, food|drink, price
- * Theaters.txt name, type, city, then by type:
- *   indoor, rows, seatsPerRow | outdoor, capacity, deliveryFee | drive-in, spots
- * Movies.txt title, genre, runtime, [releaseDate yyyy-MM-dd]
- * Showings.txt id, theater name, yyyy-MM-dd HH:mm, movie[, second movie]
- * Customers.txt id, name, membership (Basic|Preferred) -- written by save
- * Tickets.txt id, customerId, showingId, seatId (blank = general admission),
- * price, bookedAt (ISO) -- written by save
- * FoodOrders.txt id, ticketId, items (name x qty; ...), serviceFee, orderedAt (ISO), discount (optional, e.g. 0.1)
- * -- written by save
- *
- * Bad lines are skipped with a warning so one typo doesn't stop the app from
- * starting.
- */
+/** Reads and writes the comma-separated data files in data/, skipping bad lines with a warning. */
 class DataLoader {
     static final DateTimeFormatter SHOWTIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 

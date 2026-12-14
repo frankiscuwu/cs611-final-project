@@ -22,14 +22,7 @@ import java.util.Locale;
 import java.util.stream.Collectors;
 import BookingSystem.BookingSystem;
 
-/**
- * Main window. Layout:
- *   [ title + genre + release date filters ]
- *   [ city + night filters ]
- *   [ movie list ] | [ movie details + city search + showings table + "Book..." button ]
- * plus a tab showing the user's bookings and a tab listing concessions.
- * Nothing can be used until someone signs in through SignInDialog.
- */
+/** Main window: movie search, showings, bookings and concessions. */
 public class MainFrame extends JFrame {
 
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("EEE, MMM d, yyyy", Locale.US);

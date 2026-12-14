@@ -3,10 +3,7 @@ package TheaterSystem.seating;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * A parking space at a drive-in theater. It is not a Seat, but it can be
- * reserved, so it implements Reservable directly.
- */
+/** A reservable parking space at a drive-in. */
 public class Parking implements Reservable {
     private static final double PRICE_PER_CAR = 20.00;
 

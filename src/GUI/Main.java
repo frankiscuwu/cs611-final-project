@@ -3,6 +3,7 @@ import BookingSystem.BookingSystem;
 
 import javax.swing.*;
 
+/** Launches the app; pass a number to open that many windows. */
 public class Main {
     /**
      * Pass a number to open that many windows, e.g. "2" to simulate two

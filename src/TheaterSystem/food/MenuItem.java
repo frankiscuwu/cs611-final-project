@@ -1,6 +1,6 @@
 package TheaterSystem.food;
 
-/** One item on a food menu: name, category ("food" or "drink") and price. */
+/** One menu item: name, category and price. */
 public class MenuItem {
     private final String name;
     private final String category;

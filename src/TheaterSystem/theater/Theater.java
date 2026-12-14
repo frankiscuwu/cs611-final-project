@@ -5,10 +5,7 @@ import TheaterSystem.seating.Reservable;
 
 import java.util.List;
 
-/**
- * Abstract parent of every theater type. Holds what all theaters share
- * and declares what each type must provide on its own.
- */
+/** Base class for every theater type. */
 public abstract class Theater {
     private final int id;
     private final String name;

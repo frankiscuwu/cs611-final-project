@@ -9,7 +9,7 @@ import TheaterSystem.seating.Reservable;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Drive-in: parking spaces, a concession stand, always a double feature. */
+/** Drive-in with parking spaces, a concession stand and double features. */
 public class DriveInTheater extends Theater implements DoubleFeature {
     private final List<Parking> parkingSpots = new ArrayList<>();
     private final FoodService foodService;
