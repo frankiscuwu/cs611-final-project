@@ -1,21 +1,35 @@
-https://www.figma.com/design/lixaWGoKxyLVvnMEsTu9fN/cs611-final-UML?node-id=0-1&p=f&t=Ps8rbOlMoVsxMvRI-0
+# CS611-Final Project
+## Online Movie Theater Booking System
+- Names: Frank Yang, Ivan Li and Jiya Patel
+- Emails: yangfr@bu.edu / __ / __
+- Student IDs: U33372679 / __ / __
 
+## Files
+* `src/GUI/Main.java` - Entry point; installs the theme and opens the main window. Pass a number (e.g. `2`) to open that many windows sharing one booking system, to simulate several customers booking at once.
+* `src/GUI/` - The Swing GUI: `MainFrame` (Movies, My Bookings and Concessions tabs), `SignInDialog`, `SeatSelectionDialog`, `FoodOrderDialog`, `MyBookingsPanel`, and `Theme` (FlatLaf look and shared colors).
+* `src/BookingSystem/` - `BookingSystem` (FACADE the GUI talks to, and OBSERVER subject), `BookingListener`, `DataLoader` (reads/writes `data/`), and the core records: `Movie`, `Showing`, `DoubleShowing`, `Ticket`, `FoodOrder`.
+* `src/BookingSystem/customer/` - `Customer`, the `Membership` STRATEGY (`BasicMembership`, `PreferredMembership`), and `MembershipFactory`.
+* `src/TheaterSystem/theater/` - Base `Theater` and its subclasses (`IndoorTheater`, `OutdoorTheater`, `DriveInTheater`), the `DoubleFeature` marker interface, and `TheaterFactory`.
+* `src/TheaterSystem/seating/` - The `Reservable` interface, base `Seat` and its subclasses (`LuxurySeat`, `EnhancedSeat`, `BasicSeat`), and `Parking` for drive-ins.
+* `src/TheaterSystem/food/` - The `FoodService` STRATEGY (`ConcessionStand`, `FoodDelivery`) and `MenuItem`.
+* `data/` - Persistent data files: theaters, movies, showings and the menu (edited by hand), plus customers, tickets and food orders (written by the app).
+* UML diagram: https://www.figma.com/design/lixaWGoKxyLVvnMEsTu9fN/cs611-final-UML?node-id=0-1&p=f&t=Ps8rbOlMoVsxMvRI-0
 
-Each group will present their final project in lieu of a final exam. A presentation schedule will be created as we get closer.
-
-
-Project requirements (for both projects)
-
-The main requirement is a strong and robust object model.
-A strong and easy to use graphical user interface
-The data created should be persistent. In other words, if the system goes down and restarts, the data entered should be saved.
-60% Implementation and Demonstration
-40% Object Design Documentation
+## How to compile
+These are standard Java 8 files. From the project root (the folder containing `src/`, `lib/` and `data/`):
 
 ```
 javac -cp "lib/*" -d out $(find src -name "*.java")
 java -cp "out:lib/*" GUI.Main
 ```
+
+On Windows, use `;` instead of `:` in the classpath (`"out;lib/*"`).
+
+Run from the project root so the app can find `data/`. To open two windows at once, run `java -cp "out:lib/*" GUI.Main 2`.
+
+## Notes
+
+- **Numbers**: Costs, items, data, etc., were all chosen randomly without real world considerations. They might be slightly off.
 
 ## Data files
 
@@ -40,9 +54,82 @@ All data lives in `data/`. Each file has one record per line, with fields separa
 
 Showing ids must not change once tickets exist, because `Tickets.txt` refers to them.
 
+## Input/Output Example
+A short session: sign in, book two seats, order food, then upgrade to Preferred. (This is a GUI, so "Input" is a click or typed text and "Output" is what the window shows.)
 
-Deliverables:
+```
+Output: [Sign In popup]
+  Welcome to the Online Booking System
+  Sign in with your name, or register as a new customer.
+  Name: [__________]
+  [Sign In]  [Register]
 
-Read me file
-Java source code
-Object design document - Documentation of the classes you implemented. Explaining your design choices, object model, object and GUI relationship, benefit of your design.
+Input: type "Frank Yang", click Sign In
+
+Output: [Main window, Movies tab]   Signed in as Frank Yang (Basic)  [Sign Out]
+  Search: [______]  Genre: [All genres]  Released: [yyyy-mm-dd]
+  City: [All cities]  Night: [Any night]
+  +-----------------------------+-------------------------------------------+
+  | Avengers: Doomsday          | Select a movie                            |
+  | Avengers: Endgame           |                                           |
+  | ...                         |                                           |
+  +-----------------------------+-------------------------------------------+
+
+Input: type "avengers" in Search, pick "Boston" for City, click "Avengers: Endgame"
+
+Output:
+  Avengers: Endgame  —  Action, 181 min, released Apr 26, 2019
+  Theater     | City   | Type   | Date              | Time               | Double Feature | Food
+  AMC BOSTON  | Boston | Indoor | Wed, Dec 16, 2026 | 8:45 PM - 11:46 PM |                | Concession stand: order at the counter
+  ...
+                              [Book Showing...]
+
+Input: select the AMC BOSTON row, click Book Showing...
+
+Output: [Seat selection popup]
+  AMC BOSTON  |  Wed, Dec 16, 2026  |  8:45 PM - 11:46 PM
+                    [ SCREEN ]
+  A1 A2 ... A10     <- Luxury, grayed out (Preferred members only)
+  B1 B2 ... B10
+  C1 C2 ... C10     <- Enhanced
+  D1 D2 ... D10
+  E1 E2 ... E10     <- Basic
+  ...
+  H1 H2 ... H10
+  Basic $12.00  Enhanced $18.00  Luxury $25.00  Selected  Taken  Preferred members only
+  Total: $0.00
+                  [Book Selected]
+
+Input: click F4 and F5, click Book Selected
+
+Output:
+  Booked F4, F5 for Frank Yang!
+  Total: $24.00
+
+Input: open the My Bookings tab, select the Avengers: Endgame booking, click Order Food...
+
+Output: [Order Food popup]
+  AMC BOSTON - Concession stand: order at the counter
+  Small Popcorn    $6.50   [0]
+  Medium Popcorn   $8.00   [0]
+  ...
+  Total: $0.00   [Place Order]
+
+Input: set Small Popcorn to 2, click Place Order
+
+Output:
+  Order #1: Small Popcorn x2 ($13.00)
+
+Input: click Upgrade to Preferred..., then Yes
+
+Output:
+  Upgrade Frank Yang to Preferred for $30.00?
+  10% off tickets and food, plus access to Luxury seats.
+  ...
+  Frank Yang is now a Preferred member!
+  Charged: $30.00
+
+Input: close the window
+
+Output: (the app exits; the tickets, food order and new membership are saved in data/)
+```
