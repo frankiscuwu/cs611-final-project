@@ -15,7 +15,6 @@ import java.awt.*;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
@@ -25,7 +24,8 @@ import BookingSystem.BookingSystem;
 
 /**
  * Main window. Layout:
- *   [ search + genre filter ]
+ *   [ title + genre + release date filters ]
+ *   [ city + night filters ]
  *   [ movie list ] | [ movie details + city search + showings table + "Book..." button ]
  * plus a tab showing the user's bookings and a tab listing concessions.
  * Nothing can be used until someone signs in through SignInDialog.
@@ -33,16 +33,24 @@ import BookingSystem.BookingSystem;
 public class MainFrame extends JFrame {
 
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("EEE, MMM d, yyyy", Locale.US);
+    private static final DateTimeFormatter NIGHT_FORMAT = DateTimeFormatter.ofPattern("EEE, MMM d", Locale.US);
+    private static final DateTimeFormatter RELEASE_FORMAT = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.US);
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("h:mm a", Locale.US);
 
     private final BookingSystem system;
 
     private final JTextField searchField = new JTextField(20); // 20 columns wide
     private final JComboBox<String> genreBox = new JComboBox<>(); // drop down
+    private final JTextField releaseField = new JTextField(8); // release date, e.g. "2019" or "2019-04-26"
     private final JList<Movie> movieList = new JList<>(); // the list itself; filled by refreshMovieList()
 
+    private static final String ALL_CITIES = "All cities";
+    private static final String ANY_NIGHT = "Any night";
+    private final JComboBox<String> cityBox = new JComboBox<>(); // narrows movies and showings to one city
+    private final JComboBox<String> nightBox = new JComboBox<>(); // narrows movies and showings to one night
+    private List<LocalDate> nights = Collections.emptyList(); // nightBox item i + 1 is nights.get(i); item 0 is "Any night"
+
     private final JLabel detailsLabel = new JLabel("Select a movie");
-    private final JTextField cityField = new JTextField(15); // narrows the showings table by city
     private final DefaultTableModel showingModel =
             new DefaultTableModel(new String[]{"Theater", "City", "Type", "Date", "Time", "Double Feature", "Food"}, 0) { // default to zero rows when movie not selected
                 @Override public boolean isCellEditable(int r, int c) { return false; }
@@ -142,16 +150,42 @@ public class MainFrame extends JFrame {
         genreBox.addItem("All genres");
         system.getGenres().forEach(genreBox::addItem); // add all genres to the drop down 
 
-        JPanel searchBar = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        searchBar.add(new JLabel("Search:"));
-        searchBar.add(searchField); // to the right of label
-        searchBar.add(new JLabel("Genre:"));
-        searchBar.add(genreBox); // to the right of label
+        cityBox.addItem(ALL_CITIES);
+        system.getCities().forEach(cityBox::addItem);
+        nightBox.addItem(ANY_NIGHT);
+        nights = system.getUpcomingNights();
+        for (LocalDate night : nights) nightBox.addItem(night.format(NIGHT_FORMAT));
+
+        // row 1: what movie; row 2: where and when
+        JPanel movieFilters = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        movieFilters.add(new JLabel("Search:"));
+        movieFilters.add(searchField); // to the right of label
+        movieFilters.add(new JLabel("Genre:"));
+        movieFilters.add(genreBox); // to the right of label
+        movieFilters.add(new JLabel("Released:"));
+        movieFilters.add(releaseField);
+
+        JPanel placeFilters = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        placeFilters.add(new JLabel("City:"));
+        placeFilters.add(cityBox);
+        placeFilters.add(new JLabel("Night:"));
+        placeFilters.add(nightBox);
+
+        JPanel searchBar = new JPanel(new GridLayout(2, 1));
+        searchBar.add(movieFilters);
+        searchBar.add(placeFilters);
+        releaseField.setToolTipText("Year, year-month or full date, e.g. 2019, 2019-04 or 2019-04-26");
+        releaseField.putClientProperty("JTextField.placeholderText", "yyyy-mm-dd");
 
         searchField.getDocument().addDocumentListener(
             new SimpleDocListener(this::refreshMovieList)
         ); // every keystroke updates the movie list
         genreBox.addActionListener(e -> refreshMovieList()); // when the user picks a genre, Swing runs this lambda, which updates the movie list
+        releaseField.getDocument().addDocumentListener(
+            new SimpleDocListener(this::refreshMovieList)
+        ); // filters by release date as the user types
+        cityBox.addActionListener(e -> refreshMovieList()); // only movies playing in that city
+        nightBox.addActionListener(e -> refreshMovieList()); // only movies playing that night
 
         // Left: movie list
         movieList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION); // only one movie can be selected
@@ -171,19 +205,9 @@ public class MainFrame extends JFrame {
 
         JPanel rightSide = new JPanel(new BorderLayout(5,5)); // a panel with 5px gaps between components
 
-        // search a showing by city.
-        JPanel citySearch = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        citySearch.add(new JLabel("City:"));
-        citySearch.add(cityField);  // adds City: [search box]
-        cityField.getDocument().addDocumentListener(
-            new SimpleDocListener(() -> showMovie(movieList.getSelectedValue()))
-        );
-
-        // right side has three parts: top = movie details + city search, middle = showings table, bottom = book button
-        JPanel header = new JPanel(new BorderLayout());
-        header.add(detailsLabel, BorderLayout.CENTER);
-        header.add(citySearch, BorderLayout.EAST);
-        rightSide.add(header, BorderLayout.NORTH); // put the movie details + city search at the top
+        // right side has three parts: top = movie details, middle = showings table, bottom = book button
+        detailsLabel.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
+        rightSide.add(detailsLabel, BorderLayout.NORTH); // put the movie details at the top
         rightSide.add(new JScrollPane(showingTable), BorderLayout.CENTER); // put the showings table in the middle, scrollable
         JPanel bookRow = new JPanel(new FlowLayout(FlowLayout.CENTER)); // keeps the button its natural width
         bookRow.add(bookButton);
@@ -191,7 +215,7 @@ public class MainFrame extends JFrame {
 
         /*
             ---------
-            | title  city|
+            |   title    |
             ----------
             |  showings  |
             |            |
@@ -216,17 +240,32 @@ public class MainFrame extends JFrame {
         return panel; // return the whole movies tab
     }
 
-    // edits JList to show filtered results based on search and drop down. 
+    // the city picked in the City box, or null for all cities
+    private String selectedCity() {
+        String city = (String) cityBox.getSelectedItem();
+        return city == null || city.equals(ALL_CITIES) ? null : city;
+    }
+
+    // the night picked in the Night box, or null for any night
+    private LocalDate selectedNight() {
+        int i = nightBox.getSelectedIndex();
+        return i <= 0 ? null : nights.get(i - 1);
+    }
+
+    // edits JList to show the movies matching every filter; the search itself is done by BookingSystem
     private void refreshMovieList() {
-        String query = searchField.getText().trim().toLowerCase();
         String genre = (String) genreBox.getSelectedItem();
-        List<Movie> matches = new ArrayList<>();
-        for (Movie m : system.getAllMovies()) { // only show movies that have showings
-            boolean matchesText = m.getTitle().toLowerCase().contains(query);
-            boolean matchesGenre = genre == null || genre.equals("All genres") || m.getGenre().equals(genre);
-            if (matchesText && matchesGenre) matches.add(m);
-        }
+        if ("All genres".equals(genre)) genre = null;
+        List<Movie> matches = system.search(searchField.getText(), genre, releaseField.getText());
+        // keep only movies with a showing in the chosen city and night (any, if not chosen)
+        matches.retainAll(system.getMoviesPlaying(selectedCity(), selectedNight()));
+
+        Movie selected = movieList.getSelectedValue();
         movieList.setListData(matches.toArray(new Movie[0])); // replaces everything shown in the list
+        if (selected != null && matches.contains(selected)) {
+            movieList.setSelectedValue(selected, true); // keep the same movie open if it still matches
+        }
+        showMovie(movieList.getSelectedValue()); // city/night may have changed its showings
     }
 
     // populate the details and showings table for the selected movie.
@@ -239,15 +278,14 @@ public class MainFrame extends JFrame {
             return;
         }
         //set label
-        detailsLabel.setText(m.getTitle() + "  —  " + m.getGenre() + ", " + m.getRuntimeMinutes() + " min");
+        String release = m.getReleaseDate() == null ? "" : ", released " + m.getReleaseDate().format(RELEASE_FORMAT);
+        detailsLabel.setText(m.getTitle() + "  —  " + m.getGenre() + ", " + m.getRuntimeMinutes() + " min" + release);
 
-        // fill the showings table with this movie's showings in cities matching the search; blank shows all
-        String cityQuery = cityField.getText().trim().toLowerCase();
-        currentShowings = new ArrayList<>(); // must line up with the table model's rows, since openBooking() looks up by row
-        for (Showing s : system.getShowings(m)) {
+        // fill the showings table with this movie's showings in the chosen city and night
+        // must line up with the table model's rows, since openBooking() looks up by row
+        currentShowings = system.getShowings(m, selectedCity(), selectedNight());
+        for (Showing s : currentShowings) {
             Theater t = s.getTheater();
-            if (!t.getCity().toLowerCase().contains(cityQuery)) continue;
-            currentShowings.add(s);
             // double features run both movies in order, so list them to explain the longer time
             String doubleFeature = s.getMovies().size() < 2 ? ""
                     : s.getMovies().stream().map(Movie::getTitle).collect(Collectors.joining(" + "));
@@ -325,7 +363,9 @@ public class MainFrame extends JFrame {
     private void bookGeneralAdmission(Showing showing) {
         int choice = JOptionPane.showConfirmDialog(this,
                 showing + "\n\nOutdoor showing: general admission, no seat selection.\nBook a ticket for "
-                        + customer.getName() + "?", "Book general admission", JOptionPane.YES_NO_OPTION);
+                        + customer.getName() + String.format(" ($%.2f)?", system.quoteGeneralAdmission(customer))
+                        + SeatSelectionDialog.discountNote(customer),
+                "Book general admission", JOptionPane.YES_NO_OPTION);
         if (choice != JOptionPane.YES_OPTION) return;
         try {
             Ticket ticket = system.book(customer, showing);

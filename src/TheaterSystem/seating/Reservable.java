@@ -19,6 +19,16 @@ public interface Reservable {
     /** e.g. "Luxury", "Enhanced", "Basic", "Parking". */
     String getCategory();
 
+    /** Where the customer sits or parks, e.g. "Luxury seat A3" or "Parking spot P12". */
+    default String describe() {
+        return getCategory() + " " + getId();
+    }
+
+    /** True if only members who can book luxury (Preferred) may reserve it. */
+    default boolean requiresPreferred() {
+        return false;
+    }
+
     /** What comes with it, e.g. "Reclining seat". Empty unless a type says otherwise. */
     default List<String> getFacilities() {
         return Collections.emptyList();

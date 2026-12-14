@@ -34,6 +34,11 @@ public abstract class Seat implements Reservable {
     public abstract List<String> getFacilities();
 
     @Override
+    public String describe() {
+        return getCategory() + " seat " + seatId;
+    }
+
+    @Override
     public String toString() {
         return getCategory() + " seat " + seatId
                 + String.format(" ($%.2f)", getPrice());

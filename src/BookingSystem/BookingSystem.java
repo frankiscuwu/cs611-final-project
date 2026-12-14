@@ -5,7 +5,6 @@ import BookingSystem.customer.Membership;
 import BookingSystem.customer.PreferredMembership;
 import TheaterSystem.food.FoodService;
 import TheaterSystem.food.MenuItem;
-import TheaterSystem.seating.LuxurySeat;
 import TheaterSystem.seating.Reservable;
 import TheaterSystem.theater.Theater;
 
@@ -114,10 +113,6 @@ public class BookingSystem {
         }
     }
 
-    public List<Theater> getTheaters() {
-        return Collections.unmodifiableList(theaters);
-    }
-
     public List<MenuItem> getMenu() {
         return Collections.unmodifiableList(menu);
     }
@@ -133,48 +128,40 @@ public class BookingSystem {
     }
 
     // ---- search ----
-    public List<Movie> getAllMovies() {
-        return Collections.unmodifiableList(movies);
-    }
-
     /**
-     * One search box for the GUI: title (substring), genre and release date are
-     * combined with AND, and any that is null/blank is ignored. All three empty
-     * returns every movie.
+     * The movie search: title (substring), genre and release date are combined
+     * with AND, and any that is null/blank is ignored. released matches the
+     * start of the yyyy-MM-dd date, so "2019", "2019-04" and "2019-04-26" all
+     * work. All three empty returns every movie.
      */
-    public List<Movie> search(String title, String genre, LocalDate releaseDate) {
+    public List<Movie> search(String title, String genre, String released) {
         String t = title == null ? "" : title.trim().toLowerCase();
         String g = genre == null ? "" : genre.trim();
+        String r = released == null ? "" : released.trim();
         return movies.stream()
                 .filter(m -> t.isEmpty() || m.getTitle().toLowerCase().contains(t))
                 .filter(m -> g.isEmpty() || m.getGenre().equalsIgnoreCase(g))
-                .filter(m -> releaseDate == null || releaseDate.equals(m.getReleaseDate()))
+                .filter(m -> r.isEmpty() || (m.getReleaseDate() != null && m.getReleaseDate().toString().startsWith(r)))
                 .collect(Collectors.toList());
     }
 
-    /** Case-insensitive substring match; a blank query returns every movie. */
-    public List<Movie> searchByTitle(String query) {
-        if (query == null || query.trim().isEmpty())
-            return getAllMovies();
-        String q = query.trim().toLowerCase();
-        return movies.stream().filter(m -> m.getTitle().toLowerCase().contains(q)).collect(Collectors.toList());
+    /**
+     * Movies with at least one upcoming showing in this city on this night.
+     * Either may be null to mean any city / any night.
+     */
+    public List<Movie> getMoviesPlaying(String city, LocalDate night) {
+        return movies.stream().filter(m -> !getShowings(m, city, night).isEmpty()).collect(Collectors.toList());
     }
 
-    public List<Movie> searchByGenre(String genre) {
-        if (genre == null)
-            return getAllMovies();
-        return movies.stream().filter(m -> m.getGenre().equalsIgnoreCase(genre.trim())).collect(Collectors.toList());
-    }
-
-    public List<Movie> searchByReleaseDate(LocalDate date) {
-        if (date == null)
-            return getAllMovies();
-        return movies.stream().filter(m -> date.equals(m.getReleaseDate())).collect(Collectors.toList());
-    }
-
-    /** Movies with at least one upcoming showing in this city (null = any city). */
-    public List<Movie> getMoviesPlaying(String city) {
-        return movies.stream().filter(m -> !getShowings(m, city, null).isEmpty()).collect(Collectors.toList());
+    /** Every night with at least one upcoming showing, earliest first, for a night picker. */
+    public List<LocalDate> getUpcomingNights() {
+        LocalDateTime now = now();
+        return showings.stream()
+                .filter(s -> !s.hasStarted(now))
+                .map(s -> s.getStartTime().toLocalDate())
+                .distinct()
+                .sorted()
+                .collect(Collectors.toList());
     }
 
     /**
@@ -192,28 +179,7 @@ public class BookingSystem {
                 .collect(Collectors.toList());
     }
 
-    public List<Showing> getShowings(Movie movie) {
-        LocalDateTime now = now();
-        return showings.stream()
-                .filter(s -> s.features(movie))
-                .filter(s -> !s.hasStarted(now))
-                .collect(Collectors.toList());
-    }
-
-    /**
-     * Free seats/parking spots for a showing. Empty for general-admission
-     * showings: check showing.hasReservableSeating() and
-     * showing.getRemainingCapacity() for those.
-     */
-    public List<Reservable> getAvailableSeats(Showing showing) {
-        return showing.getAvailableSeats();
-    }
-
     // ---- customers ----
-    public List<Customer> getCustomers() {
-        return Collections.unmodifiableList(customers);
-    }
-
     /** Returns the customer with this name (case-insensitive), or null. Names are unique. */
     public Customer findCustomer(String name) {
         if (name == null)
@@ -294,7 +260,7 @@ public class BookingSystem {
             throw new IllegalArgumentException("Choose a seat, or use book(customer, showing) for general admission");
         }
         requireNotStarted(showing);
-        if (seat instanceof LuxurySeat && !customer.getMembership().canBookLuxury()) {
+        if (seat.requiresPreferred() && !customer.getMembership().canBookLuxury()) {
             throw new IllegalStateException("Luxury seats require a Preferred membership");
         }
         showing.markBooked(seat); // throws if taken
