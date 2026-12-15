@@ -3,7 +3,7 @@
 
 This document covers the classes we implemented, why we designed them the way we did, how the objects relate to each other and to the GUI, and what we get out of the design.
 
-UML diagram: https://www.figma.com/design/lixaWGoKxyLVvnMEsTu9fN/cs611-final-UML?node-id=0-1&p=f&t=Ps8rbOlMoVsxMvRI-0
+UML diagram: ![UML](UML.png)
 
 ---
 
