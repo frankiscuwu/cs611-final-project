@@ -1,8 +1,8 @@
 # CS611-Final Project
 ## Online Movie Theater Booking System
 - Names: Frank Yang, Ivan Li and Jiya Patel
-- Emails: yangfr@bu.edu / ivanli@bu.edu / __
-- Student IDs: U33372679 / U01883433 / __
+- Emails: yangfr@bu.edu / ivanli@bu.edu / jiyap@bu.edu
+- Student IDs: U33372679 / U01883433 / U18606667
 
 ## Files
 * `src/GUI/Main.java` - Entry point; installs the theme and opens the main window. Pass a number (e.g. `2`) to open that many windows sharing one booking system, to simulate several customers booking at once.
